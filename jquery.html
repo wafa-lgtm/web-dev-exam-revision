@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jQuery exam practice</title>
+<meta name="claude:search" content="A study page for learning jQuery for a web programming exam. It teaches short steps with memory tricks, then a warm-up and Tutorial 3 Exercises 4 and 5 (form validation, search and sort a table) with working demos, hints and solutions hidden until you try. Blue page with a live jQuery sentence to play with.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17171a);--ink:light-dark(#19191c,#f1f0ea);--soft:light-dark(#f3f2ec,#242428);--mute:light-dark(#57565c,#b5b3bb);--line:light-dark(#d6d4ca,#3d3d44);--blue:light-dark(#1747d1,#93b1ff);--y:#f7df1e;--code:#1f1f24}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2,h3{line-height:1.12;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(34px,5vw,50px);font-weight:800}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
+p{margin:0 0 12px;max-width:66ch}
+code,pre,textarea{font-family:"JetBrains Mono",Consolas,monospace}code{font-size:.92em;overflow-wrap:anywhere}
+pre{margin:0;background:var(--code);color:#f4f3ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:2}
+pre .c{color:#a9a7b2}pre .s{color:#a6e3a1}pre .k{color:#ffe45c}
+button{font:600 15px Lexend,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.pages{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px max(5vw,16px);background:#19191c}.pages a,.pages b{color:#fff;font-size:15px;padding:8px 0}.pages b{border-bottom:3px solid #f7df1e}</style>
+<nav class="pages" aria-label="Study pages"><a href="javascript.html">JavaScript</a><b>jQuery</b><a href="ajax.html">AJAX</a><a href="php.html">PHP</a><a href="design-html-css.html">Tutorials 1 and 2</a></nav>
+
+<style>
+.hero{background:#0769ad;color:#fff;--ink:#fff;--bg:#0769ad;--blue:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero svg{width:100%;max-height:430px;display:block}
+.fwd{list-style:none;margin:18px 0 0;padding:0;background:#1f1f24;color:#f4f3ee;border-radius:8px;overflow:hidden}
+.fwd li{padding:10px 14px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;font-weight:800;transition:background .2s,color .2s}
+.fwd code{font-weight:400;font-size:13.5px;white-space:pre-wrap}.fwd li.on{background:#fff;color:#19191c}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:270px}}
+.stage{background:#fff;height:210px;display:grid;place-items:center;border-radius:0 0 8px 8px}.sent pre{border-radius:8px 8px 0 0;font-size:clamp(15px,2.2vw,21px);padding:20px}#card{font-size:32px;font-weight:800;color:#19191c;background:#f7df1e;padding:18px 28px;border-radius:8px}
+</style>
+<header class="hero band"><div class="in">
+<div><h1>Find it, then act on it</h1><p><strong>This page is jQuery only: no plain JavaScript DOM code, no AJAX.</strong> Every jQuery line is one sentence: dollar, who, what. Press a button and watch.</p>
+<div class="row"><button data-j="text">Write</button><button data-j="css">Colour</button><button data-j="hide">Hide</button><button data-j="show">Show</button></div></div>
+<div class="sent"><pre><code id="sentence">$("#card").text("Hello");</code></pre><div class="stage"><div id="card">I am #card</div></div></div>
+</div></header>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:22px 0 0}
+.how b{display:block;font-size:19px}.how li{border-top:4px solid var(--ink);padding-top:10px}
+.note{background:var(--soft);padding:14px 18px;border-radius:8px;margin-top:26px;max-width:none}
+@media(max-width:760px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+ <h2>How to use this page</h2>
+ <p>The same four moves for every exercise.</p>
+ <ol class="how">
+  <li><b>Try</b>Write your own answer first, on paper or in the box.</li>
+  <li><b>Compare</b>Open the solution and correct yourself in another colour.</li>
+  <li><b>Fill the gaps</b>Switch to “With gaps” and say each missing word before you tap it.</li>
+  <li><b>Rewrite</b>Switch to “Plan only” and write it all. Do it again tomorrow.</li>
+ </ol>
+ <p class="note">Your folder has no teacher solution for these exercises and no jQuery course, so the code here was written for you. When you get the official version, compare the two.</p>
+</div></section>
+
+<style>
+.steps{background:var(--soft)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.step p{margin-bottom:8px}.trick{font-weight:600}.trick::before{content:"Memory trick: ";color:var(--blue)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band steps"><div class="in">
+ <h2>The eight steps of jQuery</h2>
+ <p>jQuery is a library written in JavaScript. Variables, functions and <code>if</code> stay the same. What changes is how you find elements and act on them.</p>
+ <div id="steps"></div>
+</div></section>
+
+<style>
+.ex{border-top:6px solid var(--y);padding-top:22px;margin-top:52px}
+.demo{color-scheme:light;background:#fff;color:#19191c;border:2px solid #19191c;border-radius:8px;padding:16px;margin:8px 0 18px;overflow-x:auto}
+.demo table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:10px}.demo th,.demo td{border:1px solid #8a8992;padding:8px 6px;text-align:center}
+.demo th{background:#19191c;color:#fff}.demo input[type=checkbox]{width:22px;height:22px}
+.demo label{display:block;font-weight:600;margin-top:8px}.demo input:not([type=checkbox]){font:16px Lexend,sans-serif;padding:9px;border:1.5px solid #57565c;border-radius:6px;width:100%;max-width:340px;display:block;background:#fff;color:#19191c}
+.demo button{border-color:#19191c;color:#19191c;margin-top:12px}.demo p{margin:4px 0}.error{color:#b3261d;font-size:14px;min-height:20px}
+.ask li{margin-bottom:6px;max-width:66ch}.ask{padding-left:22px}
+textarea{width:100%;min-height:170px;font-size:16px;line-height:1.5;padding:12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;margin:6px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px}
+.msg{font-size:15px;color:var(--mute)}
+.part{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px 26px;padding:16px 0;border-top:1px solid var(--line)}
+.part h4{margin:0 0 4px;font-size:17px}.part p{font-size:15.5px;margin-bottom:8px}
+.gap{min-height:0;padding:0 8px;border:0;border-radius:4px;background:#f7df1e;color:#19191c;font:600 14px/1.5 "JetBrains Mono",monospace}
+.plan pre{display:none}.plan .part{grid-template-columns:minmax(0,1fr)}.plan .why{display:none}
+@media(max-width:820px){.part{grid-template-columns:minmax(0,1fr)}}
+.ex{border-top-color:#0769ad}</style>
+<section class="band"><div class="in">
+ <h2>Tutorial 3, Part II: jQuery only</h2>
+ <p>The code stays hidden until you have tried.</p>
+
+ <article class="ex" data-x="0"><h3>Warm-up: one button</h3>
+<ol class="ask"><li>When the button is clicked, show “Welcome” and the name typed.</li><li>If the name is empty, show “Write your name”.</li></ol>
+<div class="demo"><label for="who">Name</label><input type="text" id="who" autocomplete="off"><button id="hello">Say hello</button><p id="answer"></p></div>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="1"><h3>Exercise 4: check the sign-up form with jQuery</h3>
+<ol class="ask"><li>The same rules as Exercise 2: username not empty, last and first names with letters only, valid email format.</li><li>Show an error under each field that fails.</li><li>Stop the sending if there is at least one error.</li></ol>
+<div class="demo"><form id="signupForm" action="signup.php" method="POST" novalidate>
+<label for="username">Username</label><input type="text" id="username" autocomplete="off"><p class="error" id="usernameError"></p>
+<label for="lastName">Last Name</label><input type="text" id="lastName" autocomplete="off"><p class="error" id="lastNameError"></p>
+<label for="firstName">First Name</label><input type="text" id="firstName" autocomplete="off"><p class="error" id="firstNameError"></p>
+<label for="email">Email</label><input type="email" id="email" autocomplete="off"><p class="error" id="emailError"></p>
+<button type="submit">Submit</button><p id="demoSent" role="status"></p></form></div>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="2"><h3>Exercise 5: search and sort the table</h3>
+<ol class="ask"><li>A “Search by Name” field shows only the matching rows, by last name or first name, using <code>.filter()</code>.</li><li>Two buttons sort by last name, A to Z and Z to A, using <code>.sort()</code> and putting the rows back.</li><li>A message under the table shows the current sort.</li></ol>
+<div class="demo"><label for="search">Search by Name</label><input type="text" id="search" autocomplete="off">
+<div class="row"><button id="sortAsc">Sort by Last Name (A to Z)</button><button id="sortDesc">Sort by Last Name (Z to A)</button></div>
+<table id="attendance"><thead><tr><th>Student ID</th><th>Last Name</th><th>First Name</th><th>Present</th><th>Participated</th></tr></thead><tbody>
+<tr><td>20250002</td><td>Kaci</td><td>Sara</td><td><input type="checkbox" aria-label="Present"></td><td><input type="checkbox" aria-label="Participated"></td></tr>
+<tr><td>20250001</td><td>Benali</td><td>Amine</td><td><input type="checkbox" aria-label="Present"></td><td><input type="checkbox" aria-label="Participated"></td></tr>
+<tr><td>20250004</td><td>Ziani</td><td>Lina</td><td><input type="checkbox" aria-label="Present"></td><td><input type="checkbox" aria-label="Participated"></td></tr>
+<tr><td>20250003</td><td>Haddad</td><td>Yanis</td><td><input type="checkbox" aria-label="Present"></td><td><input type="checkbox" aria-label="Participated"></td></tr>
+</tbody></table><p id="sortMessage"></p></div>
+<div class="work"></div></article>
+</div></section>
+
+<style>.qa{background:var(--soft)}.qa details{border-top:1px solid var(--line);padding:4px 0}.qa summary{color:var(--ink);font-size:17px}.qa pre{margin-bottom:14px}</style>
+<section class="band qa"><div class="in">
+ <h2>The same sentence in JavaScript and in jQuery</h2>
+ <p>Use this to translate, and to avoid mixing the two in one answer.</p>
+ <div id="qa"></div>
+</div></section>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script id="s0">
+//@
+$("#hello").on("click", function () {
+//@
+  const name = $("#who").val().trim();
+//@
+  if (name === "") {
+    $("#answer").text("Write your name");
+  } else {
+    $("#answer").text("Welcome " + name);
+  }
+});
+</script>
+<script id="s1">
+//@
+$("#signupForm").on("submit", function (event) {
+//@
+  const username = $("#username").val().trim();
+  const lastName = $("#lastName").val().trim();
+  const firstName = $("#firstName").val().trim();
+  const email = $("#email").val().trim();
+//@
+  const letters = /^[A-Za-z]+$/;
+  const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//@
+  $(".error").text("");
+  let valid = true;
+//@
+  if (username === "") {
+    $("#usernameError").text("Username is required");
+    valid = false;
+  }
+  if (!letters.test(lastName)) {
+    $("#lastNameError").text("Only letters are allowed");
+    valid = false;
+  }
+  if (!letters.test(firstName)) {
+    $("#firstNameError").text("Only letters are allowed");
+    valid = false;
+  }
+  if (!emailFormat.test(email)) {
+    $("#emailError").text("Email is not valid");
+    valid = false;
+  }
+//@
+  if (!valid) {
+    event.preventDefault();
+  }
+});
+</script>
+<script id="s2">
+//@
+$("#search").on("input", function () {
+  const text = $(this).val().toLowerCase().trim();
+  const rows = $("#attendance tbody tr");
+//@
+  rows.hide();
+  rows.filter(function () {
+    const lastName = $(this).find("td").eq(1).text().toLowerCase();
+    const firstName = $(this).find("td").eq(2).text().toLowerCase();
+    return lastName.includes(text) || firstName.includes(text);
+  }).show();
+});
+//@
+function sortTable(order) {
+  const rows = $("#attendance tbody tr");
+//@
+  rows.sort(function (a, b) {
+    const nameA = $(a).find("td").eq(1).text();
+    const nameB = $(b).find("td").eq(1).text();
+    if (order === "asc") {
+      return nameA.localeCompare(nameB);
+    } else {
+      return nameB.localeCompare(nameA);
+    }
+  });
+//@
+  $("#attendance tbody").append(rows);
+}
+//@
+$("#sortAsc").on("click", function () {
+  sortTable("asc");
+  $("#sortMessage").text("Currently sorted by last name (A to Z)");
+});
+
+$("#sortDesc").on("click", function () {
+  sortTable("desc");
+  $("#sortMessage").text("Currently sorted by last name (Z to A)");
+});
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const color=t=>t.replace(/(\/\/.*)|("[^"\n]*")|\b(const|let|function|if|else|return|true|false)\b|(<)|(>)|(&)/g,(m,c,s,k,l,g)=>c?`<span class="c">${esc(c)}</span>`:s?`<span class="s">${esc(s)}</span>`:k?`<span class="k">${k}</span>`:esc(m));
+const pre=t=>`<pre tabindex="0"><code>${color(t)}</code></pre>`;
+
+
+const steps=[["Load the library first","jQuery isn't built into the browser. Without this line, <code>$</code> doesn't exist. Your own script comes after it.","First the toolbox, then the work.",`<script src="https://code.jquery.com/jquery-3.7.1.min.js"><\/script>
+<script src="myScript.js"><\/script>`,"The console says “$ is not defined”. Why?","The library isn't loaded, or your script comes before it."],
+["Find with $( )","Put a CSS selector in quotes. Unlike <code>getElementById</code>, the <code>#</code> is needed.","Dollar, brackets, quotes, CSS.",`$("#email")      // by id
+$(".error")      // by class
+$("tbody tr")    // by tag, all of them`,"How do you select every checkbox with class present?","<code>$(\".present\")</code>"],
+["Read and write with the same word","Empty brackets read. A value in the brackets writes.","Empty hands take, full hands give.",`$("#msg").text();          // read the text
+$("#msg").text("Done");    // write the text
+$("#email").val();         // read an input
+$("#box").prop("checked"); // true or false
+$("tr").css("background-color", "khaki");`,"How do you empty the username field?","<code>$(\"#username\").val(\"\")</code>: a value is given, so it writes."],
+["Listen with .on( )","The event name, then the function. The names are the same: click, change, input, submit.","On what? Then what?",`$("#btn").on("click", function () {
+  $("#msg").text("Clicked");
+});`,"Which event reacts to every letter typed?","<code>input</code>. <code>change</code> waits until you leave the field."],
+["Use $(this)","Inside the function, <code>this</code> is the element concerned. Wrap it in <code>$( )</code> to use jQuery on it.","this is naked. $(this) wears the jQuery jacket.",`$("button").on("click", function () {
+  $(this).text("You clicked me");
+});`,"Ten buttons, one line. Which one changes?","Only the one clicked, because <code>$(this)</code> is that one."],
+["Act on many without a loop","An action applies to all the elements found. Use <code>.each()</code> only when each one needs its own decision.","jQuery loops for you.",`$(".error").text("");   // empties all of them
+$("tbody tr").each(function () {
+  console.log($(this).text());
+});`,"How do you hide all the rows?","<code>$(\"tbody tr\").hide()</code>"],
+["Move inside the table","<code>.find()</code> goes down, <code>.closest()</code> goes up, <code>.eq(n)</code> takes number n, starting at 0.","Find digs down, closest climbs up.",`$(this).closest("tr");          // up to the row
+$(this).find("td").eq(1);       // second cell
+$(this).find("td").eq(1).text();`,"The columns are ID, Last Name, First Name. Which eq is the first name?","<code>.eq(2)</code>, because we count from 0."],
+["Keep, sort, put back","<code>.filter()</code> keeps the elements for which your function returns true. <code>.append()</code> puts elements at the end of a parent.","Filter is a bouncer: true comes in, false stays out.",`$("tbody tr").filter(function () {
+  return $(this).text().includes("Benali");
+}).show();
+$("tbody").append("<tr><td>New</td></tr>");`,"You append a row that is already in the table. Is it copied?","No, it is moved. That is how we sort."]];
+$("#steps").innerHTML=steps.map(([t,p,m,c,q,a])=>`<div class="step"><div><h3>${t}</h3><p>${p}</p><p class="trick">${m}</p></div><div>${pre(c)}<details><summary>${esc(q)}</summary><p>${a}</p></details></div></div>`).join("");
+
+
+const ex=[{html:`<input type="text" id="who">
+<button id="hello">Say hello</button>
+<p id="answer"></p>`,hints:["One sentence for the click: dollar, who, on, what.","Read with <code>.val()</code>, write with <code>.text(\"...\")</code>."],
+why:[["Wait for the click","Find and wait are on the same line. No variable is needed."],["Read the field","<code>.val()</code> with empty brackets reads. We read inside the function, at the moment of the click."],["Answer","The <code>if</code> is the same as in JavaScript. Only the writing changes: <code>.text(\"...\")</code> in place of <code>textContent =</code>."]]},
+{html:`<form id="signupForm" action="signup.php" method="POST" novalidate>
+  <input type="text" id="username" name="username">
+  <p class="error" id="usernameError"></p>
+
+  <input type="text" id="lastName" name="lastName">
+  <p class="error" id="lastNameError"></p>
+
+  <input type="text" id="firstName" name="firstName">
+  <p class="error" id="firstNameError"></p>
+
+  <input type="email" id="email" name="email">
+  <p class="error" id="emailError"></p>
+
+  <input type="submit">
+</form>`,added:"Labels, role and password stay as in Tutorial 2. The class error on the four paragraphs lets us empty them all in one line.",hints:["The plan is the one from Exercise 2: submit, read, patterns, clean, check, block.","Change only the sentences that touch the page. The patterns, <code>valid</code> and <code>preventDefault()</code> don't change."],
+why:[["Wait for submit","<code>.on(\"submit\", ...)</code> on the form. We still need <code>event</code> for the last step."],["Read the fields","<code>.val()</code> replaces <code>.value</code>. It is a function, so it takes brackets."],["The same two patterns","Patterns belong to the language, so jQuery changes nothing. Here <code>$</code> inside the slashes means end of the text, not jQuery."],["Clean all at once","One selector, four paragraphs, no loop. This is where jQuery saves the most writing."],["Check each rule","Four separate <code>if</code>, to show every error together. Learn the shape once: test, write the message, valid = false."],["Block only if needed","<code>event.preventDefault()</code> is the same in jQuery."]]},
+{html:`<label for="search">Search by Name</label>
+<input type="text" id="search">
+
+<button id="sortAsc">Sort by Last Name (A to Z)</button>
+<button id="sortDesc">Sort by Last Name (Z to A)</button>
+
+<table id="attendance"> ...the table of Tutorial 2... </table>
+<p id="sortMessage"></p>`,hints:["Search: hide every row, then show those that pass the filter.","Inside <code>.filter()</code>, <code>$(this)</code> is the row. The last name is <code>.find(\"td\").eq(1)</code>.","Sort: one function for both buttons, with the order as a parameter. Compare two names with <code>localeCompare</code>."],
+why:[["At each letter","<code>input</code> reacts while typing. <code>toLowerCase()</code> on both sides makes “ben” match “Benali”."],["Hide all, show the matches","The function returns true or false for each row. <code>includes</code> accepts a part of the name, and <code>||</code> accepts the last name or the first. An empty search shows everybody, because every text contains the empty text."],["One function for two buttons","The two sorts differ only by the direction, so we pass it as a parameter."],["Compare two rows","<code>.sort()</code> gives you two rows, a and b, and wants a number: negative puts a first, positive puts b first. <code>localeCompare</code> gives exactly that for texts. Swapping the names reverses the order."],["Put them back","The sort changed only our list, not the page. <code>.append()</code> moves each row to the end, in the new order. The ticks stay because the rows are moved, not recreated."],["The buttons and the message","Each button calls the function with its direction and writes the current sort, as the last question asks."]]}];
+const KEY=/\b(val|text|on|trim|test|filter|find|eq|sort|append|hide|show|includes|localeCompare|toLowerCase|preventDefault)\b(?=\()|\$\(this\)|"(submit|input|click)"/g;
+const load=k=>{try{return localStorage.getItem(k)||""}catch{return""}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+document.querySelectorAll(".ex").forEach(el=>{
+ const n=+el.dataset.x,x=ex[n],src=document.getElementById("s"+n).textContent,parts=src.split(/^\/\/@\n/m).slice(1).map(s=>s.replace(/\s+$/,"")),w=el.querySelector(".work");
+ if(parts.length!==x.why.length)console.error("parts mismatch",n,parts.length,x.why.length);
+ w.innerHTML=`<details><summary>What you start from</summary>${x.added?`<p>${x.added}</p>`:""}${pre(x.html)}</details>
+ ${x.hints.map((h,i)=>`<details><summary>Hint ${i+1}</summary><p>${h}</p></details>`).join("")}
+ <label for="try${n}"><b>Your try</b></label><textarea id="try${n}" spellcheck="false" autocapitalize="off" placeholder="Write your code here, or on paper"></textarea>
+ <div class="row"><button class="main" id="show${n}">Show the solution</button><button id="paper${n}">I tried on paper</button><span class="msg" role="status"></span></div>
+ <div class="sol" hidden><div class="row" role="group" aria-label="How to show the solution"><button data-m="full" aria-pressed="true">Full code</button><button data-m="gaps" aria-pressed="false">With gaps</button><button data-m="plan" aria-pressed="false">Plan only</button><button data-copy>Copy code</button></div><div class="parts"></div></div>`;
+ const ta=w.querySelector("textarea"),msg=w.querySelector(".msg"),sol=w.querySelector(".sol"),box2=w.querySelector(".parts");
+ ta.value=load("jquery-try"+n);ta.addEventListener("input",()=>save("jquery-try"+n,ta.value));
+ const draw=m=>{box2.className="parts "+m;box2.innerHTML=parts.map((p,i)=>{let h=pre(p);
+   if(m=="gaps"){const g=[];h=`<pre><code>${color(p.replace(KEY,k=>(g.push(k),`§${g.length-1}§`))).replace(/§(\d+)§/g,(_,j)=>`<button class="gap" data-w="${esc(g[j]).replace(/"/g,"&quot;")}" aria-label="Show the missing word">?</button>`)}</code></pre>`}
+   return `<div class="part">${h}<div><h4>${x.why[i][0]}</h4><p class="why">${x.why[i][1]}</p></div></div>`}).join("");
+  sol.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m))};
+ const open=()=>{sol.hidden=false;msg.textContent="Compare line by line and correct yourself.";draw("full")};
+ w.querySelector("#show"+n).addEventListener("click",()=>{if(ta.value.trim().length<30)msg.textContent="Write at least a few lines first. A wrong try still helps you remember.";else open()});
+ w.querySelector("#paper"+n).addEventListener("click",open);
+ sol.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m)draw(b.dataset.m);else if(b.dataset.w){b.textContent=b.dataset.w}else if("copy" in b.dataset)navigator.clipboard.writeText(parts.join("\n")).then(()=>msg.textContent="Copied.",()=>msg.textContent="Copy was blocked. Select the code by hand.")});
+});
+
+// the page has no server, so the valid form stops here
+document.getElementById("signupForm").addEventListener("submit",e=>{const s=$("#demoSent");if(e.defaultPrevented)s.textContent="";else{e.preventDefault();s.textContent="Everything is valid: the form would now go to signup.php"}});
+
+
+const qa=[["Find by id","JavaScript first, then jQuery.",`document.getElementById("msg")
+$("#msg")`],["Write a text","",`msg.textContent = "Hello";
+$("#msg").text("Hello");`],["Read an input","",`emailInput.value
+$("#email").val()`],["Is the box ticked?","",`box.checked
+$("#box").prop("checked")`],["Change a colour","",`row.style.backgroundColor = "khaki";
+$(row).css("background-color", "khaki");`],["Wait for an event","",`btn.addEventListener("click", function () { });
+$("#btn").on("click", function () { });`],["Repeat for each","",`rows.forEach(function (row) { });
+rows.each(function () { /* $(this) is the row */ });`],["Insert at the end","",`list.appendChild(item);
+$("#list").append(item);`],["What is jQuery, in one sentence?","A JavaScript library that makes it shorter to select elements, change them, handle events and use AJAX."],["What does $(document).ready do?","It waits until the page is built before running your code. It is useful when the script is in the head. With the script at the end of the body, you don't need it.",`$(document).ready(function () {
+  // your code
+});`]];
+$("#qa").innerHTML=qa.map(([q,a,c])=>`<details><summary>${q}</summary><p>${a}</p>${c?pre(c):""}</details>`).join("");
+
+const J={text:['$("#card").text("Hello");',()=>jQuery("#card").text("Hello")],css:['$("#card").css("color", "red");',()=>jQuery("#card").css("color","red")],hide:['$("#card").hide();',()=>jQuery("#card").hide()],show:['$("#card").show();',()=>jQuery("#card").show()]};
+document.querySelectorAll("[data-j]").forEach(b=>b.addEventListener("click",()=>{const [c,f]=J[b.dataset.j];$("#sentence").textContent=c;f()}));
+}
+</script>
+</body>
+</html>

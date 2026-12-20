@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design, HTML and CSS practice</title>
+<meta name="claude:search" content="A revision page for Tutorials 1 and 2 of a web programming course: how the web works, software development steps, UX, database design, client/server architecture, then HTML and CSS exercises with the teacher's solutions hidden until you try, each explained. Coral page with the seven steps from a web address to a displayed page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17171a);--ink:light-dark(#19191c,#f1f0ea);--soft:light-dark(#f3f2ec,#242428);--mute:light-dark(#57565c,#b5b3bb);--line:light-dark(#d6d4ca,#3d3d44);--blue:light-dark(#1747d1,#93b1ff);--y:#f7df1e;--code:#1f1f24}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2,h3{line-height:1.12;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(34px,5vw,50px);font-weight:800}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
+p{margin:0 0 12px;max-width:66ch}
+code,pre,textarea{font-family:"JetBrains Mono",Consolas,monospace}code{font-size:.92em;overflow-wrap:anywhere}
+pre{margin:0;background:var(--code);color:#f4f3ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:2}
+pre .c{color:#a9a7b2}pre .s{color:#a6e3a1}pre .k{color:#ffe45c}
+button{font:600 15px Lexend,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.pages{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px max(5vw,16px);background:#19191c}.pages a,.pages b{color:#fff;font-size:15px;padding:8px 0}.pages b{border-bottom:3px solid #f7df1e}</style>
+<nav class="pages" aria-label="Study pages"><a href="javascript.html">JavaScript</a><a href="jquery.html">jQuery</a><a href="ajax.html">AJAX</a><a href="php.html">PHP</a><b>Tutorials 1 and 2</b></nav>
+
+<style>
+.hero{background:#c8402c;color:#fff;--ink:#fff;--bg:#c8402c;--blue:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero svg{width:100%;max-height:430px;display:block}
+.fwd{list-style:none;margin:18px 0 0;padding:0;background:#1f1f24;color:#f4f3ee;border-radius:8px;overflow:hidden}
+.fwd li{padding:10px 14px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;font-weight:800;transition:background .2s,color .2s}
+.fwd code{font-weight:400;font-size:13.5px;white-space:pre-wrap}.fwd li.on{background:#fff;color:#19191c}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:270px}}
+.fwd li{grid-template-columns:26px minmax(0,1fr);padding:9px 16px}.fwd li:nth-child(even){background:#33333a}.fwd span{font-weight:400}
+</style>
+<header class="hero band"><div class="in">
+<div><h1>From the address bar to the page</h1><p>Seven steps between typing univ-alger.dz and seeing the site. Remember them with: <strong>Under Dark Trees, Red Squirrels Run Rapidly.</strong></p></div>
+<ol class="fwd" id="seven"><li>U<span>URL: the browser reads the address</span></li><li>D<span>DNS: the name becomes an IP address</span></li><li>T<span>TCP: a connection opens with the server</span></li><li>R<span>Request: GET / in HTTP</span></li><li>S<span>Server: Apache, PHP and MySQL work</span></li><li>R<span>Response: 200 OK and the HTML</span></li><li>R<span>Rendering: the browser draws the page</span></li></ol>
+</div></header>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:22px 0 0}
+.how b{display:block;font-size:19px}.how li{border-top:4px solid var(--ink);padding-top:10px}
+.note{background:var(--soft);padding:14px 18px;border-radius:8px;margin-top:26px;max-width:none}
+@media(max-width:760px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+ <h2>How to use this page</h2>
+ <p>The same four moves for every exercise.</p>
+ <ol class="how">
+  <li><b>Try</b>Write your own answer first, on paper or in the box.</li>
+  <li><b>Compare</b>Open the solution and correct yourself in another colour.</li>
+  <li><b>Fill the gaps</b>Switch to “With gaps” and say each missing word before you tap it.</li>
+  <li><b>Rewrite</b>Switch to “Plan only” and write it all. Do it again tomorrow.</li>
+ </ol>
+ <p class="note">The solutions of Tutorial 2, and of Tutorial 1 Exercises 1 to 4, follow your teacher's own files, so learn these as they are. His solution has no database schema in Exercise 4 and stops before Exercises 5 and 6. Those answers were written for you and are marked.</p>
+</div></section>
+
+<style>
+.steps{background:var(--soft)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.step p{margin-bottom:8px}.trick{font-weight:600}.trick::before{content:"Memory trick: ";color:var(--blue)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band steps"><div class="in">
+ <h2>Tutorial 1: answers to learn</h2>
+ <p>Say each answer out loud before you open its question.</p>
+ <div id="steps"></div>
+</div></section>
+
+<style>
+.ex{border-top:6px solid var(--y);padding-top:22px;margin-top:52px}
+.demo{color-scheme:light;background:#fff;color:#19191c;border:2px solid #19191c;border-radius:8px;padding:16px;margin:8px 0 18px;overflow-x:auto}
+.demo table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:10px}.demo th,.demo td{border:1px solid #8a8992;padding:8px 6px;text-align:center}
+.demo th{background:#19191c;color:#fff}.demo input[type=checkbox]{width:22px;height:22px}
+.demo label{display:block;font-weight:600;margin-top:8px}.demo input:not([type=checkbox]){font:16px Lexend,sans-serif;padding:9px;border:1.5px solid #57565c;border-radius:6px;width:100%;max-width:340px;display:block;background:#fff;color:#19191c}
+.demo button{border-color:#19191c;color:#19191c;margin-top:12px}.demo p{margin:4px 0}.error{color:#b3261d;font-size:14px;min-height:20px}
+.ask li{margin-bottom:6px;max-width:66ch}.ask{padding-left:22px}
+textarea{width:100%;min-height:170px;font-size:16px;line-height:1.5;padding:12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;margin:6px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px}
+.msg{font-size:15px;color:var(--mute)}
+.part{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px 26px;padding:16px 0;border-top:1px solid var(--line)}
+.part h4{margin:0 0 4px;font-size:17px}.part p{font-size:15.5px;margin-bottom:8px}
+.gap{min-height:0;padding:0 8px;border:0;border-radius:4px;background:#f7df1e;color:#19191c;font:600 14px/1.5 "JetBrains Mono",monospace}
+.plan pre{display:none}.plan .part{grid-template-columns:minmax(0,1fr)}.plan .why{display:none}
+@media(max-width:820px){.part{grid-template-columns:minmax(0,1fr)}}
+.ex{border-top-color:#c8402c}</style>
+<section class="band"><div class="in">
+ <h2>Tutorial 2: HTML and CSS</h2>
+ <p>The code stays hidden until you have tried.</p>
+
+ <article class="ex" data-x="0"><h3>Exercise 1: the attendance table</h3>
+<ol class="ask"><li>A heading with the course, the session number and the date.</li><li>A table: Student ID, Last Name, First Name, Present, Participated, with a checkbox in the last two.</li></ol>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="1"><h3>Exercises 2 and 3: navbar and sidebar</h3>
+<ol class="ask"><li>Navbar: Home, Courses, Add Student, Complaints, Log out.</li><li>Sidebar: Session 1, Session 2, Session 3.</li></ol>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="2"><h3>Exercise 4: the sign-up form</h3>
+<ol class="ask"><li>Role, last name, first name, email, password and a Submit button.</li></ol>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="3"><h3>Exercise 5: place everything with CSS Grid</h3>
+<ol class="ask"><li>Navbar in the first row, full width. Sidebar in the first column, below.</li><li>Heading in the second row of the main area, table below it.</li><li>Draw the grid, then write the CSS.</li></ol>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="4"><h3>Exercise 6: Flexbox</h3>
+<ol class="ask"><li>Organise the sidebar links, and display the navbar with Flexbox.</li><li>Explain the advantages of Flexbox for a navbar.</li></ol><p><strong>Watch out:</strong> the question says the sidebar links go “horizontally”, but the teacher's solution uses <code>column</code>, which is vertical. For horizontal it would be <code>row</code>. Ask him which one he wants.</p>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="5"><h3>Exercise 7: colours, fonts and links</h3>
+<ol class="ask"><li>Choose a colour for the background, the text and the table, and justify.</li><li>Choose a font and sizes, and remove the underline from links.</li></ol>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="6"><h3>Exercise 8: the moving heading</h3>
+<ol class="ask"><li>Make the heading cross the screen like a news ticker, with a CSS animation.</li></ol>
+<div class="work"></div></article>
+</div></section>
+
+
+<script id="s0" type=text/plain>
+//@
+<header>
+  <h1>Advanced Web Programming Session 1 date: 2026-10-28</h1>
+</header>
+//@
+<table border="1">
+  <thead>
+    <tr>
+      <th>Student ID</th>
+      <th>Last Name</th>
+      <th>First Name</th>
+      <th>Present</th>
+      <th>Participated</th>
+    </tr>
+  </thead>
+//@
+  <tbody>
+    <tr>
+      <td>20250001</td>
+      <td>Benali</td>
+      <td>Amine</td>
+      <td><input type="checkbox"></td>
+      <td><input type="checkbox"></td>
+    </tr>
+  </tbody>
+</table>
+</script>
+<script id="s1" type=text/plain>
+//@
+<nav>
+  <a href="#">Home</a>
+  <a href="#">Courses</a>
+  <a href="#">Add Student</a>
+  <a href="#">Complaints</a>
+  <a href="#">Log out</a>
+</nav>
+//@
+<aside>
+  <nav>
+    <h3>Sessions</h3>
+    <a href="#">Session 1</a>
+    <a href="#">Session 2</a>
+    <a href="#">Session 3</a>
+  </nav>
+</aside>
+</script>
+<script id="s2" type=text/plain>
+//@
+<form action="signup.php" method="POST">
+//@
+  <label for="role">Role:</label>
+  <select id="role" name="role">
+    <option value="">Select a role</option>
+    <option value="student">Student</option>
+    <option value="professor">Professor</option>
+    <option value="administrator">Administrator</option>
+  </select>
+//@
+  <label for="lastName">Last Name:</label>
+  <input type="text" id="lastName" name="lastName">
+
+  <label for="firstName">First Name:</label>
+  <input type="text" id="firstName" name="firstName">
+
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email">
+
+  <label for="password">Password:</label>
+  <input type="password" id="password" name="password">
+//@
+  <input type="submit">
+</form>
+</script>
+<script id="s3" type=text/plain>
+//@
+body {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  grid-template-rows: repeat(4, auto);
+}
+//@
+nav {
+  grid-row: 1/2;
+  grid-column: 1/4;
+}
+//@
+aside {
+  grid-row: 2/4;
+  grid-column: 1/2;
+}
+//@
+header {
+  grid-row: 2/3;
+  grid-column: 2/4;
+}
+table {
+  grid-row: 3/5;
+  grid-column: 2/4;
+}
+</script>
+<script id="s4" type=text/plain>
+//@
+aside nav {
+  display: flex;
+  flex-direction: column;
+}
+//@
+nav {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+</script>
+<script id="s5" type=text/plain>
+//@
+body {
+  background-color: #FFFFFF;
+  color: #1D3557;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  margin: 20px;
+}
+h1 {
+  font-size: 24px;
+}
+//@
+body > nav {
+  background-color: #1D3557;
+  padding: 15px;
+}
+body > nav a {
+  color: white;
+  text-decoration: none;
+}
+aside {
+  background-color: #F1F5F9;
+  padding: 15px;
+}
+aside a {
+  color: #1D3557;
+  text-decoration: none;
+}
+//@
+table {
+  background-color: #E8F1FA;
+  color: #1D3557;
+  border-collapse: collapse;
+  width: 100%;
+}
+th, td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #B8CDE0;
+}
+th {
+  background-color: #1D3557;
+  color: white;
+}
+</script>
+<script id="s6" type=text/plain>
+//@
+header h1 {
+  animation-name: scroll-left;
+  animation-duration: 15s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+//@
+@keyframes scroll-left {
+  from { transform: translateX(50%); }
+  to   { transform: translateX(0%); }
+}
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const color=t=>t.replace(/(\/\/.*)|("[^"\n]*")|\b(body|nav|aside|header|table|form|input)\b|(<)|(>)|(&)/g,(m,c,s,k,l,g)=>c?`<span class="c">${esc(c)}</span>`:s?`<span class="s">${esc(s)}</span>`:k?`<span class="k">${k}</span>`:esc(m));
+const pre=t=>`<pre tabindex="0"><code>${color(t)}</code></pre>`;
+
+
+const steps=[["Exercise 1: the technologies","The steps are at the top of this page. For each one, the question asks for the technology and an example.","Name, role, example: three words for each step.",`URL       the address      https://univ-alger.dz
+DNS       name to IP       finds the server's IP
+TCP / IP  connection       reliable transport
+HTTP      the language     GET / HTTP/1.1
+Server    answers          Apache, Nginx
+Backend   logic            PHP, Python, Java
+DBMS      data             MySQL, PostgreSQL`,"What does the browser do in the last step?","It reads the HTML and builds the DOM, applies the CSS, runs the JavaScript, then displays the page."],
+["Exercise 2: the six steps of development","Planning and requirements, design, implementation, testing, deployment, maintenance.","Please Don't Ignore Tests, Dear Maker.",`Planning        what problem? who? what needs?
+Design          architecture, database, screens
+Implementation  write the code
+Testing         unit, integration, system
+Deployment      put it on the server
+Maintenance     fix, secure, add features`,"What is the first step for our project?","Planning and requirements analysis: understand the problem, the users, what the system must do and its constraints. The result is the requirements document (SRS). We don't start by programming."],
+["Exercise 3: the UX words","UX is the whole experience. UI is what you see and touch.","UX is the meal, UI is the plate.",`UX          the overall experience
+UI          buttons, forms, colours, icons
+Usability   how easy it is to use
+User flow   the steps to finish a task
+Wireframe   simple drawing, no colours
+Prototype   a simulation you can test`,"Which tools does the teacher name?","Figma for wireframes, prototypes and teamwork. Google Stitch to turn a text or a sketch into screens."],
+["Exercise 4: the database words","An entity is a thing, an attribute describes it, a relationship links two things.","The primary key is your own ID card. A foreign key is a copy of someone else's.",`DBMS           software that manages databases
+Primary key    unique, never NULL
+Foreign key    refers to another table's key
+Cardinality    how many with how many (1-N, N-N)
+ER diagram     the drawing of the database
+Normalization  less repetition, fewer anomalies`,"Which tools does the teacher name?","MySQL Workbench, dbdiagram.io and draw.io."],
+["Exercise 4: the database of the project (not the teacher's)","An attendance links one student and one session, so it has two foreign keys. An N-N relationship always becomes a table.","Every arrow becomes a foreign key, on the “many” side.",`PROFESSOR  (professor_id, last_name, first_name, email)
+GROUP      (group_id, name)
+STUDENT    (student_id, last_name, first_name, email, #group_id)
+COURSE     (course_id, name, #professor_id)
+SESSION    (session_id, date, number, #course_id, #group_id)
+ATTENDANCE (#student_id, #session_id, present, participated)`,"What is the primary key of ATTENDANCE?","The pair (student_id, session_id): one student has one attendance per session."],
+["Exercise 5: client and server (not the teacher's)","The client asks, the server answers. In three tiers, each level has one job.","Waiter, cook, fridge.",`Tier 1  Presentation  browser: HTML, CSS, JavaScript
+   |  HTTP request / response
+Tier 2  Application   Apache + PHP
+   |  SQL query / result
+Tier 3  Data          MySQL`,"What is a 2-tier architecture?","The client talks directly to the database server, with no level between them."],
+["Exercise 6: recording an attendance (not the teacher's)","Follow the data from the professor's click to the database and back.","Click, send, check, save, answer, show.",`1 Professor ticks "Present"      frontend
+2 JavaScript sends it (AJAX)     HTTP POST
+3 PHP checks session and role    authentication,
+                                 authorization
+4 PHP sends the SQL              backend
+5 MySQL saves it                 database
+6 PHP answers "saved"            HTTP response
+7 JavaScript shows the message   frontend`,"Authentication or authorization?","Authentication: who are you? Authorization: what may you do?"]];
+$("#steps").innerHTML=steps.map(([t,p,m,c,q,a])=>`<div class="step"><div><h3>${t}</h3><p>${p}</p><p class="trick">${m}</p></div><div>${pre(c)}<details><summary>${esc(q)}</summary><p>${a}</p></details></div></div>`).join("");
+
+
+const ex=[{html:"An empty page body.",hints:["Table, then head and body, then rows, then cells."],why:[["The heading","<code>header</code> groups the top of the content. The teacher's version leaves out the session number, but the question asks for it."],["The column titles","<code>th</code> is a heading cell, bold and centred. <code>thead</code> separates the titles from the data, which helps JavaScript later: <code>tbody tr</code> takes only the students."],["One row per student","Three text cells and two checkboxes. Copy the <code>tr</code> for each student."]]},
+{html:"The page of Exercise 1.",hints:["<code>nav</code> for links, <code>aside</code> for what is on the side."],why:[["The navbar","<code>nav</code> tells the browser that this is navigation. <code>href=\"#\"</code> is a temporary address."],["The sidebar","A <code>nav</code> inside an <code>aside</code>: side content that holds links. So the CSS can separate <code>body > nav</code> from <code>aside nav</code>."]]},
+{html:"A new page with a heading, User Sign-up.",hints:["Where does it go, and how? action and method.","A label and an input for each field."],why:[["Where and how","<code>action</code> is the PHP file that receives the data. POST, because a password must not appear in the address."],["The role list","The user sees the text, the server receives the <code>value</code>."],["The fields","<code>name</code> is what PHP reads. The label's <code>for</code> needs an <code>id</code> to match; the teacher's version has only the name, so we add the id."],["Send","A submit button sends every field of the form."]]},
+{html:"nav, aside, header and table are directly in body, from Exercises 1 to 3.",hints:["Three columns have four lines, 1 to 4. So full width is <code>1/4</code>."],why:[["Draw the grid","Three columns and four rows. The numbers you use next are the lines between them, not the boxes."],["Navbar","Row 1, from the first line to the last: full width."],["Sidebar","Starts at row line 2, under the navbar, and stays in the first column."],["Heading and table","Both start at column line 2, to the right of the sidebar. The table is below the heading."]]},
+{html:"The navbar and the sidebar from Exercises 2 and 3.",hints:["Flex on the parent, then choose the direction."],why:[["Sidebar","<code>display: flex</code> goes on the parent of the links. <code>column</code> puts them one under the other."],["Navbar and its advantages","<code>row</code> puts them side by side and <code>gap</code> separates them. <strong>Advantages to write:</strong> easy horizontal alignment, flexible spacing with justify-content, vertical alignment with align-items, adapts to screens with flex-wrap, and no need for float."]]},
+{html:"The whole session page.",hints:["Strong contrast: dark text on a light background."],why:[["Background, text and font","<strong>Justification:</strong> dark blue on white has a strong contrast, so it is easy to read. Arial is a clear font found on every computer, and <code>sans-serif</code> is the replacement."],["The links","<code>text-decoration: none</code> removes the underline. <code>body > nav</code> targets only the top navbar, not the one in the sidebar."],["The table","The light blue separates it from the page. <code>border-collapse: collapse</code> joins the double borders into one."]]},
+{html:"The header with its h1.",hints:["Two parts: the settings on the element, and the film in @keyframes."],why:[["The settings","The name links to the film, 15s is its length, linear is a constant speed, infinite repeats it."],["The film","From where, to where. The teacher starts at 50% and ends at 0%. To cross the whole screen, you could use 100% and -100%."]]}];
+const KEY=/\b(thead|tbody|checkbox|href|action|method|name|select|option|label|grid-template-columns|grid-template-rows|grid-row|grid-column|display|flex-direction|gap|text-decoration|border-collapse|animation-name|animation-duration|animation-iteration-count|transform)\b(?=[:=> ])|@keyframes/g;
+const load=k=>{try{return localStorage.getItem(k)||""}catch{return""}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+document.querySelectorAll(".ex").forEach(el=>{
+ const n=+el.dataset.x,x=ex[n],src=document.getElementById("s"+n).textContent,parts=src.split(/^\/\/@\n/m).slice(1).map(s=>s.replace(/\s+$/,"")),w=el.querySelector(".work");
+ if(parts.length!==x.why.length)console.error("parts mismatch",n,parts.length,x.why.length);
+ w.innerHTML=`<details><summary>What you start from</summary>${x.added?`<p>${x.added}</p>`:""}${pre(x.html)}</details>
+ ${x.hints.map((h,i)=>`<details><summary>Hint ${i+1}</summary><p>${h}</p></details>`).join("")}
+ <label for="try${n}"><b>Your try</b></label><textarea id="try${n}" spellcheck="false" autocapitalize="off" placeholder="Write your code here, or on paper"></textarea>
+ <div class="row"><button class="main" id="show${n}">Show the solution</button><button id="paper${n}">I tried on paper</button><span class="msg" role="status"></span></div>
+ <div class="sol" hidden><div class="row" role="group" aria-label="How to show the solution"><button data-m="full" aria-pressed="true">Full code</button><button data-m="gaps" aria-pressed="false">With gaps</button><button data-m="plan" aria-pressed="false">Plan only</button><button data-copy>Copy code</button></div><div class="parts"></div></div>`;
+ const ta=w.querySelector("textarea"),msg=w.querySelector(".msg"),sol=w.querySelector(".sol"),box2=w.querySelector(".parts");
+ ta.value=load("base-try"+n);ta.addEventListener("input",()=>save("base-try"+n,ta.value));
+ const draw=m=>{box2.className="parts "+m;box2.innerHTML=parts.map((p,i)=>{let h=pre(p);
+   if(m=="gaps"){const g=[];h=`<pre><code>${color(p.replace(KEY,k=>(g.push(k),`§${g.length-1}§`))).replace(/§(\d+)§/g,(_,j)=>`<button class="gap" data-w="${esc(g[j]).replace(/"/g,"&quot;")}" aria-label="Show the missing word">?</button>`)}</code></pre>`}
+   return `<div class="part">${h}<div><h4>${x.why[i][0]}</h4><p class="why">${x.why[i][1]}</p></div></div>`}).join("");
+  sol.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m))};
+ const open=()=>{sol.hidden=false;msg.textContent="Compare line by line and correct yourself.";draw("full")};
+ w.querySelector("#show"+n).addEventListener("click",()=>{if(ta.value.trim().length<30)msg.textContent="Write at least a few lines first. A wrong try still helps you remember.";else open()});
+ w.querySelector("#paper"+n).addEventListener("click",open);
+ sol.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m)draw(b.dataset.m);else if(b.dataset.w){b.textContent=b.dataset.w}else if("copy" in b.dataset)navigator.clipboard.writeText(parts.join("\n")).then(()=>msg.textContent="Copied.",()=>msg.textContent="Copy was blocked. Select the code by hand.")});
+});
+
+
+
+
+}
+</script>
+</body>
+</html>

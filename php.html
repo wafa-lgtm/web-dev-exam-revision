@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHP exam practice</title>
+<meta name="claude:search" content="A study page for learning PHP and MySQL for a web programming exam. It teaches short steps with memory tricks, then every exercise of Tutorial 4: create the database, sign up, check an email, log in with sessions and protect a page. Hints, hidden solutions explained part by part, and a live form that shows what PHP receives. Indigo page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17171a);--ink:light-dark(#19191c,#f1f0ea);--soft:light-dark(#f3f2ec,#242428);--mute:light-dark(#57565c,#b5b3bb);--line:light-dark(#d6d4ca,#3d3d44);--blue:light-dark(#1747d1,#93b1ff);--y:#f7df1e;--code:#1f1f24}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2,h3{line-height:1.12;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(34px,5vw,50px);font-weight:800}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
+p{margin:0 0 12px;max-width:66ch}
+code,pre,textarea{font-family:"JetBrains Mono",Consolas,monospace}code{font-size:.92em;overflow-wrap:anywhere}
+pre{margin:0;background:var(--code);color:#f4f3ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:2}
+pre .c{color:#a9a7b2}pre .s{color:#a6e3a1}pre .k{color:#ffe45c}
+button{font:600 15px Lexend,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.pages{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px max(5vw,16px);background:#19191c}.pages a,.pages b{color:#fff;font-size:15px;padding:8px 0}.pages b{border-bottom:3px solid #f7df1e}</style>
+<nav class="pages" aria-label="Study pages"><a href="javascript.html">JavaScript</a><a href="jquery.html">jQuery</a><a href="ajax.html">AJAX</a><b>PHP</b><a href="design-html-css.html">Tutorials 1 and 2</a></nav>
+
+<style>
+.hero{background:#454f87;color:#fff;--ink:#fff;--bg:#454f87;--blue:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero svg{width:100%;max-height:430px;display:block}
+.fwd{list-style:none;margin:18px 0 0;padding:0;background:#1f1f24;color:#f4f3ee;border-radius:8px;overflow:hidden}
+.fwd li{padding:10px 14px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;font-weight:800;transition:background .2s,color .2s}
+.fwd code{font-weight:400;font-size:13.5px;white-space:pre-wrap}.fwd li.on{background:#fff;color:#19191c}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:270px}}
+#nm{display:block;width:100%;max-width:340px;font:600 22px Lexend,sans-serif;padding:12px;border:0;border-radius:8px;color:#19191c;background:#fff;margin-top:6px}.fwd li{padding:16px}.fwd li:last-child{background:#fff;color:#19191c}.fwd li:last-child code{font:800 24px Lexend,sans-serif}
+</style>
+<header class="hero band"><div class="in">
+<div><h1>The form asks, PHP answers</h1><p>PHP runs on the server. It receives what the form sends, works, and prints HTML. The browser never sees the PHP code. Type a name and follow it.</p><label for="nm"><b>name="username"</b></label><input id="nm" value="Amine" autocomplete="off"></div>
+<ol class="fwd" id="flow"><li>Sent<code id="f1"></code></li><li>Read<code id="f2"></code></li><li>Print<code id="f3"></code></li><li>Seen<code id="f4"></code></li></ol>
+</div></header>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:22px 0 0}
+.how b{display:block;font-size:19px}.how li{border-top:4px solid var(--ink);padding-top:10px}
+.note{background:var(--soft);padding:14px 18px;border-radius:8px;margin-top:26px;max-width:none}
+@media(max-width:760px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+ <h2>How to use this page</h2>
+ <p>The same four moves for every exercise.</p>
+ <ol class="how">
+  <li><b>Try</b>Write your own answer first, on paper or in the box.</li>
+  <li><b>Compare</b>Open the solution and correct yourself in another colour.</li>
+  <li><b>Fill the gaps</b>Switch to “With gaps” and say each missing word before you tap it.</li>
+  <li><b>Rewrite</b>Switch to “Plan only” and write it all. Do it again tomorrow.</li>
+ </ol>
+ <p class="note">Your folder has no teacher solution for Tutorial 4. This code was written for you in the style of your slides (mysqli functions, “or die”) and run on a real PHP and MySQL server. To run it yourself, put the files in the attendance folder of XAMPP or WAMP. When you get the official version, compare the two.</p>
+</div></section>
+
+<style>
+.steps{background:var(--soft)}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.step p{margin-bottom:8px}.trick{font-weight:600}.trick::before{content:"Memory trick: ";color:var(--blue)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band steps"><div class="in">
+ <h2>The ten steps of PHP</h2>
+ <p>The first four are the language, the next three the database, and the last three the login.</p>
+ <div id="steps"></div>
+</div></section>
+
+<style>
+.ex{border-top:6px solid var(--y);padding-top:22px;margin-top:52px}
+.demo{color-scheme:light;background:#fff;color:#19191c;border:2px solid #19191c;border-radius:8px;padding:16px;margin:8px 0 18px;overflow-x:auto}
+.demo table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:10px}.demo th,.demo td{border:1px solid #8a8992;padding:8px 6px;text-align:center}
+.demo th{background:#19191c;color:#fff}.demo input[type=checkbox]{width:22px;height:22px}
+.demo label{display:block;font-weight:600;margin-top:8px}.demo input:not([type=checkbox]){font:16px Lexend,sans-serif;padding:9px;border:1.5px solid #57565c;border-radius:6px;width:100%;max-width:340px;display:block;background:#fff;color:#19191c}
+.demo button{border-color:#19191c;color:#19191c;margin-top:12px}.demo p{margin:4px 0}.error{color:#b3261d;font-size:14px;min-height:20px}
+.ask li{margin-bottom:6px;max-width:66ch}.ask{padding-left:22px}
+textarea{width:100%;min-height:170px;font-size:16px;line-height:1.5;padding:12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;margin:6px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px}
+.msg{font-size:15px;color:var(--mute)}
+.part{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px 26px;padding:16px 0;border-top:1px solid var(--line)}
+.part h4{margin:0 0 4px;font-size:17px}.part p{font-size:15.5px;margin-bottom:8px}
+.gap{min-height:0;padding:0 8px;border:0;border-radius:4px;background:#f7df1e;color:#19191c;font:600 14px/1.5 "JetBrains Mono",monospace}
+.plan pre{display:none}.plan .part{grid-template-columns:minmax(0,1fr)}.plan .why{display:none}
+@media(max-width:820px){.part{grid-template-columns:minmax(0,1fr)}}
+.ex{border-top-color:#454f87}</style>
+<section class="band"><div class="in">
+ <h2>Tutorial 4: PHP</h2>
+ <p>The code stays hidden until you have tried.</p>
+
+ <article class="ex" data-x="0"><h3>Warm-up: receive a form</h3>
+<ol class="ask"><li>The form sends a username with POST to <code>hello.php</code>.</li><li>If it is empty, print “Username is required”. Otherwise print “Hello” and the name.</li></ol>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="1"><h3>Exercise 1: init.php creates the database</h3>
+<ol class="ask"><li>Connect to the MySQL server without choosing a database.</li><li>Create the database <code>attendance</code> if it does not exist, and select it.</li><li>Create the table <code>user_account</code> if it does not exist: user_id, username (50, unique), password (255), email (255, unique), role (student, prof, admin).</li><li>Show a success message, or an error message.</li><li>What happens if you run the file several times? What is the role of IF NOT EXISTS?</li></ol>
+<p><strong>Result to get:</strong> “Database attendance is ready” and “Table user_account is ready”, and the table is visible in phpMyAdmin.</p>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="2"><h3>Exercise 2: signup.php creates an account</h3>
+<ol class="ask"><li>Connect and select the database.</li><li>Get the form data, check that all fields are filled and that the two passwords match.</li><li>Check that the username is free.</li><li>Insert the user with a hashed password, and show a success or error message.</li></ol>
+<p><strong>Two traps in the statement:</strong> it doesn't list the email among the data to get, but the table refuses a row without one, so we read it too. And the Tutorial 2 form sends “professor” and “administrator”, while the table accepts only student, prof and admin, so we change the values in the form.</p>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="3"><h3>Exercise 3: check_email.php answers the AJAX request</h3>
+<ol class="ask"><li>Receive the email sent by AJAX.</li><li>Connect to the database and look for this email.</li><li>Answer whether it is available or already used.</li></ol>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="4"><h3>Exercise 4: log in with a session</h3>
+<ol class="ask"><li><code>login.php</code> contains the form, sent with POST to <code>check_login.php</code>.</li><li>Find the user and check the password with <code>password_verify()</code>.</li><li>If it is correct: start the session, regenerate its ID, store the ID, username and role, and redirect to student.php, professor.php or admin.php.</li><li>Otherwise, show an error.</li></ol>
+<div class="work"></div></article>
+
+ <article class="ex" data-x="5"><h3>Exercise 5: protect the professor's page</h3>
+<ol class="ask"><li>At the top of <code>professor_session.php</code>, start the session.</li><li>Not logged in: go to login.php.</li><li>Logged in but not a professor: refuse and redirect to a suitable page.</li><li>Professor: show the page.</li></ol>
+<div class="work"></div></article>
+</div></section>
+
+<style>.qa{background:var(--soft)}.qa details{border-top:1px solid var(--line);padding:4px 0}.qa summary{color:var(--ink);font-size:17px}.qa pre{margin-bottom:14px}</style>
+<section class="band qa"><div class="in">
+ <h2>Course questions from Chapter 4</h2>
+ <p>Answer out loud, then open.</p>
+ <div id="qa"></div>
+</div></section>
+
+<script id="s0" type=text/plain>
+//@
+<?php
+$username = trim($_POST["username"]);
+//@
+if (empty($username)) {
+    echo "<p>Username is required</p>";
+} else {
+    echo "<p>Hello " . htmlspecialchars($username) . "</p>";
+}
+?>
+</script>
+<script id="s1" type=text/plain>
+//@
+<?php
+mysqli_report(MYSQLI_REPORT_OFF);
+
+$conn = mysqli_connect("localhost", "root", "")
+    or die("Could not connect: " . mysqli_connect_error());
+//@
+mysqli_query($conn, "CREATE DATABASE IF NOT EXISTS attendance")
+    or die("Could not create the database: " . mysqli_error($conn));
+
+mysqli_select_db($conn, "attendance")
+    or die("Could not select the database: " . mysqli_error($conn));
+
+echo "<p>Database attendance is ready</p>";
+//@
+$sql = "CREATE TABLE IF NOT EXISTS user_account (
+    user_id  INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50)  NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    email    VARCHAR(255) NOT NULL UNIQUE,
+    role     ENUM('student', 'prof', 'admin') NOT NULL
+)";
+//@
+mysqli_query($conn, $sql)
+    or die("Could not create the table: " . mysqli_error($conn));
+
+echo "<p>Table user_account is ready</p>";
+
+mysqli_close($conn);
+?>
+</script>
+<script id="s2" type=text/plain>
+//@
+<?php
+mysqli_report(MYSQLI_REPORT_OFF);
+
+$conn = mysqli_connect("localhost", "root", "")
+    or die("Could not connect: " . mysqli_connect_error());
+mysqli_select_db($conn, "attendance")
+    or die("Could not select the database: " . mysqli_error($conn));
+//@
+$username = trim($_POST["username"]);
+$email    = trim($_POST["email"]);
+$password = $_POST["password"];
+$confirm  = $_POST["confirmPassword"];
+$role     = $_POST["role"];
+//@
+if (empty($username) || empty($email) || empty($password) || empty($confirm) || empty($role)) {
+    echo "<p>All fields are required</p>";
+} elseif ($password !== $confirm) {
+    echo "<p>The two passwords are different</p>";
+} else {
+//@
+    $username = mysqli_real_escape_string($conn, $username);
+    $email    = mysqli_real_escape_string($conn, $email);
+    $role     = mysqli_real_escape_string($conn, $role);
+
+    $result = mysqli_query($conn, "SELECT * FROM user_account WHERE username = '$username'");
+
+    if (mysqli_num_rows($result) > 0) {
+        echo "<p>This username already exists</p>";
+    } else {
+//@
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+
+        $sql = "INSERT INTO user_account (username, password, email, role)
+                VALUES ('$username', '$hash', '$email', '$role')";
+//@
+        if (mysqli_query($conn, $sql)) {
+            echo "<p>Account created successfully</p>";
+        } else {
+            echo "<p>Account not created: " . mysqli_error($conn) . "</p>";
+        }
+    }
+}
+
+mysqli_close($conn);
+?>
+</script>
+<script id="s3" type=text/plain>
+//@
+<?php
+require_once("db.php");
+
+$email = mysqli_real_escape_string($conn, trim($_GET["email"]));
+//@
+$result = mysqli_query($conn, "SELECT * FROM user_account WHERE email = '$email'")
+    or die("error");
+//@
+if (mysqli_num_rows($result) > 0) {
+    echo "used";
+} else {
+    echo "available";
+}
+?>
+</script>
+<script id="s4" type=text/plain>
+//@
+<?php
+require_once("db.php");
+
+$username = mysqli_real_escape_string($conn, trim($_POST["username"]));
+$password = $_POST["password"];
+//@
+$result = mysqli_query($conn, "SELECT * FROM user_account WHERE username = '$username'")
+    or die("Problem reading table: " . mysqli_error($conn));
+$user = mysqli_fetch_assoc($result);
+//@
+if ($user && password_verify($password, $user["password"])) {
+//@
+    session_start();
+    session_regenerate_id(true);
+
+    $_SESSION["user_id"]  = $user["user_id"];
+    $_SESSION["username"] = $user["username"];
+    $_SESSION["role"]     = $user["role"];
+//@
+    if ($user["role"] === "student") {
+        header("Location: student.php");
+    } elseif ($user["role"] === "prof") {
+        header("Location: professor.php");
+    } else {
+        header("Location: admin.php");
+    }
+    exit;
+//@
+} else {
+    echo "<p>Wrong username or password</p>";
+}
+?>
+</script>
+<script id="s5" type=text/plain>
+//@
+<?php
+session_start();
+//@
+if (!isset($_SESSION["user_id"]) || !isset($_SESSION["role"])) {
+    header("Location: login.php");
+    exit;
+}
+//@
+if ($_SESSION["role"] !== "prof") {
+    if ($_SESSION["role"] === "student") {
+        header("Location: student.php");
+    } else {
+        header("Location: admin.php");
+    }
+    exit;
+}
+?>
+//@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Session page</title></head>
+<body>
+  <h1>Welcome <?php echo htmlspecialchars($_SESSION["username"]); ?></h1>
+</body>
+</html>
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const color=t=>t.replace(/(\/\/.*)|("[^"\n]*")|\b(echo|if|elseif|else|while|foreach|function|return|true|false|or|exit|require_once)\b|(<)|(>)|(&)/g,(m,c,s,k,l,g)=>c?`<span class="c">${esc(c)}</span>`:s?`<span class="s">${esc(s)}</span>`:k?`<span class="k">${k}</span>`:esc(m));
+const pre=t=>`<pre tabindex="0"><code>${color(t)}</code></pre>`;
+
+
+const steps=[["Open the tags and print","The file ends in .php. The code is between <code>&lt;?php</code> and <code>?&gt;</code>. <code>echo</code> prints into the page, and each instruction ends with <code>;</code>.","echo: the server speaks, the page repeats.",`<?php
+  echo "<h1>Hello</h1>";
+?>`,"You open the .php file by double-clicking it and see the code. Why?","It must go through the server: <code>http://localhost/...</code>"],
+["Put $ before every variable","No <code>let</code>, no <code>const</code>. Texts are glued with a dot, not a plus.","$ costs money in PHP: every variable pays. And PHP glues with a dot of glue.",`$name = "Sara";
+echo "Hello " . $name;
+echo "Hello $name";   // works in double quotes
+echo 'Hello $name';   // prints $name`,"What is the difference between \" \" and ' '?","Double quotes replace the variable with its value. Single quotes print it as it is."],
+["Read the form","The key is the <code>name</code> of the input, not its id. The method of the form decides: <code>$_POST</code> or <code>$_GET</code>.","PHP calls the fields by their name.",`$email = trim($_POST["email"]);
+$page  = $_GET["page"];`,"The form has method=\"POST\" and $_GET is empty. Why?","The data is in <code>$_POST</code>."],
+["Test what you received","<code>empty()</code> is true for nothing typed. <code>isset()</code> is true if the variable exists.","Empty: is the box empty? Isset: is there a box?",`if (empty($username)) {
+  echo "Username is required";
+} elseif ($password !== $confirm) {
+  echo "Passwords are different";
+} else {
+  echo "OK";
+}`,"Which one tests if a user is logged in?","<code>isset($_SESSION[\"user_id\"])</code>"],
+["Connect to MySQL","Server, user, password, then choose the database. The connection <code>$conn</code> is the first argument of nearly all the functions that follow.","Phone the office, then ask for the department.",`$conn = mysqli_connect("localhost", "root", "")
+    or die("Could not connect: " . mysqli_connect_error());
+mysqli_select_db($conn, "attendance")
+    or die("Database not found: " . mysqli_error($conn));`,"What does die() do?","It prints the message and stops the script."],
+["Send a query","Write the SQL in a text, then send it. Text values go in single quotes inside the SQL.","Connection first, question second.",`$sql = "SELECT * FROM user_account WHERE username = '$username'";
+$result = mysqli_query($conn, $sql);`,"Write the SQL that adds a row.","<code>INSERT INTO user_account (username, email) VALUES ('amine', 'a@b.dz')</code>"],
+["Read the result","Count the rows, or take them one by one. <code>fetch_assoc</code> gives a row that you read by column name.","num_rows: how many? fetch: bring me one.",`if (mysqli_num_rows($result) > 0) { echo "Found"; }
+
+while ($row = mysqli_fetch_assoc($result)) {
+  echo "<p>" . $row["username"] . "</p>";
+}`,"Why does the while loop stop?","With no row left, fetch gives an empty result, which counts as false."],
+["Never store a password as it is","Hash it to store it, verify it to compare. The hash is different each time, so you can't compare with <code>===</code>.","Hash going in, verify coming back.",`$hash = password_hash($password, PASSWORD_DEFAULT);
+password_verify($password, $hash);   // true or false`,"Why is the password column VARCHAR(255)?","The hash is long, much longer than the password."],
+["Remember the user with a session","HTTP forgets everything between two pages. A session keeps values on the server. Call <code>session_start()</code> on every page that uses it, before any HTML.","A cloakroom: your coat stays inside, you carry only the ticket.",`session_start();
+$_SESSION["username"] = "amine";   // write
+echo $_SESSION["username"];        // read, on another page`,"Where are the session data, and what does the browser keep?","The data is on the server. The browser keeps only the session ID, in a cookie."],
+["Redirect, then stop","<code>header(\"Location: ...\")</code> sends the user to another page. Nothing may be printed before it. Always add <code>exit</code>.","Show the door, then lock it.",`header("Location: login.php");
+exit;`,"What happens without exit?","The rest of the page still runs, so the protected content could be sent."]];
+$("#steps").innerHTML=steps.map(([t,p,m,c,q,a])=>`<div class="step"><div><h3>${t}</h3><p>${p}</p><p class="trick">${m}</p></div><div>${pre(c)}<details><summary>${esc(q)}</summary><p>${a}</p></details></div></div>`).join("");
+
+
+const ex=[{html:`<form action="hello.php" method="POST">
+  <input type="text" name="username">
+  <input type="submit">
+</form>`,hints:["The key in <code>$_POST</code> is the name of the input.","Test with <code>empty()</code>."],
+why:[["Read the field","<code>trim</code> removes the spaces at both ends, so a name made of spaces counts as empty."],["Answer","The dot glues the texts. <code>htmlspecialchars</code> turns <code>&lt;</code> into harmless text, so nobody can inject HTML into your page."]]},
+{html:`No HTML. Create the file init.php in the attendance folder,
+then open http://localhost/attendance/init.php`,hints:["Four moves: connect, create the database, select it, create the table.","Every move has the same shape: do it, or die with a message."],
+why:[["Connect to the server only","No fourth argument, because the database doesn't exist yet. The first line makes recent PHP versions return false on an error, so that your <code>or die</code> messages work. On paper, the slides' style without it is fine."],["Create, then select","<strong>IF NOT EXISTS:</strong> without it, the second run stops with “database exists”. With it, MySQL creates only what is missing and keeps the existing data. Write this as the answer to the question. Then select it, or MySQL won't know where to put the table."],["Describe the table","One line per column: name, type, constraints. AUTO_INCREMENT numbers the users by itself. UNIQUE forbids two identical usernames or emails. ENUM accepts only the listed values."],["Create it and tell the user","We reach the success message only if no <code>die</code> stopped the script. So no <code>if</code> is needed."]]},
+{html:`<form action="signup.php" method="POST">
+  <input type="text" name="username" placeholder="Username">
+  <input type="email" name="email" placeholder="Email">
+  <input type="password" name="password" placeholder="Password">
+  <input type="password" name="confirmPassword" placeholder="Confirm password">
+  <select name="role">
+    <option value="">Select a role</option>
+    <option value="student">Student</option>
+    <option value="prof">Professor</option>
+    <option value="admin">Administrator</option>
+  </select>
+  <input type="submit">
+</form>`,added:"Put this in signup.html. Compared with Tutorial 2 we add username and confirmPassword, and the role values match the ENUM of the table.",hints:["Think of doors in a row: filled? same passwords? free username? Only then, insert.","To check the username: SELECT, then <code>mysqli_num_rows($result) > 0</code>.","Hash with <code>password_hash($password, PASSWORD_DEFAULT)</code>."],
+why:[["Connect and select","The same block as before. You will write it in every database exercise, so make it automatic."],["Get the data","One variable per field. We don't trim the passwords, because a space can be part of one."],["Check before touching the database","Cheap tests first. JavaScript already checks the form, but a user can turn it off, so the server must check again."],["Is the username free?","If the search finds a row, the name is taken. <code>mysqli_real_escape_string</code> neutralises quotes in what the user typed. Without it, an attacker could change your SQL; this is called SQL injection."],["Hash and prepare the INSERT","The columns and the values must be in the same order. <code>user_id</code> is missing on purpose: MySQL fills it. We store the hash, never the password."],["Tell the user","<code>mysqli_query</code> returns true or false for an INSERT. It also fails if the email is already used, because that column is UNIQUE."]]},
+{html:`db.php, the connection kept in its own file, as your slides advise:
+
+<?php
+mysqli_report(MYSQLI_REPORT_OFF);
+$conn = mysqli_connect("localhost", "root", "")
+    or die("Could not connect: " . mysqli_connect_error());
+mysqli_select_db($conn, "attendance")
+    or die("Could not select the database: " . mysqli_error($conn));
+?>`,added:"If the question asks you to connect, write these lines in place of require_once.",hints:["It is the username check of Exercise 2, with the email.","Print one word only, with no HTML. JavaScript compares it."],
+why:[["Receive the email","We use <code>$_GET</code> because our AJAX code sends with GET. If yours uses POST, write <code>$_POST</code>. The two sides must agree."],["Look for it","The same search as for the username. <code>require_once</code> brings in <code>$conn</code> from db.php."],["Answer with one word","This <code>echo</code> is what arrives in <code>responseText</code>. No tags and no sentence, because the JavaScript tests <code>=== \"available\"</code>."]]},
+{html:`login.php:
+
+<form action="check_login.php" method="POST">
+  <label for="username">Username:</label>
+  <input type="text" id="username" name="username">
+  <label for="password">Password:</label>
+  <input type="password" id="password" name="password">
+  <input type="submit" value="Log in">
+</form>`,added:"The code to write is check_login.php. db.php is the connection file shown in Exercise 3.",hints:["Search by username only. The password can't be searched, because the table holds its hash.","Order when it is correct: start, regenerate, store, redirect, exit."],
+why:[["Receive","The password isn't used in the SQL, so it needs no escaping."],["Find the user","<code>fetch_assoc</code> gives the row, or nothing if the username doesn't exist. No loop, since the username is unique."],["Check both things","First, does the user exist? Then, is the password right? <code>password_verify</code> takes the typed password first and the stored hash second."],["Open the session","A new ID after the login stops an attacker from using an old ID he knew; this is session fixation. We store the role because Exercise 5 needs it. We never store the password."],["Send each one to his page","The role in the table is <code>prof</code>, not professor. <code>exit</code> stops the script after the redirection."],["One message for both errors","We don't say which one is wrong. Otherwise an attacker would learn which usernames exist."]]},
+{html:`The sessions come from check_login.php:
+$_SESSION["user_id"], $_SESSION["username"], $_SESSION["role"]`,hints:["Two guards in a row: are you logged in? are you a professor?","Each guard ends with <code>header</code> and <code>exit</code>."],
+why:[["Start before everything","It must be the very first thing in the file. Even one empty line of HTML before it can break the redirection."],["First guard: who are you?","No session variable means that nobody logged in. <code>!isset</code> reads “does not exist”."],["Second guard: are you allowed?","Logged in, but the wrong role. Knowing who you are is <strong>authentication</strong>. Knowing what you may do is <strong>authorization</strong>. The statement says “professor”, but the value in the table is <code>prof</code>."],["The page itself","Only a professor gets this far, so no <code>else</code> is needed. The rest is the HTML of Tutorial 2."]]}];
+const KEY=/\b(mysqli_connect|mysqli_select_db|mysqli_query|mysqli_num_rows|mysqli_fetch_assoc|mysqli_real_escape_string|password_hash|password_verify|session_start|session_regenerate_id|header|empty|isset|exit|die|trim|require_once|IF NOT EXISTS|AUTO_INCREMENT|PRIMARY KEY|UNIQUE|ENUM|INSERT INTO|VALUES)\b|\$_(POST|GET|SESSION)/g;
+const load=k=>{try{return localStorage.getItem(k)||""}catch{return""}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+document.querySelectorAll(".ex").forEach(el=>{
+ const n=+el.dataset.x,x=ex[n],src=document.getElementById("s"+n).textContent,parts=src.split(/^\/\/@\n/m).slice(1).map(s=>s.replace(/\s+$/,"")),w=el.querySelector(".work");
+ if(parts.length!==x.why.length)console.error("parts mismatch",n,parts.length,x.why.length);
+ w.innerHTML=`<details><summary>What you start from</summary>${x.added?`<p>${x.added}</p>`:""}${pre(x.html)}</details>
+ ${x.hints.map((h,i)=>`<details><summary>Hint ${i+1}</summary><p>${h}</p></details>`).join("")}
+ <label for="try${n}"><b>Your try</b></label><textarea id="try${n}" spellcheck="false" autocapitalize="off" placeholder="Write your PHP here, or on paper"></textarea>
+ <div class="row"><button class="main" id="show${n}">Show the solution</button><button id="paper${n}">I tried on paper</button><span class="msg" role="status"></span></div>
+ <div class="sol" hidden><div class="row" role="group" aria-label="How to show the solution"><button data-m="full" aria-pressed="true">Full code</button><button data-m="gaps" aria-pressed="false">With gaps</button><button data-m="plan" aria-pressed="false">Plan only</button><button data-copy>Copy code</button></div><div class="parts"></div></div>`;
+ const ta=w.querySelector("textarea"),msg=w.querySelector(".msg"),sol=w.querySelector(".sol"),box2=w.querySelector(".parts");
+ ta.value=load("php-try"+n);ta.addEventListener("input",()=>save("php-try"+n,ta.value));
+ const draw=m=>{box2.className="parts "+m;box2.innerHTML=parts.map((p,i)=>{let h=pre(p);
+   if(m=="gaps"){const g=[];h=`<pre><code>${color(p.replace(KEY,k=>(g.push(k),`§${g.length-1}§`))).replace(/§(\d+)§/g,(_,j)=>`<button class="gap" data-w="${esc(g[j]).replace(/"/g,"&quot;")}" aria-label="Show the missing word">?</button>`)}</code></pre>`}
+   return `<div class="part">${h}<div><h4>${x.why[i][0]}</h4><p class="why">${x.why[i][1]}</p></div></div>`}).join("");
+  sol.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m))};
+ const open=()=>{sol.hidden=false;msg.textContent="Compare line by line and correct yourself.";draw("full")};
+ w.querySelector("#show"+n).addEventListener("click",()=>{if(ta.value.trim().length<30)msg.textContent="Write at least a few lines first. A wrong try still helps you remember.";else open()});
+ w.querySelector("#paper"+n).addEventListener("click",open);
+ sol.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m)draw(b.dataset.m);else if(b.dataset.w){b.textContent=b.dataset.w}else if("copy" in b.dataset)navigator.clipboard.writeText(parts.join("\n")).then(()=>msg.textContent="Copied.",()=>msg.textContent="Copy was blocked. Select the code by hand.")});
+});
+
+
+const qa=[["PHP or JavaScript: what is the difference?","JavaScript runs in the browser and the user can see it. PHP runs on the server and the user sees only its result."],["GET or POST?","GET puts the data in the address: visible, limited, good for asking. POST puts it in the body of the request: good for passwords and for changing data."],["== or === ?","<code>==</code> compares the values. <code>===</code> compares the value and the type."],["Cookie or session?","A cookie is stored in the browser and sent back at each request. A session is stored on the server, and the browser has only its ID. The session is safer."],["Why do we need them?","HTTP is stateless: it remembers nothing between two requests."],["Create, read and delete a cookie.","It must be set before any HTML, and it is visible only at the next page load. To delete it, give it a date in the past.",`setcookie("name", "Amine", time() + 3600);  // 1 hour
+echo $_COOKIE["name"];
+setcookie("name", "", time() - 3600);`],["Count the visits with a session.","An example from your slides. The first time, create the counter. After that, add 1.",`<?php
+session_start();
+if (!isset($_SESSION["visits"])) {
+  $_SESSION["visits"] = 1;
+} else {
+  $_SESSION["visits"]++;
+}
+echo "Visits: " . $_SESSION["visits"];
+?>`],["How do you log out?","Empty the session, destroy it, redirect.",`session_start();
+$_SESSION = array();
+session_destroy();
+header("Location: login.php");
+exit;`],["Go through an array with foreach.","With the value alone, or with the key and the value.",`$marks = array("Amine" => 14, "Sara" => 16);
+foreach ($marks as $name => $mark) {
+  echo "<p>$name: $mark</p>";
+}`],["Show all the users in a table.","Connect, select, loop, print.",`$result = mysqli_query($conn, "SELECT * FROM user_account ORDER BY username ASC");
+echo "<table>";
+while ($row = mysqli_fetch_assoc($result)) {
+  echo "<tr><td>" . $row["username"] . "</td><td>" . $row["email"] . "</td></tr>";
+}
+echo "</table>";`],["Change and delete a record in SQL.","Never forget WHERE, or every row changes.",`UPDATE user_account SET role = 'admin' WHERE username = 'amine';
+DELETE FROM user_account WHERE user_id = 3;`],["Read and write a file.","r reads, w writes and erases what was there.",`$fp = fopen("file.txt", "w");
+fwrite($fp, "Hello");
+fclose($fp);
+echo file_get_contents("file.txt");`],["A mistake in the slides to avoid","Some slides write <code>mysqli_select_db(\"attendance\", $dbLocalhost)</code>. The correct order is the connection first: <code>mysqli_select_db($conn, \"attendance\")</code>."]];
+$("#qa").innerHTML=qa.map(([q,a,c])=>`<details><summary>${q}</summary><p>${a}</p>${c?pre(c):""}</details>`).join("");
+
+const fl=()=>{const v=$("#nm").value;$("#f1").textContent="username="+encodeURIComponent(v);$("#f2").textContent='$_POST["username"]  →  "'+v+'"';$("#f3").textContent='echo "Hello " . $username;';$("#f4").textContent="Hello "+v};$("#nm").addEventListener("input",fl);fl();
+}
+</script>
+</body>
+</html>
