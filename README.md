@@ -44,4 +44,4 @@ To run the PHP solutions:
 
 ## About the solutions
 
-The solutions of Tutorials 3 and 4, and of Tutorial 1 Exercises 5 and 6 with the database schema, were written with Claude and are not the teacher's. The others follow the teacher's solutions.
+The solutions of Tutorials 3 and 4, and of Tutorial 1 Exercises 5 and 6 with the database schema, were written with AI assistance and are not the teacher's. The others follow the teacher's solutions.
