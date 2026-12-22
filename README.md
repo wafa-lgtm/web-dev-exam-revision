@@ -17,6 +17,8 @@ Third-year computer science students taking the module.
 | Page | Exercises |
 |---|---|
 | `javascript.html` | Tutorial 3, Ex 1-3 |
+| `pdf/javascript-rules.pdf` | JavaScript rules to print before the exam |
+| `pdf/javascript-practice-sheet-2.pdf` | Extra JavaScript exercises with answers, covering Tutorial 3, Ex 1-3 |
 | `jquery.html` | Tutorial 3, Ex 4-5 |
 | `ajax.html` | Tutorial 3, Ex 6-7 |
 | `php.html` | Tutorial 4, Ex 1-5 |
