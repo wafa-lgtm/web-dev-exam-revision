@@ -16,6 +16,7 @@ Third-year computer science students taking the module.
 
 | Page | Exercises |
 |---|---|
+| `course.html` | The course of every chapter in the exam, in 84 short lessons with 243 exercises |
 | `javascript.html` | Tutorial 3, Ex 1-3 |
 | `pdf/javascript-rules.pdf` | JavaScript rules to print before the exam |
 | `pdf/javascript-practice-sheet-2.pdf` | Extra JavaScript exercises with answers, covering Tutorial 3, Ex 1-3 |

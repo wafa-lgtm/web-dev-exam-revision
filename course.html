@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course made simple</title>
+<meta name="description" content="A simplified course for a web programming exam: how the web works, HTML, JavaScript, jQuery, AJAX, PHP forms and files, MySQL, cookies, sessions and login. Each short lesson has an important point, an example and a memory trick, then exercises: multiple choice, fill in the blanks, true or false, ordering lines and matching. Missed questions come back. Yellow start page with a coloured progress board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17171a);--ink:light-dark(#19191c,#f1f0ea);--soft:light-dark(#f3f2ec,#242428);--mute:light-dark(#57565c,#b5b3bb);--line:light-dark(#d6d4ca,#3d3d44);--blue:light-dark(#1747d1,#93b1ff);--y:#f7df1e;--code:#1f1f24}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+h1,h2,h3{line-height:1.12;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(34px,5vw,50px);font-weight:800}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
+p{margin:0 0 12px;max-width:66ch}
+code,pre,textarea{font-family:"JetBrains Mono",Consolas,monospace}code{font-size:.92em;overflow-wrap:anywhere}
+pre{margin:0;background:var(--code);color:#f4f3ee;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.6;tab-size:2}
+pre .c{color:#a9a7b2}pre .s{color:#a6e3a1}pre .k{color:#ffe45c}
+button{font:600 15px Lexend,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.pages{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px max(5vw,16px);background:#19191c}.pages a,.pages b{color:#fff;font-size:15px;padding:8px 0}.pages b{border-bottom:3px solid #f7df1e}</style>
+<nav class="pages" aria-label="Study pages"><b>Course</b><a href="javascript.html">JavaScript</a><a href="jquery.html">jQuery</a><a href="ajax.html">AJAX</a><a href="php.html">PHP</a><a href="design-html-css.html">Tutorials 1 and 2</a></nav>
+<style>
+.home{background:#f7df1e;color:#19191c;--ink:#19191c;--bg:#f7df1e}
+.home .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.home .row button{background:#19191c;color:#fff}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.board a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 16px 13px;background:var(--c);color:#fff;text-decoration:none;border-radius:8px;position:relative;overflow:hidden}
+.board b{font-size:18px}.board span{font-size:14px}.board i{position:absolute;left:0;bottom:0;height:6px;background:#fff;width:var(--w)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+@media(max-width:760px){.home .in{grid-template-columns:minmax(0,1fr)}}
+.top{background:var(--c);color:#fff;--ink:#fff;--blue:#fff}.top a{color:#fff}.top h1{font-size:clamp(28px,4.4vw,42px)}.top.band{padding-block:26px 30px}
+.top p{margin:0 0 8px}.top button{border-color:#fff}.top select{font:600 16px Lexend,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;border:0;max-width:100%;background:#fff;color:#19191c}
+.les{max-width:820px}.les p{font-size:17px}.les pre{margin:14px 0}
+.key{background:#fff3a6;color:#19191c;padding:14px 18px;border-radius:8px;margin:14px 0;max-width:none}.key b:first-child{display:block}
+.trick{font-weight:600}.trick::before{content:"Memory trick: ";color:var(--blue)}
+.q{border:2px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0;max-width:820px}.q>p:first-of-type{font-weight:600;font-size:17px;white-space:pre-wrap}
+.kind{font-size:14px;color:var(--mute);margin-bottom:4px}
+.opts{display:grid;gap:8px}.opts button{text-align:left;font-weight:400;font-size:16px;border-color:var(--line);overflow-wrap:anywhere}
+.opts button.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opts button.ok{background:#d9f5dd;color:#0d3d18;border-color:#17692f;opacity:1}.opts button.no{background:#ffe3df;color:#5e110a;border-color:#b3261d}
+.q pre.fill{white-space:pre-wrap;font-size:16px;line-height:2.3}
+.q pre input{font:16px "JetBrains Mono",Consolas,monospace;height:38px;padding:4px 8px;border:2px solid #f7df1e;border-radius:6px;background:#fff;color:#19191c;max-width:100%}
+.q pre input.ok{background:#d9f5dd;border-color:#5fd07a}.q pre input.no{background:#ffd3cd;border-color:#ff8272}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.bank button{font-family:"JetBrains Mono",monospace;padding:6px 12px}
+.lines button{font:15px/1.5 "JetBrains Mono",Consolas,monospace;white-space:pre-wrap}.done{counter-reset:n;list-style:none;padding:0;margin:0 0 12px}.done:empty{display:none}
+.done li{counter-increment:n;background:var(--soft);padding:8px 12px;border-radius:6px;margin-bottom:5px;font:15px/1.5 "JetBrains Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.done li::before{content:counter(n) ". ";color:var(--mute)}
+.done li.ok{background:#d9f5dd;color:#0d3d18}.done li.no{background:#ffe3df;color:#5e110a}.done li.ok::before,.done li.no::before{color:inherit}
+.pairs{display:grid;gap:8px}.pairs label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center}.pairs select{font:16px Lexend,sans-serif;min-height:44px;padding:6px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.pairs select.ok{border-color:#17692f;background:#d9f5dd;color:#0d3d18}.pairs select.no{border-color:#b3261d;background:#ffe3df;color:#5e110a}
+.fb{margin:12px 0 0;padding:12px 16px;border-radius:8px;max-width:none}.fb.ok{background:#d9f5dd;color:#0d3d18}.fb.no{background:#ffe3df;color:#5e110a}.fb pre{margin-top:8px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;max-width:820px}.bar i{display:block;height:100%;background:var(--c,#17692f);transition:width .3s}
+</style>
+<main id="app"><section class="band"><div class="in"><h1>Course made simple</h1><p>Loading the lessons...</p></div></section></main>
+<script>
+const R=String.raw,L=(t,p,key,code,trick,q)=>({t,p,key,code,trick,q}),M=(q,a,w,y)=>({k:"m",q,a,w,y}),T=(q,a,y)=>({k:"t",q,a,y}),F=(q,c,w,y)=>({k:"f",q,c,w,y}),O=(q,a,y)=>({k:"o",q,a,y}),K=(q,a,y)=>({k:"k",q,a,y});
+const course=[
+{id:"web",n:"How the web works",s:"Chapter 1",c:"#c8402c",l:[
+L("Web application, website, desktop app","A <b>web application</b> is a program stored on a remote server that you use through a browser. A <b>website</b> is mostly fixed content to read. A <b>desktop application</b> is installed on one machine.","The difference is where the code runs and how much the user can interact.","","Gmail is a web app, a restaurant menu page is a website, Word on your PC is a desktop app.",[
+M("A web application is…","a program stored on a server and used through a browser",["a program installed on your computer","a page that never changes","another name for the Internet"],"The two words to write are remote server and browser."),
+T("A desktop application is delivered through a browser.",false,"It is installed and runs locally on one machine.")]),
+L("The Internet is not the Web","The <b>Internet</b> is the network of networks that connects computers everywhere. The <b>Web</b> is only one service that runs on it, like email and file transfer (FTP).","Internet uses TCP/IP. The Web uses HTTP on top of TCP/IP. Email and FTP use the Internet without HTTP.","","The Internet is the road. The Web is one of the trucks on it.",[
+M("Which one is a service running on the Internet?","The Web",["TCP/IP cables","The browser window","The computer"],"Email and FTP are other services."),
+T("Email needs HTTP to travel on the Internet.",false,"Email uses the Internet without using HTTP."),
+F("Complete.","Web = «HTTP» on top of «TCP/IP»",["FTP","DNS","HTML"],"HTTP is the language, TCP/IP carries it.")]),
+L("Protocols, one on top of the other","A <b>protocol</b> is a set of rules that computers agree on to talk. Several work together, each one using the one below.","From top to bottom: HTTP, TCP, IP, connection.",R`HTTP         requests and responses for web pages
+TCP          cuts into packets, checks they all arrive
+IP           puts the address on each packet and routes it
+Connection   Wi-Fi, cable or mobile: carries the signal`,"Happy Teachers In Class: HTTP, TCP, IP, Connection.",[
+O("Put the layers in order, from top to bottom.",["HTTP","TCP","IP","Connection"],"Happy Teachers In Class."),
+K("Who does what?",[["HTTP","defines requests and responses"],["TCP","guarantees that everything arrives"],["IP","addresses and routes each packet"]],"TCP is reliable delivery, IP is addressing."),
+T("IP alone guarantees that packets arrive.",false,"Reliability comes from TCP, which asks again for missing packets.")]),
+L("Packets","A file is cut into small <b>packets</b>. Each packet has a <b>header</b> (addresses, packet number, total, protocol) and a <b>payload</b> (the data itself).","Three advantages: a lost packet is sent again alone, packets can take different routes, and the numbers put them back in order.","","A letter: the header is the envelope, the payload is the paper inside.",[
+M("What is in the payload?","The data being sent",["The IP addresses","The packet number","The protocol"],"Everything else is in the header."),
+M("One packet out of 12 is lost. What happens?","Only that packet is sent again",["The whole file is sent again","The file stays incomplete","The server is changed"],"This is why files are cut into packets."),
+F("Complete the parts of a packet.","packet = «header» + «payload»",["body","footer","address"],"Envelope, then content.")]),
+L("Client and server","The <b>client</b> is the device and browser that asks. The <b>server</b> is the computer where the resource is stored, and it answers. The client sends an HTTP <b>request</b>, the server sends back an HTTP <b>response</b>.","These are roles, not machines: one computer can be a client for one task and a server for another.","","The client orders, the server serves.",[
+M("Which one can be a client?","A phone, a laptop or a smart TV",["Only a laptop","Only the computer that stores the files","Only a server"],"A client is defined by what it does."),
+T("The same computer can be a client and a server.",true,"Client and server describe behaviour, not hardware."),
+K("The road analogy: match.",[["Internet connection","the street"],["TCP/IP","the vehicle"],["DNS","the address book"],["HTTP","the language of the order"],["Files","the goods"]],"Your computer is the house, the server is the shop.")]),
+L("DNS: names become numbers","People remember names such as mozilla.org. Computers need an IP address such as 192.0.2.172. <b>DNS</b> (Domain Name System) translates the name into the address, before any request is sent.","One site can have several IP addresses, because big sites use many servers and your location matters.","","DNS is the contacts list of your phone: you tap a name, it dials a number.",[
+M("What does DNS do?","It translates a domain name into an IP address",["It encrypts the page","It cuts files into packets","It displays the page"],"Domain Name System."),
+T("The browser contacts the web server first, then asks DNS.",false,"DNS comes first: without the address, the browser can't reach the server."),
+M("Two friends get different IPs for the same site. Why?","The site runs on many servers, chosen by location",["One of them has a virus","The site was hacked","DNS made a mistake"],"One name, many servers.")]),
+L("The parts of a URL","A URL says how, where and what: <b>protocol</b>, <b>domain</b>, <b>path</b>. Read a domain from right to left, from general to specific: <code>developer</code> is a <b>subdomain</b> of mozilla.org.","URL = Uniform Resource Locator.",R`https://   developer.mozilla.org   /en-US/
+protocol   domain                  path
+(how)      (where)                 (what)`,"How, where, what.",[
+F("Name the three parts of https://support.mozilla.org/fr/","https = «protocol», support.mozilla.org = «domain», /fr/ = «path»",["port","packet","tag"],"How, where, what."),
+M("In developer.mozilla.org, what is “developer”?","A subdomain",["A path","A protocol","An IP address"],"It is the most specific part of the domain.")]),
+L("HTTP or HTTPS","The S means <b>secure</b>: the traffic between you and the server is encrypted. With HTTP, others can read the data on the way.","The padlock in the address bar means HTTPS. Browsers use it by default today.","","S for Secret.",[
+M("What does HTTPS add?","The traffic is encrypted",["The page loads without a server","The page has more colours","The data is never lost"],"Others can't read the data in transit."),
+T("If you type no protocol, today's browsers assume HTTPS.",true,"HTTP must be typed explicitly.")]),
+L("A request and a response","The two main methods are <b>GET</b> (ask for a page) and <b>POST</b> (send data, such as a form). A response has a <b>status line</b>, <b>headers</b> and a <b>body</b>.","Headers are key-value pairs, and both requests and responses can have them.",R`GET /en-US/ HTTP/2              method, path, version
+Host: developer.mozilla.org     header
+
+HTTP/2 200                      status line
+content-type: text/html         header
+<!doctype html> ...             body`,"GET to get, POST to post a letter.",[
+M("Which method sends a form to the server?","POST",["GET","HOST","PATH"],"GET asks for a page or resource."),
+F("Complete the request for the page /home on univ-alger.dz.","«GET» /home HTTP/2\n«Host»: univ-alger.dz",["POST","Body","URL"],"Method and path first, then the Host header."),
+M("Where is the HTML in a response?","In the body",["In the status line","In the headers","In the URL"],"The headers only give information, such as type and length.")]),
+L("Status codes","The first digit tells you the family: <b>2</b> success, <b>3</b> redirection, <b>4</b> error of the client, <b>5</b> error of the server.","Learn six: 200, 301, 400, 403, 404, 503.",R`200  OK
+301  moved permanently
+400  bad request
+403  forbidden: you have no permission
+404  not found: wrong URL
+503  service unavailable, often maintenance`,"2 is a tick, 3 is an arrow, 4 is your fault, 5 is their fault.",[
+K("Match the code.",[["200","OK"],["301","moved permanently"],["403","forbidden"],["404","not found"],["503","service unavailable"]],"4 is your fault, 5 is their fault."),
+M("You mistyped the address. Which code?","404",["200","301","503"],"The fault is on the client side."),
+M("Which family means a server error?","5xx",["2xx","3xx","4xx"],"For example 503.")]),
+L("The full journey of a page","This is the classic exam question. The course gives four steps.","Write the technology with each step: DNS, HTTP over TCP/IP, 200 OK, rendering.",R`1. The browser asks DNS for the server's IP address
+2. It sends an HTTP request to that address, over TCP/IP
+3. The server answers 200 OK and sends the files in packets
+4. The browser reassembles the packets and displays the page`,"Ask, request, answer, assemble.",[
+O("Put the journey in order.",["Ask DNS for the IP address","Send the HTTP request","The server answers 200 OK with packets","The browser reassembles and displays the page"],"Ask, request, answer, assemble."),
+T("One page usually means one single request.",false,"The browser also requests each image, style and script: many requests.")]),
+L("HTML, CSS, JavaScript, and assets","<b>Code files</b> are interpreted by the browser: HTML for structure, CSS for style, JavaScript for behaviour. <b>Assets</b> are the rest: images, videos, PDFs.","HTML says what it is, CSS how it looks, JavaScript how it behaves.","","A house: walls, paint, electricity.",[
+K("Match.",[["HTML","structure and content"],["CSS","style and layout"],["JavaScript","behaviour"]],"Walls, paint, electricity."),
+M("Which one is an asset?","A photo",["An HTML file","A CSS file","A JavaScript file"],"Assets are not interpreted as code.")]),
+L("Static, dynamic, and three tiers","A <b>static</b> page is a ready-made file, the same for everybody, and very fast. A <b>dynamic</b> page is built for each request by a program, often with a database.","The three tiers: presentation (browser), logic (server with PHP), data (MySQL). The browser only sees the final HTML.",R`Browser   --request-->   Web server + PHP   --query-->   MySQL
+Browser   <---HTML----   Web server + PHP   <--rows---   MySQL`,"Static is a printed menu. Dynamic is a cook who prepares your plate.",[
+M("A page that shows your own notes is…","dynamic",["static","an asset","a protocol"],"It is built for you from the database."),
+F("Name the three tiers.","«presentation», «logic», «data»",["protocol","style","packet"],"Browser, PHP, MySQL."),
+T("The browser can read the PHP code of a page.",false,"PHP runs on the server. The browser receives only HTML.")]),
+L("Server side or client side","<b>Server side</b>: PHP, Python/Django, Node.js, Ruby on Rails, ASP.NET. <b>Client side</b>: HTML, CSS, JavaScript, in the browser. Client code reacts fast, but the user can see it and change it.","Client-side checks are for comfort. Security checks must be done on the server.","","Never let the student correct his own exam: check again on the server.",[
+M("Where does PHP run?","On the server",["In the browser","In the DNS","In the cable"],"JavaScript runs in the browser."),
+M("Why can't you trust a JavaScript check for security?","The user can see and modify the code",["JavaScript is too slow","JavaScript can't read forms","The server deletes it"],"So PHP must check again."),
+K("What replaced them?",[["Flash","HTML5 video, canvas, CSS animation"],["Java applets","JavaScript and browser APIs"],["Full page reloads","Ajax and fetch"]],"Standards replaced plug-ins.")])
+]},
+{id:"html",n:"HTML",s:"Chapter 2, without CSS",c:"#b4450f",l:[
+L("What HTML is, and the skeleton","HTML means <b>HyperText Markup Language</b>. It describes the structure of a page with elements. Every page has the same skeleton.","head is information about the page. body is everything you see.",R`<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>My page</title>
+  </head>
+  <body>
+    <h1>Hello</h1>
+  </body>
+</html>`,"Head thinks, body shows.",[
+O("Put the skeleton in order.",["<!DOCTYPE html>","<html>","<head> ... </head>","<body> ... </body>","</html>"],"The declaration first, then html around head and body."),
+M("Where does the text of <title> appear?","In the browser's tab",["At the top of the page","In the footer","Nowhere, it is a comment"],"It is in head, so it isn't part of the visible page."),
+M("What does <!DOCTYPE html> say?","This is an HTML5 document",["The page is in English","The page uses CSS","The page is secure"],"It is the first line.")]),
+L("Elements and attributes","An <b>element</b> goes from the start tag to the end tag, and elements can be nested. An <b>attribute</b> gives extra information. It is always in the start tag, written name=\"value\".","Structure: tag, attribute, value, content.",R`<a href="https://univ-alger.dz">My university</a>
+ tag  attribute  value            content`,"The attribute is a label stuck on the opening door.",[
+F("Make a link to page2.html.","<«a» «href»=\"page2.html\">Next</a>",["link","src","p"],"a for the link, href for the address."),
+T("An attribute can be written in the end tag.",false,"Always in the start tag.")]),
+L("What HTML5 brought","New <b>semantic</b> tags (header, nav, section, article, aside, footer), audio and video without plug-ins, canvas, SVG, geolocation, web storage, web workers, drag and drop, and new form fields with validation.","Semantic means that the name of the tag says what the content is.",R`<header>   top of the page or section
+<nav>      navigation links
+<aside>    side content
+<footer>   bottom`,"div is a box with no label. nav is a box with “links” written on it.",[
+M("Which tag is semantic?","<nav>",["<div>","<span>","<b>"],"Its name says that it contains navigation."),
+K("Match the HTML5 feature.",[["localStorage","stores data in the browser"],["Canvas","draws with JavaScript"],["Geolocation","gives the user's position"],["Web Workers","run JavaScript in the background"]],"Geolocation needs the user's permission."),
+M("Which tag is best for a menu of links?","<nav>",["<aside>","<table>","<form>"],"In the tutorial, the sidebar is a nav inside an aside.")]),
+L("The form tag: method and action","A form collects data and sends it to the server. It needs two attributes: <b>action</b> (which page receives the data) and <b>method</b> (how it is sent).","post is the usual choice: large data, and nothing in the address bar. The course says get is limited to 255 characters.",R`<form action="signup.php" method="post">
+  ...
+</form>`,"Action is where. Method is how.",[
+F("Complete the form that sends to login.php without showing the data in the address.","<form «action»=\"login.php\" «method»=\"«post»\">",["get","href","name"],"action = where, method = how."),
+M("Which method shows the data in the address bar?","get",["post","action","submit"],"So never for a password."),
+T("action contains the address of the page that processes the data.",true,"For example signup.php.")]),
+L("The fields of a form","The <b>type</b> of the input changes the field. The <b>name</b> is essential: it is the key that PHP reads.","Only fields with a name are sent.",R`<input type="text" name="firstname">
+<input type="password" name="psw">
+<input type="email" name="email">
+<input type="date" name="birth">
+<input type="number" name="age">
+<input type="submit" value="Send">`,"No name, no mail: a field without a name is never delivered.",[
+F("Make a field that hides what is typed.","<input «type»=\"«password»\" name=\"psw\">",["hidden","text","method"],"The characters appear as dots."),
+M("Which input sends the form?","type=\"submit\"",["type=\"send\"","type=\"post\"","type=\"text\""],"It sends all the named fields to the action."),
+M("PHP receives nothing for a field. What is probably missing?","The name attribute",["The placeholder","The label","The value"],"name is the key in $_POST.")]),
+L("Radio or checkbox","<b>Radio</b>: one and only one choice, and all the buttons of the group share the same name. <b>Checkbox</b>: none, one or several choices.","<code>checked</code> selects one at the start.",R`<input type="radio" name="gender" checked> Male
+<input type="radio" name="gender"> Female
+
+<input type="checkbox" name="present"> Present
+<input type="checkbox" name="participated"> Participated`,"A radio plays one station at a time.",[
+M("You can select two radio buttons together. What is wrong?","They don't have the same name",["They have no value","They need a checkbox","The form uses get"],"The same name makes one group."),
+M("“Choose your hobbies, as many as you want.” Which type?","checkbox",["radio","select","password"],"Several choices are possible."),
+F("Complete a group with one possible choice.","<input type=\"«radio»\" name=\"role\"> Student\n<input type=\"radio\" name=\"«role»\"> Professor",["checkbox","professor","student"],"Same type and same name.")]),
+L("Drop-down list, and groups","<b>select</b> makes a list, with one <b>option</b> for each choice. The user sees the text, the server receives the <b>value</b>. <b>fieldset</b> puts a frame around a group of fields, and <b>legend</b> is its title.","select has the name, option has the value.",R`<fieldset>
+  <legend>Personal information</legend>
+  <select name="role">
+    <option value="student">Student</option>
+    <option value="prof">Professor</option>
+  </select>
+</fieldset>`,"Select holds options, fieldset holds a legend.",[
+F("Complete the list.","<«select» name=\"country\">\n  <«option» value=\"dz\">Algeria</option>\n</select>",["input","list","legend"],"select outside, option inside."),
+M("The user chooses “Algeria” in this list. What does the server receive?","dz",["Algeria","country","option"],"The value, not the text."),
+M("Which tag gives a title to a fieldset?","<legend>",["<title>","<label>","<h1>"],"It is written inside the frame.")]),
+L("Attributes that improve a form","Small words that save a lot of JavaScript.","required, placeholder, autofocus, autocomplete, min, max, value.",R`required           cannot be left empty
+placeholder="..."  grey text that shows an example
+value="..."        text already written at the start
+autofocus          the cursor is there when the page opens
+min="1" max="5"    limits for a number
+autocomplete="on"  proposes what was typed before`,"placeholder disappears when you type. value stays.",[
+K("Match.",[["required","must be filled"],["placeholder","example text in grey"],["value","initial content"],["autofocus","cursor placed at opening"]],"placeholder disappears, value stays."),
+F("A number from 1 to 5 that must be filled.","<input type=\"«number»\" name=\"q\" «min»=\"1\" «max»=\"5\" «required»>",["text","size","value"],"required has no value.")]),
+L("Tables","Tutorial 2 starts with a table. <b>tr</b> is a row, <b>th</b> a heading cell, <b>td</b> a normal cell. <b>thead</b> holds the titles, <b>tbody</b> the data.","A table is built row by row, never column by column.",R`<table border="1">
+  <thead>
+    <tr><th>Last Name</th><th>Present</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Benali</td><td><input type="checkbox"></td></tr>
+  </tbody>
+</table>`,"tr = row, th = heading, td = data.",[
+F("Complete one row with two cells.","<«tr»>\n  <«td»>Benali</td>\n  <td>Amine</td>\n</tr>",["th","table","row"],"Cells go inside a row."),
+O("From outside to inside.",["<table>","<tbody>","<tr>","<td>"],"Table, body, row, cell."),
+M("Which tag makes a heading cell?","<th>",["<td>","<thead>","<h1>"],"thead is the group of heading rows.")]),
+L("Canvas, SVG and video","<b>canvas</b> is an empty drawing area: only JavaScript can draw in it. <b>svg</b> describes shapes with tags (coordinates, colours), so it stays light and sharp. <b>video</b> can propose several files with <b>source</b>.","Canvas = pixels drawn by a script. SVG = shapes described in XML.",R`var c = document.getElementById("myCanvas");
+var ctx = c.getContext("2d");
+ctx.moveTo(0, 0);       // put the pen here
+ctx.lineTo(200, 100);   // line to this point
+ctx.stroke();           // draw it
+
+<video width="320" controls>
+  <source src="movie.mp4" type="video/mp4">
+</video>`,"Move the pen, plan the line, stroke the ink.",[
+O("Draw a line on a canvas.",["var ctx = c.getContext(\"2d\");","ctx.moveTo(0, 0);","ctx.lineTo(200, 100);","ctx.stroke();"],"Nothing appears before stroke()."),
+M("Why is SVG light for simple shapes?","It stores only the description of the shapes",["It stores every pixel","It is compressed by the server","It has no colours"],"JPG and PNG store the image pixel by pixel."),
+K("Match the canvas function.",[["fillRect","filled rectangle"],["strokeRect","outline of a rectangle"],["clearRect","erases a rectangle"]],"All take x, y, width, height."),
+T("A <canvas> shows a drawing without any JavaScript.",false,"It is only an empty area until a script draws in it.")])
+]},
+{id:"js",n:"JavaScript",s:"Chapter 3, Part 1",c:"#8a6d00",l:[
+L("What JavaScript is, and where to put it","JavaScript runs in the browser (<b>client side</b>). It is <b>interpreted</b>: read and executed line by line. You write it between script tags, or in a separate .js file.","In your page, put the script after the HTML it uses.",R`<script>
+  document.getElementById("demo").innerHTML = "Changed";
+<\/script>
+
+<script src="myScript.js"><\/script>`,"src for a separate file, like an image.",[
+F("Load the file app.js.","<script «src»=\"app.js\"><\/script>",["href","file","link"],"src, not href."),
+M("JavaScript is…","interpreted by the browser",["compiled by the server","executed by MySQL","a style language"],"Client side, so it answers fast.")]),
+L("var, let, const and scope","The <b>scope</b> is the zone where a variable exists. <b>var</b> lives in the whole function. <b>let</b> and <b>const</b> live only in their { } block. A const gets its value at once and can't be reassigned.","A variable declared outside every function is global. Inside a function, it is local.",R`for (var i = 0; i < 3; i++) { }
+console.log(i);   // 3: var still exists after the loop
+
+for (let j = 0; j < 3; j++) { }
+console.log(j);   // error: j lived only in the block`,"var is vast. let is little.",[
+M("After for (var i = 0; i < 3; i++) { }, what is i?","3",["undefined","0","an error"],"var is not limited to the block."),
+M("Same loop with let. What does console.log(i) give after it?","An error, i doesn't exist here",["3","0","2"],"let lives only inside the block."),
+T("const x; is correct, the value can come later.",false,"A constant must get its value when it is declared."),
+K("Match the scope.",[["var","the whole function"],["let","the block { }"],["const","the block, and no new value"]],"var is vast, let is little.")]),
+L("Objects","An object groups <b>properties</b> (values) and <b>methods</b> (functions). You read them with a dot or with square brackets.","Three ways to create one: new Object(), curly brackets, or a constructor function with new.",R`const car = {
+  brand: "Ford",
+  start: function (speed) { console.log("Speed " + speed); }
+};
+car.brand;            // "Ford"
+car["brand"];         // the same
+car.doors = 5;        // adds a property
+
+function Car(brand) { this.brand = brand; }   // constructor
+const mine = new Car("Volvo");`,"An object is an ID card: each line has a name and a value.",[
+F("Complete the object, then read the name.","const student = { name«:» \"Sara\", mark: 15 };\nconsole.log(student«.»name);",["=",",","#"],"A colon inside, a dot to read."),
+M("How do you create an object from the constructor Car?","new Car(\"Volvo\")",["Car.create(\"Volvo\")","function Car(\"Volvo\")","Car = \"Volvo\""],"A constructor starts with a capital letter and is called with new.")]),
+L("Two ways to write a function","A <b>declaration</b> has a name and is loaded before the code runs, so you can call it before its line. An <b>expression</b> is stored in a variable, and you can call it only after that line.","The name is required for a declaration and optional for an expression.",R`hello();                          // works
+function hello() { }              // declaration
+
+bye();                            // error
+const bye = function () { };      // expression`,"The declaration is announced to everyone in the morning. The expression arrives on its line.",[
+T("You can call a declared function before the line where it is written.",true,"The whole function is loaded first."),
+M("const f = function () { }; is…","a function expression",["a function declaration","an IIFE","an event"],"It is stored in a variable."),
+M("A function changes a property of an object it received. Outside, the change is…","visible",["not visible","an error","visible only with var"],"The object itself is modified.")]),
+L("IIFE: it runs at once","An <b>Immediately Invoked Function Expression</b> is executed as soon as it is defined. The brackets around the function make it an expression, and the last ( ) calls it.","You can't self-invoke a declaration: the grouping brackets are needed.",R`(function () {
+  console.log("I run now");
+})();
+
+(function (name) {
+  console.log("Hello " + name);
+})("Sara");`,"Wrap it, then ring it: (function)().",[
+F("Complete the IIFE.","«(»function () {\n  console.log(\"Hi\");\n«)»«()»;",["{","}","[]"],"Wrap, then call."),
+M("What does IIFE mean?","Immediately Invoked Function Expression",["Internal Integrated Function Event","Immediately Imported File Element","Inner Invoked Function Error"],"")]),
+L("Closures","A <b>closure</b> is an inner function that keeps access to the variables of its outer function, even after the outer one has finished. It is used to make private variables.","Learn uniqueId by heart: it is the exercise of the course.",R`const uniqueId = (function () {
+  let count = 0;
+  return function () {
+    ++count;
+    return "id_" + count;
+  };
+})();
+uniqueId();   // "id_1"
+uniqueId();   // "id_2"`,"A backpack: the inner function leaves home with count in its bag.",[
+O("Rebuild uniqueId.",["const uniqueId = (function () {","  let count = 0;","  return function () {","    ++count;","    return \"id_\" + count;","  };","})();"],"The counter is outside the returned function."),
+M("Why does count not go back to 0 at each call?","The outer function ran only once, and the closure keeps count",["count is global","count is a constant","The page saves it"],"The IIFE runs once, the inner function many times."),
+T("Code outside can write uniqueId.count = 100 to change the counter.",false,"count is private. That is one use of closures.")]),
+L("Callbacks","A <b>callback</b> is a function that you give to another function, which will call it. You give its name <b>without brackets</b>.","With ( ) you would call it immediately.",R`function sayThanks() { console.log("Thanks"); }
+
+btn.addEventListener("click", sayThanks);     // right
+btn.addEventListener("click", sayThanks());   // wrong: runs now`,"You leave your phone number, you don't call yourself.",[
+M("Which line gives a callback correctly?","btn.addEventListener(\"click\", save);",["btn.addEventListener(\"click\", save());","btn.addEventListener(save, \"click\");","save(btn.click);"],"The name, without brackets."),
+T("The function inside addEventListener is a callback.",true,"The browser calls it when the event happens.")]),
+L("The DOM and how to select","The <b>DOM</b> is the page seen as a tree of nodes: elements, attributes and texts. A program can read it and change it.","getElementById returns one element, or null if there is none.",R`document.getElementById("msg")           // one, by id
+document.getElementsByName("gender")     // by name attribute
+document.getElementsByTagName("li")      // by tag
+document.querySelector(".present")       // first match, CSS
+document.querySelectorAll(".present")    // all matches, CSS`,"Element with no s gives one. Elements with s gives many.",[
+K("What does it return?",[["getElementById","the element with this id"],["getElementsByTagName","all the elements with this tag"],["querySelector","the first match"],["querySelectorAll","all the matches"]],"One, many, first, all."),
+F("Complete: all the inputs named gender.","document.getElement«s»By«Name»(\"gender\")",["Id","Tag","Class"],"Plural, because several inputs can share a name."),
+M("getElementById finds nothing. It returns…","null",["0","an empty list","\"\""],"")]),
+L("Content, attributes, class and style","<b>innerHTML</b> contains the tags, and the browser interprets them. <b>textContent</b> is only text. Attributes are read with getAttribute and changed with setAttribute.","class is a reserved word, so JavaScript writes className. font-size becomes fontSize, with the unit in the text.",R`link.getAttribute("href");
+link.setAttribute("href", "page2.html");
+box.className = "red";
+p.innerHTML = "<b>Hello</b>";      // shows Hello in bold
+p.textContent = "<b>Hello</b>";    // shows the tags
+p.style.fontSize = "20px";`,"get reads, set writes: one word more to give the new value.",[
+M("p.textContent = \"<b>Hi</b>\" shows…","<b>Hi</b>, with the tags visible",["Hi in bold","nothing","an error"],"textContent doesn't interpret tags."),
+F("Change the address of the link.","link.«setAttribute»(\"«href»\", \"page2.html\");",["getAttribute","src","className"],"Name first, new value second."),
+M("How do you write border-right-style in JavaScript?","borderRightStyle",["border-right-style","BorderRightStyle","border_right_style"],"Remove the dash, capital letter after it.")]),
+L("Move between nodes, create nodes","From one element you can reach its family. To add an element: create it, give it its attributes and text, insert it.","appendChild always inserts as the last child.",R`el.parentNode         // its parent
+el.firstChild         // first child
+el.lastChild          // last child
+el.nextSibling        // next one
+el.previousSibling    // the one before
+el.nodeName           // its name, nodeType its type
+
+const a = document.createElement("a");
+a.href = "page2.html";
+a.appendChild(document.createTextNode("My site"));
+document.getElementById("myP").appendChild(a);`,"A family tree: parent, children, siblings.",[
+O("Add a link in the paragraph myP.",["const a = document.createElement(\"a\");","a.href = \"page2.html\";","a.textContent = \"My site\";","document.getElementById(\"myP\").appendChild(a);"],"Make, fill, hang."),
+K("Match.",[["parentNode","the element around it"],["firstChild","the first node inside it"],["nextSibling","the node just after it"]],"Parent, child, sibling."),
+T("An element created with createElement is visible at once.",false,"Not before it is inserted in the page.")]),
+L("Three ways to listen to an event","In HTML with <b>onclick=\"...\"</b> (it mixes JavaScript and HTML). <b>DOM-0</b> with a property. <b>DOM-2</b> with addEventListener.","DOM-0 keeps only the last handler. DOM-2 accepts several, and you can remove them.",R`<button onclick="sayThanks()">Go</button>       // HTML
+
+btn.onclick = sayThanks;                         // DOM-0
+
+btn.addEventListener("click", sayThanks);        // DOM-2
+btn.removeEventListener("click", sayThanks);     // detach`,"0 keeps one, 2 keeps many. No “on” in addEventListener.",[
+M("btn.onclick = a; then btn.onclick = b; What runs on the click?","b only",["a only","a then b","nothing"],"DOM-0 keeps only the last one."),
+M("The same with addEventListener for a and b?","a then b",["b only","a only","an error"],"DOM-2 accepts several handlers."),
+T("You can remove a listener by writing the same anonymous function again.",false,"It is another function with the same code. You need the same reference, so give it a name."),
+F("DOM-0, then DOM-2.","btn.«onclick» = save;\nbtn.addEventListener(\"«click»\", save);",["change","addEvent","onload"],"With “on”, then without.")]),
+L("Bubbling, capture, target","When elements are nested, a click on the child also concerns the parent. <b>Bubbling</b>: child first, then parent (the default, false). <b>Capture</b>: parent first (third argument true).","target is the element that received the click. currentTarget, like this, is the one that listens.",R`parent.addEventListener("click", f);         // bubbling
+parent.addEventListener("click", f, true);   // capture
+
+function f(event) {
+  event.target;          // what was clicked
+  event.currentTarget;   // who listens
+  event.type;            // "click"
+  event.clientX;         // mouse position
+}`,"Bubbles go up. target = touched.",[
+M("By default, you click a child inside a parent. Which handler runs first?","The child's",["The parent's","Both together","None"],"Bubbling goes up."),
+F("Capture phase.","div.addEventListener(\"click\", f, «true»);",["false","null","capture"],"false or nothing means bubbling."),
+M("The parent listens and you click the child. event.target is…","the child",["the parent","the document","null"],"currentTarget is the parent.")])
+]},
+{id:"jquery",n:"jQuery",s:"Chapter 3, Part 2",c:"#0769ad",l:[
+L("What jQuery is, and how to add it","jQuery is an open-source JavaScript <b>library</b>. It makes it shorter to change the page, handle events, animate and use AJAX, and the same code works in every browser.","It isn't built into the browser. You add it from a local file or from a CDN (Content Delivery Network).",R`<\!-- local file -->
+<script src="jquery-3.7.1.min.js"><\/script>
+
+<\!-- CDN -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"><\/script>`,"CDN = you borrow the file from a library near you.",[
+M("jQuery is…","a JavaScript library",["a new language","a server","a database"],"It is written in JavaScript."),
+M("What is a CDN used for here?","Loading jQuery from an online copy",["Storing passwords","Running PHP","Compiling JavaScript"],"The other way is a local file."),
+T("The slim build of jQuery contains AJAX and effects.",false,"The slim build has neither.")]),
+L("$( ) and ready()","Everything goes through one function: <b>jQuery()</b>, or its short name <b>$()</b>. If your script runs before the page is built, it finds nothing. <b>ready()</b> waits for the DOM.","ready waits for the DOM only. $(window).on(\"load\") waits for everything, images included.",R`$(document).ready(function () {
+  $("p").text("Hello World!");
+});
+
+$(function () {        // the same, shorter
+  // the DOM is ready
+});`,"ready = the furniture is in place. load = the paintings are on the wall too.",[
+F("Wait for the DOM.","$(«document»).«ready»(function () {\n  // code\n});",["window","load","body"],"The short form is $(function () { })."),
+M("You need the size of an image. What do you wait for?","$(window).on(\"load\", ...)",["$(document).ready(...)","$(\"img\").text()","nothing"],"ready doesn't wait for the images."),
+T("$ and jQuery are the same function.",true,"$ is only an alias.")]),
+L("Selectors","jQuery uses CSS selectors, in quotes. The result is a <b>jQuery object</b>, a kind of list.","> means direct child. A space means anywhere inside.",R`$("#menu")            // id
+$(".item")            // class
+$("a, p")             // all the a and all the p
+$("ul.blue li")       // li inside ul with class blue
+$("ul > li")          // li that are direct children
+$("input:checked")    // ticked boxes
+$("a[href$='.pdf']")  // links that end with .pdf`,"^ starts, $ ends: the same signs as in patterns.",[
+K("Match the selector.",[["$(\"#menu\")","the id menu"],["$(\".item\")","the class item"],["$(\"ul > li\")","direct children li"],["$(\"input:checked\")","the ticked boxes"]],""),
+F("Select the links that start with https.","$(\"a[href«^»='https']\")",["$","*","="],"^ starts, $ ends."),
+M("$(\"div ul\") selects…","the ul inside a div",["the div and the ul","the div inside a ul","the class ul"],"A space means inside. A comma would mean both.")]),
+L("The jQuery object: length, [0], eq()","<b>.length</b> counts the elements. When nothing matches, it is 0 and there is no error. <b>[0]</b> gives a normal DOM element, <b>.eq(0)</b> gives a jQuery object.","After [0], jQuery methods don't work. After .eq(0), they do.",R`$("li").length              // how many
+$("a")[0]                   // DOM element
+$("a").eq(0).addClass("x")  // works
+$("a")[0].addClass("x")     // error
+
+if ($("#message").length) { /* it exists */ }`,"[0] takes off the jQuery jacket. eq(0) keeps it on.",[
+M("Which line works?","$(\"li\").eq(1).hide();",["$(\"li\")[1].hide();","$(\"li\").1.hide();","$(\"li\")(1).hide();"],"eq keeps a jQuery object."),
+M("$(\"ul.blue\")[3] is which ul?","The fourth",["The third","The first","The last"],"We count from 0."),
+F("Test whether #message exists.","if ($(\"#message\").«length») { }",["size","exists","count"],"0 counts as false.")]),
+L("Events with on()","<b>.on(event, function)</b> listens. <b>.off()</b> stops listening. <b>.one()</b> runs only once.","The short forms like .click(...) are deprecated since jQuery 3.3: write .on(\"click\", ...).",R`$(".btn").on("click", function () {
+  console.log($(this).text());
+});
+$(".btn").off("click");          // remove
+$(".btn").one("click", hello);   // first click only`,"on and off, like a light switch.",[
+K("Match.",[["on","starts listening"],["off","stops listening"],["one","runs only the first time"]],"Like a switch."),
+F("When a letter is typed in the search field.","$(\"#search\").«on»(\"«input»\", function () { });",["click","off","submit"],"change waits until you leave the field."),
+M("Which form does the course recommend?","$(\".btn\").on(\"click\", f)",["$(\".btn\").click(f)","$(\".btn\").onclick = f","$(\".btn\").event(f)"],"The shorthand is deprecated.")]),
+L("Delegated events","A normal handler works only for elements that exist now. A <b>delegated</b> handler is put on a parent that stays, and names the children: it also works for elements added later.","Three arguments: event, selector of the children, function. this is the child that was clicked.",R`$("#list").on("click", "li", function () {
+  $(this).toggleClass("done");
+});
+$("#list").append("<li>Added later</li>");   // clickable too`,"The teacher at the door sees every student, even the late ones.",[
+F("Delegate the click to the li of #list.","$(\"«#list»\").on(\"click\", \"«li»\", function () { });",["this","ul","document"],"Parent first, children as second argument."),
+M("Why does $(\"li\").on(\"click\", f) not work on an li added later?","It is attached only to the li that existed at that moment",["append is forbidden after on","The new li has no text","f is deleted"],"Delegate to the parent."),
+T("Delegation works thanks to bubbling.",true,"The event goes up from the child to the parent.")]),
+L("The event object","The function can receive <b>event</b>. preventDefault() cancels the normal action, such as sending the form.","Know the common events: click, dblclick, mouseenter, mouseleave, keydown, keyup, submit, change, input, focus, blur, scroll, resize.",R`$("form").on("submit", function (event) {
+  event.preventDefault();
+  const name = $("#name").val();
+});`,"focus = I enter the field, blur = I leave it.",[
+F("Stop the form.","$(\"form\").on(\"«submit»\", function («event») {\n  event.«preventDefault»();\n});",["click","stop","this"],"Don't forget event in the brackets."),
+K("Match the event.",[["dblclick","double click"],["keyup","a key is released"],["focus","the field is entered"],["blur","the field is left"],["resize","the window changes size"]],"")]),
+L("Effects: show, hide, fade, slide","Three families, each with show, hide and switch. The speed is in milliseconds, or \"slow\" (600) or \"fast\" (200). You can add a <b>callback</b> that runs at the end.","toggle switches: visible becomes hidden, hidden becomes visible.",R`hide()      show()       toggle()        simple
+fadeOut()   fadeIn()     fadeToggle()    transparency
+slideUp()   slideDown()  slideToggle()   height
+
+$("#d").hide("slow", function () {
+  console.log("Hidden");      // when it is finished
+});
+$("#e").fadeTo(400, 0.5);     // 50% opacity`,"slideUp folds up, like a blind: it hides.",[
+M("Which one hides an element by folding it?","slideUp()",["slideDown()","fadeIn()","show()"],"Like a blind going up."),
+F("Hide #box in one second, then show a message.","$(\"#box\").«fadeOut|hide|slideUp»(«1000», function () {\n  $(\"#msg\").text(\"Done\");\n});",["1","fadeIn","show"],"hide, fadeOut and slideUp all hide. 1000 ms = 1 second."),
+M("How long is \"slow\"?","600 ms",["200 ms","1000 ms","60 ms"],"fast is 200 ms."),
+K("Match.",[["fadeIn","appears by transparency"],["slideDown","unfolds"],["toggle","switches visible and hidden"],["fadeTo","goes to a chosen opacity"]],"")]),
+L("animate()","For your own animations: you give the CSS properties to reach, the speed, and a callback. Several animations wait in a <b>queue</b> and run one after the other.","Only numeric values, not colours. To move with left or top, the element needs position: relative, absolute or fixed.",R`$(".pod").animate({ left: "250px", width: "+=150px" }, 500)
+         .animate({ opacity: 0.25 }, 1000);
+
+.delay(500)   // waits in the queue
+.stop()       // stops the animation`,"+= adds to the current value.",[
+F("Move .pod to left 250px in half a second.","$(\".pod\").«animate»({ «left»: \"250px\" }, «500»);",["move","5","css"],"500 ms = half a second."),
+T("jQuery alone can animate a background colour.",false,"Colours need jQuery UI or a plugin."),
+M("Your .animate({left: ...}) does nothing. What is probably missing?","position: relative in the CSS",["display: none","a class","a CDN"],"left and top need a positioned element.")]),
+L("Change content: text, html, remove","<b>text()</b> is plain text, <b>html()</b> interprets the tags. <b>remove()</b> deletes the element, <b>empty()</b> only what is inside, <b>detach()</b> removes it but keeps its data and events.","Never put what a user typed in html(): it is an XSS risk. Use text().",R`$(".box").text("Hello");
+$(".box").html("<h1>Hello</h1>");
+$(".box").empty();      // the box stays, nothing inside
+$(".box").remove();     // the box is gone`,"empty the bin, or remove the bin.",[
+K("Match.",[["empty()","deletes the content only"],["remove()","deletes the element"],["detach()","removes it but keeps its events"]],"Empty the bin or remove the bin."),
+M("A user's comment must be shown. Which one?","text()",["html()","append()","css()"],"html() would run the tags he typed."),
+M("$(\".box\").html() with empty brackets…","reads the HTML of the first box",["empties the boxes","deletes the boxes","gives an error"],"Empty hands take.")]),
+L("CSS, classes and attributes","<b>css()</b> reads or writes a style, one or several at once. It is often better to add a class.","getter: one name, reads the first element. setter: name and value, changes all of them.",R`$("h2").css("font-size");              // getter
+$("h2").css("font-size", "2em");       // setter
+$(".box").css({ "color": "red", fontSize: "2em" });
+
+$(".box").addClass("on");
+$(".box").removeClass("on");
+$(".box").toggleClass("on");
+$(".box").hasClass("on");              // true or false
+$("a").attr("href", "page2.html");
+$("#present").prop("checked");         // true or false`,"attr for what is written in the HTML, prop for a state such as checked.",[
+F("Put the class on if it is absent, remove it if it is present.","$(this).«toggleClass»(\"on\");",["addClass","hasClass","switchClass"],""),
+M("How do you read whether a box is ticked?","$(\"#present\").prop(\"checked\")",["$(\"#present\").val()","$(\"#present\").text()","$(\"#present\").css(\"checked\")"],"prop for true or false states."),
+F("Two styles in one call.","$(\".box\").css(«{» \"color\": \"red\", \"width\": \"50px\" «}»);",["[","]","("],"An object, with curly brackets."),
+K("Match.",[["attr","an HTML attribute such as href"],["prop","a state such as checked"],["val","the content of a field"],["hasClass","answers true or false"]],"")]),
+L("Create and insert","Four places: <b>prepend</b> and <b>append</b> are inside the element, <b>before</b> and <b>after</b> are outside.","append = inside, at the end. after = outside, just after.",R`$("#list").before("<p>1</p>");     // outside, before
+$("#list").prepend("<li>2</li>");  // inside, at the start
+$("#list").append("<li>3</li>");   // inside, at the end
+$("#list").after("<p>4</p>");      // outside, after
+
+const li = $("<li>", { class: "item", text: "New" });
+li.appendTo("#list");`,"pend = inside the pen.",[
+O("Where does each one land, from top to bottom?",["before()","prepend()","append()","after()"],"Outside, inside start, inside end, outside."),
+M("You want a new li at the start of the list. Which one?","prepend",["append","before","after"],"before would put it outside the ul."),
+F("Add a last item.","$(\"#list\").«append»(\"<li>Lina</li>\");",["after","before","add"],"after would put it outside the list.")]),
+L("each() and chaining","<b>each()</b> visits the elements one by one. Inside, <b>this</b> is the DOM element and <b>$(this)</b> the jQuery object. Most methods return the jQuery object, so you can <b>chain</b> them.","return false stops each(). Nothing can be chained after a getter such as text().",R`$("li").each(function (index) {
+  $(this).text((index + 1) + ". " + $(this).text());
+});
+
+$("#menu").addClass("open")
+          .find("li").css("color", "red")
+          .end()            // back to #menu
+          .fadeIn(400);`,"Chaining: one breath, several actions.",[
+F("Colour each li in turn.","$(\"li\").«each»(function () {\n  $(«this»).css(\"color\", \"blue\");\n});",["forEach","li","item"],"forEach is JavaScript, each is jQuery."),
+M("How do you stop each() in the middle?","return false;",["break;","stop();","end();"],""),
+M("In $(\"#menu\").find(\"li\").hide().end(), what does end() do?","It goes back to #menu",["It closes the page","It stops the animation","It deletes the li"],"Back to the previous selection.")]),
+L("Moving around the page","From one element, reach its family. <b>children</b> goes down one level, <b>find</b> goes down everywhere. <b>parent</b> goes up one level, <b>closest</b> goes up to the nearest match.","filter keeps what matches, not() keeps the rest, eq(n) keeps number n, from 0.",R`.children()        direct children
+.find("td")        all descendants that match
+.parent()          one level up
+.parents()         all the ancestors
+.closest("tr")     nearest ancestor that matches
+.siblings()        brothers and sisters
+.next()  .prev()   the one after, the one before
+.first() .last()   first and last of the selection
+.filter(".x")      keeps those with the class x`,"children: only your kids. find: kids, grandkids and all.",[
+K("Match.",[["children()","one level down"],["find()","all levels down"],["parent()","one level up"],["closest()","nearest match going up"],["siblings()","same parent"]],""),
+F("From a clicked checkbox, get its row, then the second cell.","$(this).«closest»(\"tr\").«find»(\"td\").«eq»(1)",["parent","filter","get"],"Up to the row, down to the cells, number 1."),
+M("$(\".item\").filter(\".red\") gives…","the .item that also have the class red",["the .item without red","the children of .item","the first .item"],"not(\".red\") does the opposite."),
+T("find(\"td\") looks only at the direct children.",false,"That is children(). find goes through all levels.")])
+]},
+{id:"ajax",n:"AJAX",s:"Chapter 3, Part 3",c:"#0b6e6e",l:[
+L("What AJAX is","<b>Asynchronous JavaScript And XML</b>: a technique to exchange small amounts of data with the server and update a part of the page, <b>without reloading</b> it. It isn't a language and it isn't new: it is a name for existing tools.","Asynchronous: the answer is processed when it arrives, and the page isn't frozen meanwhile.","","A waiter: you keep talking while he goes to the kitchen.",[
+M("What is the main benefit of AJAX?","It updates a part of the page without reloading it",["It replaces the server","It makes the page secure","It stores data in the browser"],"Classic pages reload entirely."),
+F("Complete the name.","«Asynchronous» JavaScript And «XML»",["Automatic","XHTML","Active"],""),
+T("You need a special AJAX server.",false,"Any server that answers in HTTP works: PHP, Java servlet, JSP."),
+M("Which applications use it?","Google Maps and Gmail",["A printed book","Only games","None today"],"The course also names YouTube and Facebook tabs.")]),
+L("The XMLHttpRequest object","One object makes the request and holds the answer. Two methods: <b>open</b> prepares the connection, <b>send</b> sends the request.","responseText for text, responseXML for an XML file.",R`readyState           from 0 to 4
+status               200 OK, 404 not found
+responseText         the answer as text
+responseXML          the answer as XML
+onreadystatechange   the function called at each change`,"open the door, send the waiter.",[
+K("Match.",[["open()","prepares the connection"],["send()","sends the request"],["responseText","the answer as text"],["status","200 or 404"],["onreadystatechange","function called at each change"]],""),
+O("The values of readyState.",["0: not initialised","1: connection established","2: request received","3: answer in process","4: finished"],"Only 4 is really useful."),
+M("When can you use the answer?","readyState is 4 and status is 200",["readyState is 1","status is 404","just after send()"],"Finished, and OK.")]),
+L("The full code in JavaScript","Always the same block. Learn it once and use it everywhere.","The function is prepared before the sending, because the answer comes later.",R`const xhr = new XMLHttpRequest();
+xhr.onreadystatechange = function () {
+  if (xhr.readyState === 4 && xhr.status === 200) {
+    document.getElementById("result").innerHTML = xhr.responseText;
+  }
+};
+xhr.open("GET", "example.php?stock=" + name, true);
+xhr.send(null);`,"Create, prepare, open, send.",[
+O("Put the block in order.",["const xhr = new XMLHttpRequest();","xhr.onreadystatechange = function () { ... };","xhr.open(\"GET\", \"example.php\", true);","xhr.send(null);"],"Create, prepare, open, send."),
+F("Complete the test.","if (xhr.«readyState» === «4» && xhr.«status» === «200»)",["404","response","1"],"Finished, and OK."),
+M("What does true mean in open(\"GET\", url, true)?","Asynchronous",["Secure","The file exists","Send the password"],"With false, the page would freeze."),
+M("Why send(null) with GET?","The data is already in the address, after the ?",["The server is empty","The request is cancelled","null means OK"],"With POST, the data goes in send().")]),
+L("The PHP side","PHP receives the data, asks the database and prints. What it prints with echo is the content of responseText.","The name after the ? must be the key in $_GET.",R`// JavaScript
+xhr.open("GET", "example.php?stock=" + value, true);
+
+// example.php
+$stock = $_GET["stock"];
+echo "<p>We have 12 boxes</p>";`,"The kitchen's echo is your plate.",[
+F("The address is check.php?email=a@b.dz. Read it in PHP.","$email = «$_GET»[\"«email»\"];",["$_POST","check","id"],"After the ? means GET."),
+M("What does responseText contain?","What PHP printed with echo",["The PHP code","The SQL query","The HTML of the whole site"],"The browser never sees the PHP code.")]),
+L("AJAX with jQuery","<b>$.ajax()</b> takes an object of settings. <b>done</b> runs on success, <b>fail</b> on error, <b>always</b> in both cases. There are shortcuts: $.get, $.post, $.getJSON, and .load to put HTML directly in an element.","success: inside the settings does the same as .done(). The course uses .done().",R`$.ajax({
+  url: "check_email.php",
+  method: "POST",
+  data: { email: email }
+})
+  .done(function (response) { $("#msg").text(response); })
+  .fail(function () { $("#msg").text("Error"); })
+  .always(function () { console.log("finished"); });
+
+$("#box").load("fragment.html");`,"done = it worked, fail = it didn't, always = in any case.",[
+F("Complete.","$.«ajax»({\n  «url»: \"check_email.php\",\n  method: \"GET\",\n  «data»: { email: email }\n}).«done»(function (response) { });",["success","get","link"],"Where, how, with what, and then."),
+K("Match.",[["done","it worked"],["fail","there was an error"],["always","in both cases"],["load","puts HTML in an element"]],""),
+M("Which shortcut reads JSON data?","$.getJSON()",["$.load()","$.text()","$.json()"],"")]),
+L("Which one does the question ask?","AJAX can be written in both. Look for the word in the question and never mix them.","“JavaScript code”: XMLHttpRequest. “jQuery code”: $.ajax.",R`JavaScript                       jQuery
+new XMLHttpRequest()             $.ajax({ ... })
+xhr.responseText                 response in .done()
+readyState 4 and status 200      nothing to test
+document.getElementById(...)     $("#...")`,"Before writing, underline the language.",[
+M("“Write the JavaScript code that checks the email.” You start with…","new XMLHttpRequest()",["$.ajax({","$.get(","<?php"],"No $ in a JavaScript answer."),
+T("With $.ajax and .done(), you must still test readyState === 4.",false,"jQuery does it for you.")])
+]},
+{id:"forms",n:"PHP: forms and files",s:"Chapter 4, Part 3",c:"#454f87",l:[
+L("The PHP you need to start","PHP basics are not asked in the exam, but you need these five lines to write everything else.","Every variable starts with $. Texts are glued with a dot. Every instruction ends with a semicolon.",R`<?php
+$name = "Sara";
+echo "Hello " . $name;
+if ($name === "") { echo "Empty"; } else { echo "OK"; }
+?>`,"$ to pay, dot to glue.",[
+F("Print Hello and the name.","«echo» \"Hello \" «.» $name;",["print()","+","text"],"A dot in PHP, a plus in JavaScript."),
+M("What is wrong? name = \"Sara\";","The $ is missing",["The quotes are wrong","It needs let","Nothing"],"$name = \"Sara\";")]),
+L("Where the form data goes","PHP puts the data in arrays: <b>$_POST</b> for method post, <b>$_GET</b> for method get, <b>$_FILES</b> for uploaded files. <b>$_REQUEST</b> contains both, but it is less safe.","The key is the name of the field.",R`<input type="text" name="email">     // HTML
+
+$email = $_POST["email"];            // PHP`,"The name in HTML is the key in PHP.",[
+F("The form uses post and the field is named city.","$city = $_«POST»[\"«city»\"];",["GET","id","form"],"The method chooses the array, the name is the key."),
+K("Match.",[["$_POST","method post"],["$_GET","data in the URL"],["$_FILES","uploaded files"],["$_REQUEST","both, less safe"]],"")]),
+L("GET or POST","A favourite comparison question.","GET is visible and limited, so never for a password. POST is hidden in the body of the request.",R`               GET                POST
+Visible        in the URL         in the request body
+Size           limited            much larger
+Bookmark       possible           not possible
+Password       never              yes`,"GET is a postcard, POST is a sealed envelope.",[
+K("GET or POST?",[["data in the URL","GET"],["page can be bookmarked","GET "],["large amounts of data","POST"],["passwords","POST "]],"Postcard or sealed envelope."),
+M("Why never GET for a password?","It appears in the URL",["It is too short","GET can't send text","PHP refuses it"],"Anybody can read the address."),
+T("A search page with GET can be bookmarked.",true,"The search is in the address.")]),
+L("One file for the form and the answer","The form can send to itself with <b>$_SERVER[\"PHP_SELF\"]</b>. Then <b>isset</b> on the submit button says whether the form was sent or the page is opened for the first time.","Wrap PHP_SELF in htmlspecialchars, or it can be used for an XSS attack.",R`<form method="post"
+  action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
+  <input name="m"> <input name="n">
+  <input type="submit" name="submit" value="Multiply">
+</form>
+<?php
+if (isset($_POST["submit"])) {
+  echo $_POST["m"] * $_POST["n"];
+} else {
+  echo "First time";
+}
+?>`,"isset: did he press the button?",[
+F("Was the form sent?","if («isset»($_POST[\"«submit»\"])) { }",["empty","form","send"],"The submit button must have a name."),
+M("What is $_SERVER[\"PHP_SELF\"]?","The address of the current script",["The user's name","The server's password","The database"],"The form sends to itself.")]),
+L("Validate, and htmlspecialchars","Every value must be checked: required or not, letters only, valid email. <b>trim()</b> each value. When you print what a user typed, use <b>htmlspecialchars()</b>: it turns &lt; into &amp;lt; and blocks XSS.","XSS = Cross-Site Scripting: someone injects HTML or JavaScript into your page.",R`$name = trim($_POST["name"]);
+if ($name === "") {
+  echo "Name is required";
+} else {
+  echo "Welcome " . htmlspecialchars($name);
+}`,"Clean on the way in with trim, protect on the way out with htmlspecialchars.",[
+F("Print safely.","echo «htmlspecialchars»($_POST[\"name\"]);",["trim","isset","strlen"],"Protect on the way out."),
+M("What does it protect against?","XSS: injected HTML or JavaScript",["Lost packets","SQL errors","A slow server"],"Cross-Site Scripting."),
+M("A user types <script>. With htmlspecialchars, the page shows…","the text <script>, without running it",["nothing","an error","an alert"],"< becomes &lt;")]),
+L("Files: open, use, close","Data is usually kept in a database, but a simple file is enough for small or test data. Always three moves: <b>fopen</b>, read or write, <b>fclose</b>.","or die(...) stops the script with a message if the file can't be opened.",R`$fp = fopen("notes.txt", "w") or die("Unable to open file!");
+fwrite($fp, "John Doe\n");
+fclose($fp);`,"Open the notebook, write, close the notebook.",[
+O("Write a line in a file.",["$fp = fopen(\"notes.txt\", \"w\");","fwrite($fp, \"Hello\");","fclose($fp);"],"Open, write, close."),
+F("Complete.","$fp = «fopen»(\"a.txt\", \"w\");\n«fwrite»($fp, \"Hi\");\n«fclose»($fp);",["open","fread","exit"],"All start with f, for file."),
+M("When is a file better than a database?","For small data or quick tests",["For millions of users","For passwords of a bank","Never"],"The course says: when database storage is overkill.")]),
+L("The opening modes","The second argument of fopen says what you want to do. <b>w erases everything</b> that was in the file.","With +, you can also do the other action (read and write).",R`r    read only, the file must exist
+w    write, erases the content, creates if needed
+a    append: writes at the end, creates if needed
+x    creates a new file, error if it already exists
+r+  w+  a+  x+    read and write`,"r read, w wipe, a add, x exclusive.",[
+K("Match the mode.",[["r","read"],["w","write and erase the old content"],["a","add at the end"],["x","create, error if it exists"]],"Read, wipe, add, exclusive."),
+M("You add a line to a list of names without losing it. Which mode?","a",["w","r","x"],"w would erase the list."),
+M("You open an existing file with w and write nothing. The file is now…","empty",["unchanged","deleted from the disk","read only"],"w erases as soon as it opens.")]),
+L("Reading a file","Several tools, depending on how much you want at once.","feof says whether the end of the file is reached. fgets reads one line, fgetc one character.",R`$fp = fopen("words.txt", "r") or die("Unable to open file!");
+while (!feof($fp)) {
+  echo fgets($fp) . "<br>";
+}
+fclose($fp);
+
+fread($fp, filesize("words.txt"))     // the whole file
+file_get_contents("words.txt")        // the whole file, simplest`,"gets = get string (a line). getc = get character.",[
+F("Read a file line by line.","while (!«feof»($fp)) {\n  echo «fgets»($fp);\n}",["fgetc","fclose","eof"],"While not the end of file, get a line."),
+K("Match.",[["fgets","one line"],["fgetc","one character"],["file_get_contents","the whole file"],["feof","is it the end?"]],""),
+O("Print every line of a file.",["$fp = fopen(\"words.txt\", \"r\");","while (!feof($fp)) {","  echo fgets($fp);","}","fclose($fp);"],"Close after the loop.")])
+]},
+{id:"mysql",n:"PHP and MySQL",s:"Chapter 4, Part 4",c:"#7a3e8e",l:[
+L("Databases and DBMS","A <b>database</b> is a structured collection of data. The <b>DBMS</b> is the software that stores it, finds it and hides the complexity. <b>MySQL</b> is a relational DBMS: data in separate tables, with relationships.","phpMyAdmin is a web page to manage MySQL. SQL is the language of the questions.","","The database is the library, the DBMS is the librarian, SQL is how you ask.",[
+K("Match.",[["Database","the organised data"],["DBMS","the software that manages it"],["SQL","the language to query"],["phpMyAdmin","web page to manage MySQL"]],""),
+M("Why not simple files for thousands of students?","Searching and updating would be very difficult",["Files can't contain names","PHP can't read files","Files are always public"],"A database is fast, multi-user and easy to query.")]),
+L("Connect and select","<b>mysqli_connect</b> opens the connection: server, user, password. <b>mysqli_select_db</b> chooses the database. <b>die</b> stops the script with a message.","mysqli_connect_error() for a failed connection. mysqli_error($conn) for the other errors.",R`$conn = mysqli_connect("localhost", "root", "")
+    or die("Could not connect: " . mysqli_connect_error());
+mysqli_select_db($conn, "attendance")
+    or die("Database not found: " . mysqli_error($conn));`,"SUP: Server, User, Password.",[
+F("Connect to the local server as root, without a password.","$conn = «mysqli_connect»(\"«localhost»\", \"«root»\", \"\");",["mysql_open","attendance","admin"],"Server, User, Password."),
+M("What does die() do?","It prints a message and stops the script",["It closes the browser","It deletes the table","It reconnects"],""),
+F("Choose the database.","mysqli_select_db(«$conn», \"attendance\");",["$db","root","$_POST"],"The connection comes first.")]),
+L("MySQLi or PDO, and closing","PHP has two extensions. <b>MySQLi</b> works only with MySQL. <b>PDO</b> works with 12 database systems. Both have prepared statements. MySQLi can be written with functions or with objects.","The connection closes by itself at the end of the script.",R`// procedural               // object-oriented
+mysqli_connect(...)         new mysqli(...)
+mysqli_query($conn, $sql)   $conn->query($sql)
+mysqli_close($conn);        $conn->close();
+                            $conn = null;   // PDO`,"The i means improved. PDO = Plenty of Databases OK.",[
+M("You may change from MySQL to another database. Which one?","PDO",["MySQLi","phpMyAdmin","$_SESSION"],"MySQLi works only with MySQL."),
+T("If you forget mysqli_close, the connection stays open forever.",false,"It closes when the script ends."),
+F("Object-oriented style.","$conn = «new» mysqli($server, $user, $pass, $db);\n$result = $conn«->»query($sql);",[".","function","::"],"An arrow in PHP, a dot in JavaScript.")]),
+L("SELECT: ask for data","SELECT chooses the columns, FROM the table, WHERE the condition, ORDER BY the order, LIMIT how many.","LIMIT 3,4: start at row 3 (counting from 0), take 4 rows. ASC goes up, DESC goes down.",R`SELECT * FROM students
+SELECT Surname FROM students
+SELECT * FROM students WHERE Title='Mr' AND Surname='Ahmed'
+SELECT * FROM students ORDER BY Surname DESC
+SELECT * FROM students LIMIT 3,4
+SELECT * FROM courses WHERE substring(Name,1,4)='Adva'`,"So Few Workers Obey Laws: Select, From, Where, Order, Limit.",[
+O("Put the query in order.",["SELECT *","FROM students","WHERE Title='Mr'","ORDER BY Surname ASC","LIMIT 3,4"],"So Few Workers Obey Laws."),
+F("All the students, sorted by surname from Z to A.","SELECT «*» FROM students «ORDER BY» Surname «DESC»",["ASC","WHERE","ALL"],"DESC = descending."),
+M("LIMIT 3,4 means…","start at row 3 and take 4 records",["rows 3 and 4","3 records from row 4","between 3 and 4 columns"],"Start, then how many."),
+M("Which one gives only the family names?","SELECT Surname FROM students",["SELECT * FROM Surname","SELECT students FROM Surname","GET Surname FROM students"],"")]),
+L("Send the query and read the result","<b>mysqli_query</b> sends the SQL and returns a <b>result object</b>, not the data itself. You take the rows one by one with a fetch function.","fetch_assoc: read by column name. fetch_row: read by number. fetch_array: both.",R`$result = mysqli_query($conn, "SELECT * FROM students")
+    or die("Problem: " . mysqli_error($conn));
+
+while ($row = mysqli_fetch_assoc($result)) {
+  echo "<p>" . $row["Surname"] . "</p>";
+}`,"The result is a closed box of cards. fetch takes out one card.",[
+O("Show all the students.",["$conn = mysqli_connect(\"localhost\", \"root\", \"\");","mysqli_select_db($conn, \"attendance\");","$result = mysqli_query($conn, \"SELECT * FROM students\");","while ($row = mysqli_fetch_assoc($result)) {","  echo $row[\"Surname\"];","}"],"Connect, select, query, loop, print."),
+F("Complete the loop.","while ($row = «mysqli_fetch_assoc»($result)) {\n  echo $row[\"«Email»\"];\n}   // the column is Email",["mysqli_query","0","$result"],"fetch_assoc is read by column name."),
+K("How do you read the row?",[["mysqli_fetch_assoc","by column name"],["mysqli_fetch_row","by number"],["mysqli_fetch_array","by name or number"]],""),
+M("Why does the while loop stop?","fetch returns a false value when there are no rows left",["The connection closes","It stops after 10 rows","echo stops it"],"")]),
+L("Count, and check that something exists","<b>mysqli_num_rows</b> gives the number of rows found. It is also how you test whether a username or an email is already used.","More than 0 means it exists.",R`$result = mysqli_query($conn,
+    "SELECT * FROM user_account WHERE email = '$email'");
+
+if (mysqli_num_rows($result) > 0) {
+  echo "used";
+} else {
+  echo "available";
+}`,"num_rows: how many cards in the box?",[
+F("Test whether the username is taken.","if («mysqli_num_rows»($result) «>» 0) { echo \"Already used\"; }",["mysqli_count","<","length"],"At least one row: it is taken."),
+M("What does mysqli_num_rows count?","The rows found by the query",["The columns of the table","The tables","The connections"],"")]),
+L("INSERT, UPDATE, DELETE","Add, change, remove. For UPDATE and DELETE, <b>WHERE</b> says which rows.","Without WHERE, every row of the table is changed or deleted.",R`INSERT INTO courses (Name, Year) VALUES ('AWP', 3)
+UPDATE courses SET Name='AWP' WHERE Name='DIS'
+DELETE FROM students WHERE Id=3`,"INSERT INTO, UPDATE SET, DELETE FROM: three pairs.",[
+F("Add a student.","«INSERT INTO» students (Surname) «VALUES» ('Benali')",["ADD","SET","INTO"],""),
+F("Change the email of student 5.","«UPDATE» students «SET» Email='a@b.dz' «WHERE» Id=5",["INSERT","VALUES","FROM"],"Never forget WHERE."),
+M("DELETE FROM students; does what?","Deletes all the students",["Deletes the last student","Deletes the table structure","Nothing, it is an error"],"No WHERE, no mercy."),
+K("Match.",[["INSERT INTO","adds a row"],["UPDATE","changes rows"],["DELETE FROM","removes rows"],["SELECT","reads rows"]],"")]),
+L("Connection in a separate file","Write the connection once in its own file, and bring it into each page with <b>require_once</b>.","To move the site to another server, you change one file.",R`// db.php
+$conn = mysqli_connect("localhost", "root", "", "attendance");
+
+// students.php
+require_once("db.php");
+$result = mysqli_query($conn, "SELECT * FROM students");`,"One key for the whole house.",[
+F("Use the connection file.","«require_once»(\"db.php\");",["mysqli_connect","fopen","header"],""),
+M("What is the benefit?","One place to change when the server changes",["The site is faster for users","The password is not needed","MySQL is not needed"],"")]),
+L("Prepared statements","The SQL is prepared once with <b>?</b> in place of the values. Then you bind the values and execute, as many times as you want.","Three benefits: less parsing time, less data sent, and protection against SQL injection.",R`$stmt = $conn->prepare(
+  "INSERT INTO guests (firstname, email) VALUES (?, ?)");
+$stmt->bind_param("ss", $firstname, $email);
+$firstname = "Sara";  $email = "sara@b.dz";
+$stmt->execute();
+$stmt->close();
+
+// i integer   d double   s string   b blob`,"A form with blanks: print it once, fill it many times.",[
+O("Prepared insert.",["$stmt = $conn->prepare(\"INSERT ... VALUES (?, ?)\");","$stmt->bind_param(\"ss\", $name, $email);","$stmt->execute();","$stmt->close();"],"Prepare, bind, execute, close."),
+F("The values are a name (text) and an age (integer).","$stmt->«bind_param»(\"«si»\", $name, $age);",["ss","is","execute"],"One letter per value, in the same order."),
+K("Match the letter.",[["i","integer"],["d","decimal number"],["s","string"],["b","binary: image, PDF"]],""),
+M("Why does it stop SQL injection?","The values are never part of the SQL text",["The password is hidden","The page is in HTTPS","It uses POST"],"")])
+]},
+{id:"sessions",n:"Cookies, sessions and login",s:"Chapter 4, Part 5",c:"#a12a5e",l:[
+L("HTTP forgets everything","HTTP is a <b>stateless</b> protocol: it remembers nothing between two requests. <b>Persistence</b> is the ability of data to survive after the program has finished. PHP gives two ways: cookies and sessions.","Cookie: on the client. Session: on the server.","","HTTP is a goldfish. Cookies and sessions are its notebook.",[
+M("Stateless means that HTTP…","remembers nothing about previous requests",["has no security","has no country","sends no data"],""),
+K("Where is it stored?",[["Cookie","in the browser"],["Session","on the server"]],""),
+F("Complete.","Two ways to keep data between pages: «cookies» and «sessions»",["packets","headers","tables"],"")]),
+L("What a cookie is, and creating one","A cookie is a small piece of text that the server sends to the browser. The browser sends it back with every request. You create it with <b>setcookie()</b>.","Only the name is required. Without an expiry time, the cookie dies when the browser closes.",R`setcookie(name, value, expire, path, domain, secure, httponly);
+
+setcookie("username", "Sara", time() + 3600);             // 1 hour
+setcookie("username", "Sara", time() + 86400 * 30, "/");  // 30 days`,"86400 seconds = 1 day.",[
+F("A cookie for one hour.","«setcookie»(\"lang\", \"en\", «time()» + «3600»);",["cookie","60","date()"],"60 × 60 = 3600 seconds."),
+M("setcookie(\"a\", \"b\"); with no expiry. When does it disappear?","When the browser closes",["After one hour","Never","Immediately"],""),
+K("Match the parameter.",[["expire","when it dies"],["path","folders where it is valid"],["secure","only over HTTPS"],["httponly","not accessible to JavaScript"]],""),
+M("What does path \"/\" mean?","Valid in the whole domain",["Valid only on the home page","Never valid","Valid only with HTTPS"],"")]),
+L("Read, change and delete a cookie","Read it in <b>$_COOKIE</b>, after testing with isset. To change it, call setcookie again with the same name. To delete it, give an expiry time <b>in the past</b>.","A new cookie is visible only at the next page load.",R`if (isset($_COOKIE["username"])) {
+  echo htmlspecialchars($_COOKIE["username"]);
+}
+setcookie("username", "Alex", time() + 3600);   // change
+setcookie("username", "", time() - 3600);       // delete`,"Minus = the past = dead.",[
+F("Delete the cookie lang.","setcookie(\"lang\", \"\", time() «-» 3600);",["+","*","."],"An expiry in the past."),
+M("You create a cookie and read it on the next line. What do you get?","Nothing yet, it comes at the next page load",["Its value","An error in the database","The old cookie of another site"],"The browser must first receive it, then send it back."),
+F("Read it safely.","if («isset»($_«COOKIE»[\"lang\"])) { }",["SESSION","empty","GET"],"")]),
+L("The “headers already sent” error","Cookies travel in the HTTP header, and the header leaves before the page. So setcookie(), session_start() and header() must come <b>before any HTML</b>, and even before a space.","The error message is: Cannot modify header information - headers already sent.",R`<?php
+setcookie("a", "b");      // right: first line of the file
+?>
+<!DOCTYPE html>
+<html> ...`,"Put the stamp on the envelope before you post it.",[
+O("Put this page in order.",["<?php setcookie(\"a\", \"b\"); ?>","<!DOCTYPE html>","<html>","<body> ... </body>","</html>"],"The cookie before any HTML."),
+M("Which functions must come before any output?","setcookie, session_start and header",["echo and print","mysqli_query","isset and empty"],"All three write in the HTTP header.")]),
+L("Sessions: start, write, read","A session keeps values on the server for one visitor, available on all the pages. Each visitor gets a unique <b>session ID</b>, kept in a cookie or in the URL.","session_start() at the top of every page that uses the session.",R`// page1.php
+<?php
+session_start();
+$_SESSION["username"] = "sara";
+
+// page2.php
+<?php
+session_start();
+echo $_SESSION["username"];     // sara`,"A cloakroom: the coat stays inside, you carry the ticket.",[
+F("Store the role.","«session_start»();\n$_«SESSION»[\"role\"] = \"prof\";",["COOKIE","start","POST"],""),
+M("page2.php shows nothing. What was probably forgotten?","session_start() at the top of page2.php",["A cookie","A database","A form"],"On every page that uses the session."),
+T("The browser stores the values of the session.",false,"It keeps only the session ID. The values stay on the server.")]),
+L("Cookie or session","Another favourite comparison.","For a login, use a session: nothing important leaves the server.",R`             Cookie                 Session
+Stored       in the browser         on the server
+Lifetime     until the expiry       until the browser closes
+Security     the user can see it    safer
+Start with   setcookie()            session_start()
+Read with    $_COOKIE               $_SESSION`,"Cookie in your pocket, session in their safe.",[
+M("Remember the language for 30 days. Which one?","A cookie",["A session","A file mode","$_GET"],"It must survive after the browser closes."),
+M("Remember who is logged in. Which one?","A session",["A cookie with the password","The URL","A hidden field"],"Safer, on the server."),
+K("Cookie or session?",[["setcookie()","cookie"],["session_start()","session"],["the user can read it","cookie "],["the data stays on the server","session "]],"")]),
+L("Count the visits","The example of the course. The first time, create the variable. After that, add 1.","isset with ! means “doesn't exist yet”.",R`<?php
+session_start();
+if (!isset($_SESSION["visits"])) {
+  $_SESSION["visits"] = 1;
+} else {
+  $_SESSION["visits"]++;
+}
+echo "Visits: " . $_SESSION["visits"];
+?>`,"No notebook yet? Write 1. Otherwise add 1.",[
+O("Rebuild the counter.",["session_start();","if (!isset($_SESSION[\"visits\"])) {","  $_SESSION[\"visits\"] = 1;","} else {","  $_SESSION[\"visits\"]++;","}"],"Start, test, create or add."),
+F("Complete.","if («!isset»($_SESSION[\"visits\"])) {\n  $_SESSION[\"visits\"] = «1»;\n}",["isset","0","empty"],"The first visit counts as 1.")]),
+L("End a session and log out","<b>unset</b> removes one variable, <b>session_unset</b> empties all of them, <b>session_destroy</b> destroys the session.","You must call session_start() first, even to destroy it.",R`<?php
+session_start();
+session_unset();      // empties the variables
+session_destroy();    // destroys the session
+echo "You are logged out.";
+?>`,"Open the room, empty it, demolish it.",[
+O("Write logout.php.",["session_start();","session_unset();","session_destroy();","echo \"You are logged out.\";"],"Open, empty, demolish."),
+K("Match.",[["unset($_SESSION[\"a\"])","one variable"],["session_unset()","all the variables"],["session_destroy()","the whole session"]],""),
+T("You can destroy a session without session_start().",false,"PHP must first find the session.")]),
+L("include or require","Both insert another PHP file. If the file is missing, <b>include</b> gives a warning and continues, <b>require</b> gives a fatal error and stops.","include for headers, footers and menus. require for the configuration and the database connection.",R`include "menu.php";        // missing: warning, continues
+require "db.php";          // missing: fatal error, stops`,"include invites, require requires.",[
+M("The database file is missing and the page must stop. Which one?","require",["include","echo","header"],"Fatal error, the script stops."),
+K("Match.",[["include","warning, the script continues"],["require","fatal error, the script stops"]],"include invites, require requires.")]),
+L("A login page","The simplest script checks the name and password in the page, but it protects <b>only that page</b>. With a session, the user stays recognised on all the pages.","Correct: store the user in $_SESSION. Wrong: show an error.",R`<?php
+session_start();
+if (isset($_POST["submit"])) {
+  if ($_POST["user"] === "dug" && $_POST["pass"] === "paradise") {
+    $_SESSION["username"] = $_POST["user"];
+  } else {
+    echo "Login incorrect!";
+  }
+}
+if (isset($_SESSION["username"])) { echo "You are logged in"; }
+?>`,"Check the ticket once at the door, then wear the bracelet.",[
+M("What is the limit of the simple login script?","It protects only the page where it is written",["It can't read the password","It needs a cookie","It works only with GET"],"With a session, all the pages know you."),
+F("The login is correct: remember the user.","$_«SESSION»[\"username\"] = $_«POST»[\"user\"];",["COOKIE","GET","FILES"],"From the form to the session."),
+M("What do more advanced logins do?","Keep the users in a database and redirect after the login",["Show the password","Use GET","Remove the sessions"],"This is Tutorial 4.")]),
+L("Protect a page, and HTTP authentication","At the top of each private page: start the session, and if nobody is logged in, <b>redirect</b> with header and stop with exit. The course also shows <b>HTTP authentication</b>: the browser asks for the name and password itself.","HTTP authentication uses $_SERVER[\"PHP_AUTH_USER\"], $_SERVER[\"PHP_AUTH_PW\"] and the code 401. It depends on the web server.",R`<?php
+session_start();
+if (!isset($_SESSION["username"])) {
+  header("Location: login.php");
+  exit;
+}
+?>
+<h1>Private page</h1>`,"Show the door, then lock it: header, exit.",[
+O("Protect a page.",["session_start();","if (!isset($_SESSION[\"username\"])) {","  header(\"Location: login.php\");","  exit;","}"],"Redirect, then stop."),
+F("Send the visitor to login.php.","«header»(\"«Location»: login.php\");\n«exit»;",["Go","redirect","die()"],""),
+M("What happens if you forget exit?","The rest of the page still runs",["The redirect is cancelled","The session is destroyed","Nothing is sent"],"The private content could be sent."),
+M("Which status code goes with HTTP authentication?","401 Unauthorized",["200 OK","301 Moved","503 Unavailable"],"")])
+]}
+];
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$("#app"),esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fix=t=>t.replace(/<\\([\/!])/g,"<$1");
+const color=t=>fix(t).replace(/(\/\/.*)|("[^"\n]*")|\b(const|let|var|function|if|else|while|return|true|false|new|null|echo|exit|require_once|require|include|or|SELECT|FROM|WHERE|ORDER BY|LIMIT|INSERT INTO|VALUES|UPDATE|SET|DELETE|AND|DESC|ASC)\b|([<>&])/g,(m,c,s,k)=>c?`<span class="c">${esc(c)}</span>`:s?`<span class="s">${esc(s)}</span>`:k?`<span class="k">${k}</span>`:esc(m));
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const all=[];course.forEach(c=>c.l.forEach((l,i)=>l.q.forEach((q,j)=>all.push(Object.assign(q,{id:c.id+"-"+i+"-"+j,ch:c,li:i})))));
+let st={};try{st=JSON.parse(localStorage.getItem("course-progress"))||{}}catch{}
+const save=()=>{try{localStorage.setItem("course-progress",JSON.stringify(st))}catch{}};
+// 1 = known, -1 = right once after a mistake, -2 = missed
+const mark=(q,ok)=>{const s=st[q.id]||0;st[q.id]=ok?(s==-2?-1:1):-2;save()};
+const known=l=>l.filter(q=>st[q.id]==1).length,missed=()=>all.filter(q=>st[q.id]<0),of=c=>all.filter(q=>q.ch==c);
+
+const kinds={m:"Pick the right answer",t:"True or false?",f:"Fill in the blanks",o:"Tap the lines in the right order",k:"Match each one"};
+const norm=s=>s.trim().replace(/[\u201c\u201d]/g,'"').replace(/[\u2018\u2019]/g,"'").replace(/^["']+|["';]+$/g,"").replace(/\s+/g," ");
+const strict=a=>/[a-z][A-Z]/.test(a)||/^(\$_)?(POST|GET|SESSION|COOKIE|FILES)$/.test(a);
+
+// draws one question in el, calls after(ok) once it is answered
+function ask(q,el,after){
+ const box=document.createElement("div");box.className="q";el.append(box);
+ let body="",ans=[];
+ if(q.k=="m")body=`<div class="opts">${mix([q.a,...q.w]).map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+ if(q.k=="t")body=`<div class="opts"><button data-o="true">True</button><button data-o="false">False</button></div>`;
+ if(q.k=="f"){const t=q.c.replace(/«(.+?)»/g,(_,a)=>(ans.push(a.split("|")),`§${ans.length-1}§`));
+  body=`<pre class="fill"><code>${color(t).replace(/§(\d+)§/g,(_,i)=>`<input id="i-${q.id}-${i}" aria-label="Blank ${+i+1}" style="width:${Math.max(5,ans[i][0].length+3)}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`)}</code></pre><div class="bank" hidden></div><div class="row"><button class="main" data-check>Check</button><button data-help>Show the words</button></div>`}
+ if(q.k=="o")body=`<ol class="done"></ol><div class="opts lines">${mix(q.a.map((x,i)=>i)).map(i=>`<button data-l="${i}">${esc(q.a[i])}</button>`).join("")}</div><div class="row"><button data-undo>Undo</button></div>`;
+ if(q.k=="k"){const r=mix([...new Set(q.a.map(p=>p[1].trim()))]);body=`<div class="pairs">${q.a.map((p,i)=>`<label><span>${esc(p[0])}</span><select id="s-${q.id}-${i}"><option value="">Choose...</option>${r.map(x=>`<option>${esc(x)}</option>`).join("")}</select></label>`).join("")}</div><div class="row"><button class="main" data-check>Check</button></div>`}
+ box.innerHTML=`<div class="kind">${kinds[q.k]}</div><p>${esc(q.q)}</p>${body}<div role="status"></div>`;
+ const end=(ok,right,note)=>{box.querySelectorAll("button,select,input").forEach(b=>b.disabled=true);box.querySelectorAll(".bank,.row").forEach(x=>x.hidden=true);box.querySelectorAll(".row").forEach(x=>x.style.display="none");
+  mark(q,ok);box.querySelector("[role=status]").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Right.":"Not yet."}</b> ${note?esc(note)+" ":""}${esc(q.y)}${!ok&&right?`<pre><code>${color(right)}</code></pre>`:""}</div>`;after&&after(ok,box)};
+ if(q.k=="m"||q.k=="t"){const good=q.k=="m"?q.a:String(q.a);box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const ok=b.dataset.o==good;b.classList.add(ok?"ok":"no");box.querySelectorAll("[data-o]").forEach(x=>x.dataset.o==good&&x.classList.add("ok"));end(ok)})}
+ if(q.k=="f"){const ins=[...box.querySelectorAll("pre input")],bank=box.querySelector(".bank");let last=ins[0];ins.forEach((x,i)=>{x.onfocus=()=>last=x;x.onkeydown=e=>{if(e.key=="Enter")ins[i+1]?ins[i+1].focus():box.querySelector("[data-check]").click()}});
+  box.querySelector("[data-help]").onclick=e=>{e.target.style.display="none";bank.hidden=false;bank.innerHTML=mix([...new Set([...ans.map(a=>a[0]),...q.w])]).map(w=>`<button>${esc(w)}</button>`).join("");bank.querySelectorAll("button").forEach(b=>b.onclick=()=>{const t=last.value?ins.find(x=>!x.value)||last:last;t.value=b.textContent;last=ins.find(x=>!x.value)||t})};
+  box.querySelector("[data-check]").onclick=()=>{if(ins.some(x=>!x.value.trim())){box.querySelector("[role=status]").textContent="Fill every blank, even with a guess.";return}
+   let caps=false,ok=true;ins.forEach((x,i)=>{const v=norm(x.value),g=ans[i].some(a=>norm(a)==v||a==x.value.trim()||(!strict(a)&&norm(a).toLowerCase()==v.toLowerCase()));if(!g&&ans[i].some(a=>norm(a).toLowerCase()==v.toLowerCase()))caps=true;x.classList.add(g?"ok":"no");ok=ok&&g});
+   end(ok,q.c.replace(/«(.+?)»/g,(_,a)=>a.split("|")[0]),caps?"Check the capital letters.":"")}}
+ if(q.k=="o"){const got=[],ol=box.querySelector(".done"),btn=[...box.querySelectorAll("[data-l]")];const draw=()=>{ol.innerHTML=got.map(i=>`<li>${esc(q.a[i])}</li>`).join("");btn.forEach(b=>b.hidden=got.includes(+b.dataset.l))};
+  btn.forEach(b=>b.onclick=()=>{got.push(+b.dataset.l);draw();if(got.length==q.a.length){[...ol.children].forEach((x,i)=>x.classList.add(q.a[got[i]]==q.a[i]?"ok":"no"));end(got.every((g,i)=>g==i),q.a.join("\n"))}});box.querySelector("[data-undo]").onclick=()=>{got.pop();draw()}}
+ if(q.k=="k"){const s=[...box.querySelectorAll("select")];box.querySelector("[data-check]").onclick=()=>{if(s.some(x=>!x.value)){box.querySelector("[role=status]").textContent="Choose an answer on every line.";return}let ok=true;s.forEach((x,i)=>{const g=x.value==q.a[i][1].trim();x.classList.add(g?"ok":"no");ok=ok&&g});end(ok,q.a.map(p=>p[0]+"  =  "+p[1].trim()).join("\n"))}}
+ return box}
+
+function home(){const k=known(all),m=missed().length;app.innerHTML=`<section class="home band"><div class="in"><div><h1>Course made simple</h1><p>Every chapter in the exam, in short lessons. Read one idea, then answer two or three questions without looking back.</p><p>A question you miss comes back until you get it right twice. That is what makes you remember it.</p><p><b>${k} of ${all.length} questions known</b></p><div class="row"><button data-go="mixed">Mixed round, all chapters</button>${m?`<button data-go="mistakes">My mistakes (${m})</button>`:""}</div></div><ul class="board">${course.map(c=>{const l=of(c),n=known(l);return`<li><a href="#${c.id}-1" style="--c:${c.c};--w:${n/l.length*100}%"><b>${c.n}</b><span>${n} / ${l.length}</span><span>${c.s}, ${c.l.length} lessons</span><i></i></a></li>`}).join("")}</ul></div></section>`}
+
+const head=(c,t,extra)=>`<section class="top band" style="--c:${c?c.c:"#19191c"}"><div class="in"><p><a href="#start">All chapters</a></p><h1>${t}</h1>${extra||""}</div></section>`;
+
+function lesson(c,i){const l=c.l[i];
+ app.innerHTML=head(c,c.n,`<p>Lesson ${i+1} of ${c.l.length}</p><div class="row"><select id="pick" aria-label="Choose a lesson">${c.l.map((x,j)=>`<option value="${j+1}"${j==i?" selected":""}>${j+1}. ${esc(x.t)}</option>`).join("")}</select><button data-go="${c.id}-quiz">Practise this chapter</button></div>`)+
+ `<section class="band"><div class="in"><div class="les"><h2>${esc(l.t)}</h2><p>${l.p}</p>${l.key?`<p class="key"><b>Important for the exam</b>${l.key}</p>`:""}${l.code?`<pre tabindex="0"><code>${c.id=="web"?esc(l.code):color(l.code)}</code></pre>`:""}${l.trick?`<p class="trick">${esc(l.trick)}</p>`:""}</div>
+ <h3 style="margin-top:34px">Now without looking back</h3><div id="qs"></div>
+ <div class="row">${i?`<button data-go="${c.id}-${i}">Previous</button>`:""}${i+1<c.l.length?`<button class="main" data-go="${c.id}-${i+2}">Next lesson</button>`:`<button class="main" data-go="${c.id}-quiz">Practise this chapter</button>`}</div></div></section>`;
+ l.q.forEach(q=>ask(q,$("#qs")));$("#pick").onchange=e=>location.hash=c.id+"-"+e.target.value}
+
+function quiz(title,c,pool,size,again){
+ // missed first, then new, then known
+ const rank=q=>st[q.id]<0?0:st[q.id]?2:1;let queue=mix(pool).sort((a,b)=>rank(a)-rank(b)).slice(0,size);queue=mix(queue);const total=queue.length;let left=new Set(queue),first=0,tries=new Set();
+ app.innerHTML=head(c,title,`<p id="count"></p>`)+`<section class="band"><div class="in"><div class="bar" style="--c:${c?c.c:"#17692f"}"><i></i></div><div id="qs"></div><div class="row" id="nx"></div></div></section>`;
+ const step=()=>{$("#count").textContent=`${total-left.size} of ${total} finished`;$(".bar i").style.width=(total-left.size)/total*100+"%";$("#qs").innerHTML="";$("#nx").innerHTML="";
+  if(!queue.length){const m=missed().length;$("#qs").innerHTML=`<h2 style="margin-top:24px">${first} of ${total} right at the first try</h2><p>${first==total?"Everything right the first time. Come back tomorrow and check that it is still there.":"You finished by getting all of them right. The ones you missed will come first in the next round."}</p>`;$("#nx").innerHTML=`<button class="main" id="more">Another round</button>${m&&again!="mistakes"?`<button data-go="mistakes">My mistakes (${m})</button>`:""}<button data-go="start">All chapters</button>`;$("#more").onclick=route;return}
+  const q=queue.shift();if(!c)$("#qs").innerHTML=`<p style="margin:18px 0 0">${esc(q.ch.n)}</p>`;
+  ask(q,$("#qs"),ok=>{if(!tries.has(q)){tries.add(q);if(ok)first++}if(st[q.id]==1)left.delete(q);else queue.splice(Math.min(3,queue.length),0,q);
+   $("#nx").innerHTML=`<button class="main" id="next">Next</button>${ok?"":`<a href="#${q.ch.id}-${q.li+1}">Read the lesson again</a>`}`;$("#next").onclick=step;$("#next").focus({preventScroll:true})});
+  scrollTo({top:0})};
+ if(!total){app.innerHTML=head(c,title)+`<section class="band"><div class="in"><h2>No mistakes waiting</h2><p>Do a mixed round to find what you don't know yet.</p><div class="row"><button class="main" data-go="mixed">Mixed round</button></div></div></section>`;return}
+ step()}
+
+function route(){const h=location.hash.slice(1),[id,n]=h.split("-"),c=course.find(x=>x.id==id);
+ if(h=="mixed")quiz("Mixed round",null,all,15);else if(h=="mistakes")quiz("My mistakes",null,missed(),15,"mistakes");
+ else if(c&&n=="quiz")quiz("Practice: "+c.n,c,of(c),12);else if(c)lesson(c,Math.min(Math.max((+n||1)-1,0),c.l.length-1));else home();scrollTo(0,0)}
+app.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){if(location.hash.slice(1)==b.dataset.go)route();else location.hash=b.dataset.go}});
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
