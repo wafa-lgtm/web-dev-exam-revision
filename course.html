@@ -341,7 +341,18 @@ function f(event) {
 }`,"Bubbles go up. target = touched.",[
 M("By default, you click a child inside a parent. Which handler runs first?","The child's",["The parent's","Both together","None"],"Bubbling goes up."),
 F("Capture phase.","div.addEventListener(\"click\", f, «true»);",["false","null","capture"],"false or nothing means bubbling."),
-M("The parent listens and you click the child. event.target is…","the child",["the parent","the document","null"],"currentTarget is the parent.")])
+M("The parent listens and you click the child. event.target is…","the child",["the parent","the document","null"],"currentTarget is the parent.")]),
+L("The style of the tutorial: DOMContentLoaded, disabled, innerHTML","The solutions of Tutorial 3 start by waiting for the page with <b>DOMContentLoaded</b>. Then they use two useful properties: <b>disabled</b> blocks a field, and <b>innerHTML</b> writes a whole row of cells at once.","A function written inside this block exists only in this block.",R`document.addEventListener("DOMContentLoaded", function () {
+  participation.disabled = !presence.checked;   // blocked if absent
+
+  let newRow = document.createElement("tr");
+  newRow.innerHTML = "<td>" + id + "</td>" + "<td>" + lastName + "</td>";
+  tableBody.appendChild(newRow);
+});`,"Wait for the page, block the box, write the row.",[
+F("Wait until the HTML is loaded.","document.addEventListener(\"«DOMContentLoaded»\", function () { });",["load page","ready","submit"],"The jQuery version is $(document).ready."),
+F("The student is absent: untick Participated and block it.","participation.«checked» = false;\nparticipation.«disabled» = true;",["value","hidden","blocked"],"Unchecked, then disabled."),
+M("participation.disabled = !presence.checked; The student is present. What happens?","The box can be used",["The box is blocked","The box is ticked","The row becomes red"],"presence.checked is true, so !true is false: not disabled."),
+O("Add a row, the way of the tutorial.",["event.preventDefault();","let newRow = document.createElement(\"tr\");","newRow.innerHTML = \"<td>\" + id + \"</td>\";","tableBody.appendChild(newRow);","updateAttendance();"],"Stop, create, fill, insert, refresh.")])
 ]},
 {id:"jquery",n:"jQuery",s:"Chapter 3, Part 2",c:"#0769ad",l:[
 L("What jQuery is, and how to add it","jQuery is an open-source JavaScript <b>library</b>. It makes it shorter to change the page, handle events, animate and use AJAX, and the same code works in every browser.","It isn't built into the browser. You add it from a local file or from a CDN (Content Delivery Network).",R`<\!-- local file -->
@@ -476,7 +487,23 @@ L("Moving around the page","From one element, reach its family. <b>children</b> 
 K("Match.",[["children()","one level down"],["find()","all levels down"],["parent()","one level up"],["closest()","nearest match going up"],["siblings()","same parent"]],""),
 F("From a clicked checkbox, get its row, then the second cell.","$(this).«closest»(\"tr\").«find»(\"td\").«eq»(1)",["parent","filter","get"],"Up to the row, down to the cells, number 1."),
 M("$(\".item\").filter(\".red\") gives…","the .item that also have the class red",["the .item without red","the children of .item","the first .item"],"not(\".red\") does the opposite."),
-T("find(\"td\") looks only at the direct children.",false,"That is children(). find goes through all levels.")])
+T("find(\"td\") looks only at the direct children.",false,"That is children(). find goes through all levels.")]),
+L("Four words of the tutorial: submit, click, get, indexOf","The solutions of Tutorial 3 use the short forms <b>.submit(f)</b>, <b>.click(f)</b> and <b>.change(f)</b>. They also use <b>.get()</b>, which turns the jQuery object into an array, and <b>indexOf</b>, which finds a text inside another.","indexOf gives the position, or -1 when the text isn't there. So > -1 means found.",R`$("#sortAZ").click(function () {
+  let rows = $("#attendanceTable tbody tr").get();
+  rows.sort(function (a, b) {
+    let nameA = $(a).find("td").eq(1).text();
+    let nameB = $(b).find("td").eq(1).text();
+    return nameA.localeCompare(nameB);
+  });
+  $("#attendanceTable tbody").append(rows);
+});
+
+"benali".indexOf("ali")    // 3
+"benali".indexOf("zz")     // -1`,"-1 = nowhere.",[
+F("Keep the rows whose name contains the text.","return lastName.«indexOf»(searchText) > «-1»;",["find","0","includes"],"-1 means not found."),
+O("Sort a table.",["let rows = $(\"tbody tr\").get();","rows.sort(function (a, b) { ... });","$(\"tbody\").append(rows);","$(\"#sortMessage\").text(\"Sorted\");"],"Take, sort, put back, tell."),
+M("How do you sort from Z to A?","return nameB.localeCompare(nameA);",["return nameA.localeCompare(nameB);","return nameA > -1;","rows.reverse(nameA);"],"Swap the two names."),
+M("$(\"#btn\").click(f) is the short form of…","$(\"#btn\").on(\"click\", f)",["$(\"#btn\").one(\"click\", f)","$(\"#btn\").off(\"click\")","$(\"#btn\").text(f)"],"Both work.")])
 ]},
 {id:"ajax",n:"AJAX",s:"Chapter 3, Part 3",c:"#0b6e6e",l:[
 L("What AJAX is","<b>Asynchronous JavaScript And XML</b>: a technique to exchange small amounts of data with the server and update a part of the page, <b>without reloading</b> it. It isn't a language and it isn't new: it is a name for existing tools.","Asynchronous: the answer is processed when it arrives, and the page isn't frozen meanwhile.","","A waiter: you keep talking while he goes to the kitchen.",[
@@ -531,7 +558,25 @@ xhr.responseText                 response in .done()
 readyState 4 and status 200      nothing to test
 document.getElementById(...)     $("#...")`,"Before writing, underline the language.",[
 M("“Write the JavaScript code that checks the email.” You start with…","new XMLHttpRequest()",["$.ajax({","$.get(","<?php"],"No $ in a JavaScript answer."),
-T("With $.ajax and .done(), you must still test readyState === 4.",false,"jQuery does it for you.")])
+T("With $.ajax and .done(), you must still test readyState === 4.",false,"jQuery does it for you.")]),
+L("The version of the tutorial: POST, onload, JSON","The solution of Exercise 6 sends with <b>POST</b>, so the data goes in <b>send</b> and a header announces its format. <b>onload</b> runs when the request is finished. The answer is <b>JSON</b>, and <b>JSON.parse</b> turns it into an object.","PHP writes JSON with json_encode, JavaScript reads it with JSON.parse. The names must be the same on both sides.",R`let xhr = new XMLHttpRequest();
+xhr.open("POST", "checkEmail.php", true);
+xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+xhr.onload = function () {
+  if (xhr.status === 200) {
+    let response = JSON.parse(xhr.responseText);
+    if (response.exists) { /* already used */ }
+  }
+};
+xhr.send("email=" + encodeURIComponent(email));
+
+// PHP
+echo json_encode(["exists" => true]);`,"Open, Header, Onload, Send: Our Hero Often Sleeps.",[
+O("Put the POST request in order.",["let xhr = new XMLHttpRequest();","xhr.open(\"POST\", \"checkEmail.php\", true);","xhr.setRequestHeader(\"Content-Type\", \"application/x-www-form-urlencoded\");","xhr.onload = function () { ... };","xhr.send(\"email=\" + encodeURIComponent(email));"],"Create, open, header, onload, send."),
+F("Read the JSON answer.","let response = JSON.«parse»(xhr.«responseText»);",["encode","send","status"],"Text becomes an object."),
+F("Answer in JSON from PHP.","echo «json_encode»([\"exists\" => true]);",["JSON.parse","header","print_r"],"An array becomes text."),
+M("Which event means “the user leaves the email field”?","blur",["focus","submit","keyup"],"focus = enters, blur = leaves."),
+M("PHP answers {\"available\": false} and JavaScript tests response.exists. What happens?","exists is undefined, so it always says “available”",["It works","PHP gives an error","The form is blocked"],"Use the same name on both sides.")])
 ]},
 {id:"forms",n:"PHP: forms and files",s:"Chapter 4, Part 3",c:"#454f87",l:[
 L("The PHP you need to start","PHP basics are not asked in the exam, but you need these five lines to write everything else.","Every variable starts with $. Texts are glued with a dot. Every instruction ends with a semicolon.",R`<?php
@@ -601,7 +646,20 @@ fread($fp, filesize("words.txt"))     // the whole file
 file_get_contents("words.txt")        // the whole file, simplest`,"gets = get string (a line). getc = get character.",[
 F("Read a file line by line.","while (!«feof»($fp)) {\n  echo «fgets»($fp);\n}",["fgetc","fclose","eof"],"While not the end of file, get a line."),
 K("Match.",[["fgets","one line"],["fgetc","one character"],["file_get_contents","the whole file"],["feof","is it the end?"]],""),
-O("Print every line of a file.",["$fp = fopen(\"words.txt\", \"r\");","while (!feof($fp)) {","  echo fgets($fp);","}","fclose($fp);"],"Close after the loop.")])
+O("Print every line of a file.",["$fp = fopen(\"words.txt\", \"r\");","while (!feof($fp)) {","  echo fgets($fp);","}","fclose($fp);"],"Close after the loop.")]),
+L("The sign-up style: REQUEST_METHOD, filter_var, an array of errors","The solution of Tutorial 4 puts each problem in an array. If the array is empty at the end, everything is correct. <b>filter_var</b> checks the format of the email.","$_SERVER[\"REQUEST_METHOD\"] is POST only when the form was sent. $errors[] = adds at the end of the array.",R`$errors = [];
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  $email = trim($_POST["email"]);
+  if ($email == "") {
+    $errors[] = "Email is required.";
+  } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = "Invalid email address.";
+  }
+  if (count($errors) == 0) { echo "Everything is correct"; }
+}`,"A list of complaints: empty list, happy customer.",[
+F("Check the format of the email.","if (!«filter_var»($email, FILTER_VALIDATE_EMAIL)) {\n  «$errors[]» = \"Invalid email address.\";\n}",["isset","$errors","trim"],"With [], the message is added at the end."),
+M("count($errors) == 0 means…","no problem was found",["there is one error","the form is empty","the email is wrong"],"The list of complaints is empty."),
+F("Was the form sent?","if ($_SERVER[\"«REQUEST_METHOD»\"] == \"«POST»\") { }",["PHP_SELF","GET","submit"],"Another way than isset on the button.")])
 ]},
 {id:"mysql",n:"PHP and MySQL",s:"Chapter 4, Part 4",c:"#7a3e8e",l:[
 L("Databases and DBMS","A <b>database</b> is a structured collection of data. The <b>DBMS</b> is the software that stores it, finds it and hides the complexity. <b>MySQL</b> is a relational DBMS: data in separate tables, with relationships.","phpMyAdmin is a web page to manage MySQL. SQL is the language of the questions.","","The database is the library, the DBMS is the librarian, SQL is how you ask.",[
@@ -778,7 +836,24 @@ if (!isset($_SESSION["username"])) {
 O("Protect a page.",["session_start();","if (!isset($_SESSION[\"username\"])) {","  header(\"Location: login.php\");","  exit;","}"],"Redirect, then stop."),
 F("Send the visitor to login.php.","«header»(\"«Location»: login.php\");\n«exit»;",["Go","redirect","die()"],""),
 M("What happens if you forget exit?","The rest of the page still runs",["The redirect is cancelled","The session is destroyed","Nothing is sent"],"The private content could be sent."),
-M("Which status code goes with HTTP authentication?","401 Unauthorized",["200 OK","301 Moved","503 Unavailable"],"")])
+M("Which status code goes with HTTP authentication?","401 Unauthorized",["200 OK","301 Moved","503 Unavailable"],"")]),
+L("The complete login of Tutorial 4","At the sign-up, the password is stored with <b>password_hash</b>. At the login, find the user by username, then compare with <b>password_verify</b>. If it is correct: new session ID, three values in the session, redirection by role.","You can't search the password in the table: it contains only the hash.",R`session_start();
+$row = mysqli_fetch_assoc($result);
+if ($row && password_verify($password, $row["password"])) {
+  session_regenerate_id(true);
+  $_SESSION["user_id"] = $row["user_id"];
+  $_SESSION["username"] = $row["username"];
+  $_SESSION["role"] = $row["role"];
+  header("Location: professor.php");
+  exit;
+}
+$_SESSION["login_error"] = "Invalid username or password.";
+header("Location: login.php");
+exit;`,"Hash going in, verify coming back.",[
+F("Check the password.","if ($row && «password_verify»($password, «$row»[\"password\"])) { }",["password_hash","$_POST","$_SESSION"],"What was typed first, the stored hash second."),
+O("The login is correct. What do you do?",["session_regenerate_id(true);","$_SESSION[\"role\"] = $row[\"role\"];","header(\"Location: professor.php\");","exit;"],"New ID, store, redirect, stop."),
+M("The sign-up stored the password without hashing it. What happens at the login?","password_verify always answers false",["It works","The password is hashed now","The session is destroyed"],"It compares with a hash, so it needs one in the table."),
+M("Logged in as a student, on the professor's page. What must the page do?","Redirect the user to another page and exit",["Show the page","Delete the account","Ask for the email"],"Authenticated, but not authorized.")])
 ]}
 ];
 

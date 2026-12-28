@@ -40,7 +40,7 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
 .fwd code{font-weight:400;font-size:13.5px;white-space:pre-wrap}.fwd li.on{background:#fff;color:#19191c}
 @media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:270px}}
 .t{font:600 17px Lexend,sans-serif;text-anchor:middle}#waiter{transition:transform .8s}#waiter.there{transform:translateX(62px)}.fwd li{padding:8px 14px;grid-template-columns:24px minmax(0,1fr)}.fwd span{font-weight:400}
-</style>
+.note.careful{background:#ffe3df;color:#5e110a;margin:14px 0}</style>
 <header class="hero band"><div class="in">
 <div><h1>Ask the server without reloading</h1><p>AJAX is a waiter. You stay at your table, the waiter carries your order to the kitchen and comes back with the answer. Send one and follow the steps.</p><ol class="fwd" id="trip"><li>1<span>Create the request</span></li><li>2<span>Say what to do with the answer</span></li><li>3<span>Open: which file?</span></li><li>4<span>Send</span></li><li>5<span>The answer arrives, change the page</span></li></ol></div>
 <div><svg viewBox="0 0 400 300" role="img" aria-label="A waiter carries a request from the browser to the server and returns with the answer"><rect x="10" y="50" width="150" height="180" rx="10" fill="#fff"/><rect x="10" y="50" width="150" height="32" rx="10" fill="#19191c"/><text x="85" y="72" class="t" fill="#fff">Browser</text><text x="85" y="150" class="t" fill="#19191c" id="got">Empty</text><rect x="260" y="50" width="130" height="180" rx="10" fill="#19191c"/><text x="325" y="80" class="t" fill="#fff">Server</text><path d="M280 110h90M280 140h90M280 170h90" stroke="#ffd166" stroke-width="8"/><text x="325" y="212" class="t" fill="#fff">PHP</text><path d="M165 255h90" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><g id="waiter"><circle cx="170" cy="140" r="15" fill="#ffd166"/><path d="M150 205q0-46 20-46t20 46z" fill="#fff"/><path d="M185 168l22-14" stroke="#fff" stroke-width="7"/><ellipse cx="212" cy="150" rx="22" ry="5" fill="#ffd166"/></g></svg><button id="go" class="main">Send the waiter</button></div>
@@ -62,7 +62,7 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
   <li><b>Fill the gaps</b>Switch to “With gaps” and say each missing word before you tap it.</li>
   <li><b>Rewrite</b>Switch to “Plan only” and write it all. Do it again tomorrow.</li>
  </ol>
- <p class="note">The demos here use a pretend server inside the page, where amine@univ-alger.dz is already used. Your folder has no teacher solution for these exercises, so the code was written for you, following the XMLHttpRequest method of your Chapter 4 slides.</p>
+ <p class="note">The demos use a pretend server inside the page, where amine@univ-alger.dz is already used. The solutions are the teacher's own. A red box says where a line was corrected or moved, and why. The explanations, hints and the warm-up were written for you.</p>
 </div></section>
 
 <style>
@@ -72,7 +72,7 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
 @media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band steps"><div class="in">
- <h2>The six steps of AJAX</h2>
+ <h2>The seven steps of AJAX</h2>
  <p>AJAX is a technique, not a language. You can write it in plain JavaScript or in jQuery, so first look at which one the question asks for.</p>
  <div id="steps"></div>
 </div></section>
@@ -104,7 +104,7 @@ textarea{width:100%;min-height:170px;font-size:16px;line-height:1.5;padding:12px
 
  <article class="ex" data-x="1"><h3>Exercise 6 in JavaScript: is this email already used?</h3>
 <ol class="ask"><li>Send the email to the server without reloading the page.</li><li>Show under the field whether it is already used or available.</li><li>Stop the form from being sent if the email is already used.</li></ol>
-<div class="demo"><form id="signupForm" action="signup.php" method="POST" novalidate><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="off"><p class="error" id="emailMessage"></p><button type="submit">Submit</button><p id="demoSent" role="status"></p></form><p>Try amine@univ-alger.dz, then another one.</p></div>
+<div class="demo"><form id="signupForm" action="signup.php" method="POST" novalidate><label for="email">Email</label><input type="email" id="email" autocomplete="off"><span class="error" id="emailError" style="display:block"></span><button type="submit">Submit</button><p id="demoSent" role="status"></p></form><p>Try amine@univ-alger.dz, then another one.</p></div>
 <div class="work"></div></article>
 
  <article class="ex" data-x="2"><h3>Exercise 6 in jQuery: the same question</h3>
@@ -112,8 +112,8 @@ textarea{width:100%;min-height:170px;font-size:16px;line-height:1.5;padding:12px
 <div class="work"></div></article>
 
  <article class="ex" data-x="3"><h3>Exercise 7: propose another use of AJAX</h3>
-<ol class="ask"><li>Describe another use case and what it brings to the user.</li><li>Write its jQuery code.</li></ol><p><strong>Our use case:</strong> save the attendance automatically. <strong>What it brings:</strong> each tick is saved at once, so the professor has no Save button to press, doesn't reload the page during the session, and loses nothing if the browser closes.</p>
-<div class="demo"><table id="attendance"><thead><tr><th>Student ID</th><th>Last Name</th><th>First Name</th><th>Present</th><th>Participated</th></tr></thead><tbody><tr><td>20250001</td><td>Benali</td><td>Amine</td><td><input type="checkbox" class="present" aria-label="Present"></td><td><input type="checkbox" class="participated" aria-label="Participated"></td></tr><tr><td>20250002</td><td>Kaci</td><td>Sara</td><td><input type="checkbox" class="present" aria-label="Present"></td><td><input type="checkbox" class="participated" aria-label="Participated"></td></tr></tbody></table><p id="saveMessage"></p></div>
+<ol class="ask"><li>Describe another use case and what it brings to the user.</li><li>Write its jQuery code.</li></ol><p><strong>The teacher's use case:</strong> load the students of a course. When the professor chooses a course in a list, the application gets the enrolled students and shows them. <strong>Advantages:</strong> it saves time for the professor, and it avoids reloading the entire page.</p>
+<div class="demo"><label for="course">Course</label><select id="course" style="font:16px Lexend,sans-serif;min-height:44px;max-width:100%"><option value="">Select a course</option><option value="1">Advanced Web Programming</option><option value="2">Distributed Systems</option></select><ul id="studentList"></ul></div>
 <div class="work"></div></article>
 </div></section>
 
@@ -131,10 +131,49 @@ window.XMLHttpRequest = class {
   constructor(){this.readyState=0;this.status=0;this.responseText="";this.onreadystatechange=null}
   open(method,url){this.url=url;this.readyState=1}
   setRequestHeader(){} getAllResponseHeaders(){return ""} getResponseHeader(){return null} overrideMimeType(){} abort(){}
-  send(){setTimeout(()=>{const u=new URL(this.url,"https://x.test/"),f=u.pathname.split("/").pop();
+  send(body){setTimeout(()=>{const u=new URL(this.url,"https://x.test/"),f=u.pathname.split("/").pop();
     this.status=200;this.statusText="OK";this.responseText=f=="hello.php"?"Hello from the server":f=="check_email.php"?(u.searchParams.get("email").toLowerCase()=="amine@univ-alger.dz"?"used":"available"):"saved";
-    this.response=this.responseText;this.readyState=4;this.onreadystatechange&&this.onreadystatechange();this.onload&&this.onload()},500)}
+    if(f=="checkEmail.php")this.responseText=JSON.stringify({exists:new URLSearchParams(body).get("email").trim().toLowerCase()=="amine@univ-alger.dz"});if(f=="getStudents.php")this.responseText={1:"<li>Benali Amine</li><li>Kaci Sara</li>",2:"<li>Haddad Yanis</li><li>Ziani Lina</li>"}[new URLSearchParams(body).get("courseID")]||"";this.response=this.responseText;this.readyState=4;this.onreadystatechange&&this.onreadystatechange();this.onload&&this.onload()},500)}
 };
+</script>
+<script>
+// the demos above run the same solutions
+document.getElementById("email").addEventListener("blur", function () {
+  let email = this.value;
+  let xhr = new XMLHttpRequest();
+  xhr.open("POST", "checkEmail.php", true);
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+  xhr.onload = function () {
+    if (xhr.status === 200) {
+      let response = JSON.parse(xhr.responseText);
+      if (response.exists) {
+        document.getElementById("emailError").textContent = "Email already used.";
+      } else {
+        document.getElementById("emailError").textContent = "Email is available.";
+      }
+    }
+  };
+  xhr.send("email=" + encodeURIComponent(email));
+});
+document.getElementById("signupForm").addEventListener("submit", function (event) {
+  if (document.getElementById("emailError").textContent === "Email already used.") {
+    event.preventDefault();
+    alert("Please enter another email.");
+  }
+});
+(function () {
+  $("#course").change(function () {
+    let courseID = $(this).val();
+    $.ajax({
+      url: "getStudents.php",
+      type: "POST",
+      data: { courseID: courseID },
+      success: function (response) {
+        $("#studentList").html(response);
+      }
+    });
+  });
+})();
 </script>
 <script id="s0">
 //@
@@ -151,105 +190,80 @@ document.getElementById("call").addEventListener("click", function () {
   xhr.send(null);
 });
 </script>
-<script id="s1">
+<script id="s1" type="text/plain">
 //@
-const emailInput = document.getElementById("email");
-const emailMessage = document.getElementById("emailMessage");
-let emailAvailable = false;
+document.getElementById("email").addEventListener("blur", function () {
+  let email = this.value;
 //@
-emailInput.addEventListener("change", function () {
-  const email = emailInput.value.trim();
-  emailAvailable = false;
-
-  if (email === "") {
-    emailMessage.textContent = "Email is required";
-    return;
-  }
-  emailMessage.textContent = "Checking...";
+  let xhr = new XMLHttpRequest();
+  xhr.open("POST", "checkEmail.php", true);
+  xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
 //@
-  const xhr = new XMLHttpRequest();
-  xhr.onreadystatechange = function () {
-    if (xhr.readyState === 4 && xhr.status === 200) {
+  xhr.onload = function () {
+    if (xhr.status === 200) {
+      let response = JSON.parse(xhr.responseText);
 //@
-      if (xhr.responseText.trim() === "available") {
-        emailMessage.textContent = "This email is available";
-        emailAvailable = true;
+      if (response.exists) {
+        document.getElementById("emailError").textContent = "Email already used.";
       } else {
-        emailMessage.textContent = "This email is already used";
+        document.getElementById("emailError").textContent = "Email is available.";
       }
     }
   };
 //@
-  xhr.open("GET", "check_email.php?email=" + encodeURIComponent(email), true);
-  xhr.send(null);
+  xhr.send("email=" + encodeURIComponent(email));
 });
 //@
 document.getElementById("signupForm").addEventListener("submit", function (event) {
-  if (!emailAvailable) {
+  if (document.getElementById("emailError").textContent === "Email already used.") {
     event.preventDefault();
+    alert("Please enter another email.");
   }
 });
 </script>
-<script id="s2" type=text/plain>
+<script id="s2" type="text/plain">
 //@
-let emailAvailable = false;
-
-$("#email").on("change", function () {
-  const email = $(this).val().trim();
-  emailAvailable = false;
-
-  if (email === "") {
-    $("#emailMessage").text("Email is required");
-    return;
-  }
-  $("#emailMessage").text("Checking...");
+$("#email").on("blur", function () {
+  let email = $(this).val();
 //@
   $.ajax({
-    url: "check_email.php",
-    type: "GET",
+    url: "checkEmail.php",
+    type: "POST",
     data: { email: email },
+    dataType: "json",
 //@
     success: function (response) {
-      if (response.trim() === "available") {
-        $("#emailMessage").text("This email is available");
-        emailAvailable = true;
+      if (response.exists) {
+        $("#emailError").text("Email already used.");
       } else {
-        $("#emailMessage").text("This email is already used");
+        $("#emailError").text("Email is available.");
       }
-    },
-//@
-    error: function () {
-      $("#emailMessage").text("The server does not answer");
     }
   });
 });
 //@
-$("#signupForm").on("submit", function (event) {
-  if (!emailAvailable) {
+$("#signupForm").submit(function (event) {
+  if ($("#emailError").text() === "Email already used.") {
     event.preventDefault();
+    alert("Please enter another email.");
   }
 });
 </script>
-<script id="s3">
+<script id="s3" type="text/plain">
 //@
-$("#attendance").on("change", "input", function () {
-  const row = $(this).closest("tr");
+$(document).ready(function () {
+  $("#course").change(function () {
+    let courseID = $(this).val();
 //@
-  $.ajax({
-    url: "save_attendance.php",
-    type: "POST",
-    data: {
-      student_id: row.find("td").eq(0).text(),
-      present: row.find(".present").prop("checked") ? 1 : 0,
-      participated: row.find(".participated").prop("checked") ? 1 : 0
-    },
+    $.ajax({
+      url: "getStudents.php",
+      type: "POST",
+      data: { courseID: courseID },
 //@
-    success: function () {
-      $("#saveMessage").text("Attendance saved");
-    },
-    error: function () {
-      $("#saveMessage").text("Not saved, please try again");
-    }
+      success: function (response) {
+        $("#studentList").html(response);
+      }
+    });
   });
 });
 </script>
@@ -272,6 +286,14 @@ const steps=[["Know the two sides","The page asks, the PHP file answers with <co
 };`,"What does status 404 mean?","The file was not found. Check its name and folder."],
 ["Open, then send (JavaScript)","Open gives the method, the address and <code>true</code> for asynchronous. Data goes after the <code>?</code>. With GET, send nothing: <code>null</code>.","Open the door, then send the waiter through it.",`xhr.open("GET", "example.php?name=" + encodeURIComponent(name), true);
 xhr.send(null);`,"What does encodeURIComponent do?","It protects special characters such as &amp; or a space, so they don't break the address."],
+["Send with POST and read JSON (JavaScript)","The solution of the tutorial uses POST. The data goes in <code>send</code>, a header announces its format, and <code>onload</code> runs when the request is finished. The answer is <strong>JSON</strong>: a text that <code>JSON.parse</code> turns into an object.","Open, Header, Onload, Send: Our Hero Often Sleeps.",`xhr.open("POST", "checkEmail.php", true);
+xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+xhr.onload = function () {
+  if (xhr.status === 200) {
+    let response = JSON.parse(xhr.responseText);
+  }
+};
+xhr.send("email=" + encodeURIComponent(email));`,"Which PHP function does the opposite of JSON.parse?","<code>json_encode</code>: it turns a PHP array into JSON text."],
 ["Do it all in one call (jQuery)","The same trip with named settings: where, how, with what, and then what.","URL, Type, Data, Success: U Take Dinner, Sir.",`$.ajax({
   url: "example.php",
   type: "GET",
@@ -293,27 +315,30 @@ hello.php:
 <?php echo "Hello from the server"; ?>`,hints:["The order: create, prepare the answer, open, send.","The answer is in <code>xhr.responseText</code>, when readyState is 4 and status is 200."],
 why:[["Create at the click","One click, one request. So we create it inside the function."],["Prepare the answer","We explain what to do before we send. The browser calls this function at each change of state, so the <code>if</code> keeps only the last one, when everything went well."],["Open and send","GET, the PHP file, <code>true</code> for asynchronous. <code>null</code> because GET has nothing more to carry."]]},
 {html:`<form id="signupForm" action="signup.php" method="POST" novalidate>
-  <label for="email">Email:</label>
   <input type="email" id="email" name="email">
-  <p id="emailMessage"></p>
+  <span id="emailError"></span>
   <input type="submit">
-</form>`,added:"The other fields stay as before. On the server, check_email.php prints available or used. You write it in Tutorial 4, Exercise 3, on the PHP page.",hints:["When do we ask? When the user leaves the field: the <code>change</code> event.","A variable outside the functions, <code>let emailAvailable = false</code>, carries the result from the answer to the submit.","The submit doesn't ask the server. It only looks at the variable."],
-why:[["A variable shared by two events","The answer arrives in one function and the submit needs it in another. So the variable is declared outside both. It starts at false: no proof, no sending."],["Start when the field is left","Asking at each letter would send too many requests. We go back to false at each change, because the old answer isn't valid for the new email. <code>return</code> stops here if there is nothing to check."],["Create and prepare the answer","The same block as the warm-up. Learn it by heart, since it is the same in every AJAX exercise."],["Use the answer","We compare with the exact word that PHP prints. <code>trim()</code> removes an invisible space or new line that PHP may add. Any other answer leaves the form blocked."],["Ask","<code>?email=</code> is the name that PHP will read in <code>$_GET[\"email\"]</code>. The two names must be identical."],["Block the sending","The same <code>preventDefault()</code> as in Exercise 2. If the answer hasn't arrived yet, the form is blocked too, and the user just submits again. The database keeps its UNIQUE rule as the last guard."]]},
+</form>`,added:"The other fields stay as before.",
+warn:"This code reads <code>response.exists</code>, but the PHP of Tutorial 4 answers with <code>available</code>. Together, they always say “Email is available”. With that PHP, write <code>if (!response.available)</code>, and use the same file name on both sides: <code>check_email.php</code>.",
+hints:["When? When the user leaves the field: the <code>blur</code> event.","With POST: <code>open</code>, <code>setRequestHeader</code>, <code>onload</code>, and the data in <code>send</code>.","The answer is JSON: <code>JSON.parse(xhr.responseText)</code> turns it into an object."],
+why:[["Leave the field","<code>blur</code> = the user leaves the field. <code>this</code> is the field, so <code>this.value</code> is the email."],["Prepare a POST request","<code>open</code>: method, file, <code>true</code> for asynchronous. The header announces the format of the data. It is needed with POST, not with GET."],["When the answer arrives","<code>onload</code> runs when the request is finished, so there is no <code>readyState</code> to test, only the status. <code>JSON.parse</code> turns the text into an object."],["Show the result","<code>response.exists</code> is true or false, so it goes alone in the <code>if</code>."],["Send","With POST, the data goes here and not in the address. The name before <code>=</code> is the key in <code>$_POST</code>."],["Block the form","At the submit, look at the message under the field. If the email is used, stop the sending and warn the user."]]},
 {html:`<form id="signupForm" action="signup.php" method="POST" novalidate>
-  <label for="email">Email:</label>
   <input type="email" id="email" name="email">
-  <p id="emailMessage"></p>
+  <span id="emailError"></span>
   <input type="submit">
-</form>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"><\/script>`,hints:["The same plan as in JavaScript. <code>$.ajax</code> replaces create, open and send.","URL, Type, Data, Success."],
-why:[["The same start","The variable, the event and the empty test are the same idea in jQuery sentences."],["Where, how, with what","<code>data</code> builds the <code>?email=...</code> and protects the special characters for you, so no <code>encodeURIComponent</code>."],["If it works","<code>success</code> runs only when the answer arrived correctly. No need to test 4 and 200."],["If it fails","For example, the PHP file doesn't exist. It is optional, but it avoids staying on “Checking...”."],["Block the sending","The same rule: no proof that the email is free, no sending."]]},
-{html:`<table id="attendance"> ...the table of Exercise 1, with the classes present and participated... </table>
-<p id="saveMessage"></p>
+</form>`,added:"This version isn't in the teacher's solution. It is the same logic, translated.",
+hints:["The same plan as in JavaScript. <code>$.ajax</code> replaces create, open, header and send.","<code>dataType: \"json\"</code> does the work of <code>JSON.parse</code>."],
+why:[["Leave the field","The same event, in a jQuery sentence."],["The request","url, type, data, and dataType to read JSON. jQuery adds the header by itself."],["If it works","<code>response</code> is already an object."],["Block the form","The same test on the message."]]},
+{html:`<select id="course">
+  <option value="">Select a course</option>
+  <option value="1">Advanced Web Programming</option>
+  <option value="2">Distributed Systems</option>
+</select>
+<ul id="studentList"></ul>
 
-save_attendance.php reads $_POST["student_id"], $_POST["present"]
-and $_POST["participated"], then updates the attendance table.`,hints:["Which event? Which row? What must the server know?","The server needs the student's ID and the state of the two boxes."],
-why:[["One listener for all the boxes","The listener is on the table, and <code>\"input\"</code> says which children concern us. So rows added later work too. <code>closest(\"tr\")</code> climbs to the row."],["Send the row","POST, because we change data. GET is for asking. <code>? 1 : 0</code> is a short if: ticked gives 1, otherwise 0, which is easy to store in the database."],["Tell the professor","A save that fails silently is dangerous, so we show both cases. In the exam, the description of the use case counts as much as this code."]]}];
-const KEY=/\b(XMLHttpRequest|onreadystatechange|readyState|status|responseText|open|send|encodeURIComponent|addEventListener|preventDefault|ajax|url|type|data|success|error|closest|find|prop|val|text)\b(?!")|"(GET|POST|change|submit)"/g;
+getStudents.php reads $_POST["courseID"] and prints one <li> for each student.`,hints:["Which event does a list have when the user chooses? What does the server need to know?","The answer is HTML, so put it in the page with <code>.html()</code>."],
+why:[["When a course is chosen","<code>.change</code> on the list. <code>$(this).val()</code> is the value of the chosen option, here the id of the course."],["Ask for the students","POST with the id. PHP reads <code>$_POST[\"courseID\"]</code>."],["Show the list","PHP answers with ready HTML, so <code>.html()</code> and not <code>.text()</code>. In the exam, describe the use case and its advantages before the code."]]}];
+const KEY=/\b(XMLHttpRequest|onload|setRequestHeader|parse|exists|html|change|onreadystatechange|readyState|status|responseText|open|send|encodeURIComponent|addEventListener|preventDefault|ajax|url|type|data|success|error|closest|find|prop|val|text)\b(?!")|"(GET|POST|change|submit)"/g;
 const load=k=>{try{return localStorage.getItem(k)||""}catch{return""}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 document.querySelectorAll(".ex").forEach(el=>{
  const n=+el.dataset.x,x=ex[n],src=document.getElementById("s"+n).textContent,parts=src.split(/^\/\/@\n/m).slice(1).map(s=>s.replace(/\s+$/,"")),w=el.querySelector(".work");
@@ -322,7 +347,7 @@ document.querySelectorAll(".ex").forEach(el=>{
  ${x.hints.map((h,i)=>`<details><summary>Hint ${i+1}</summary><p>${h}</p></details>`).join("")}
  <label for="try${n}"><b>Your try</b></label><textarea id="try${n}" spellcheck="false" autocapitalize="off" placeholder="Write your code here, or on paper"></textarea>
  <div class="row"><button class="main" id="show${n}">Show the solution</button><button id="paper${n}">I tried on paper</button><span class="msg" role="status"></span></div>
- <div class="sol" hidden><div class="row" role="group" aria-label="How to show the solution"><button data-m="full" aria-pressed="true">Full code</button><button data-m="gaps" aria-pressed="false">With gaps</button><button data-m="plan" aria-pressed="false">Plan only</button><button data-copy>Copy code</button></div><div class="parts"></div></div>`;
+ <div class="sol" hidden><div class="row" role="group" aria-label="How to show the solution"><button data-m="full" aria-pressed="true">Full code</button><button data-m="gaps" aria-pressed="false">With gaps</button><button data-m="plan" aria-pressed="false">Plan only</button><button data-copy>Copy code</button></div>${x.warn?`<p class="note careful"><b>Careful:</b> ${x.warn}</p>`:""}<div class="parts"></div></div>`;
  const ta=w.querySelector("textarea"),msg=w.querySelector(".msg"),sol=w.querySelector(".sol"),box2=w.querySelector(".parts");
  ta.value=load("ajax-try"+n);ta.addEventListener("input",()=>save("ajax-try"+n,ta.value));
  const draw=m=>{box2.className="parts "+m;box2.innerHTML=parts.map((p,i)=>{let h=pre(p);

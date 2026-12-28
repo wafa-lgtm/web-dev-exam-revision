@@ -16,7 +16,7 @@ Third-year computer science students taking the module.
 
 | Page | Exercises |
 |---|---|
-| `course.html` | The course of every chapter in the exam, in 84 short lessons with 243 exercises |
+| `course.html` | The course of every chapter in the exam, in 89 short lessons with 263 exercises |
 | `javascript.html` | Tutorial 3, Ex 1-3 |
 | `pdf/javascript-rules.pdf` | JavaScript rules to print before the exam |
 | `pdf/javascript-practice-sheet-2.pdf` | Extra JavaScript exercises with answers, covering Tutorial 3, Ex 1-3 |
@@ -52,4 +52,4 @@ To run the PHP solutions:
 
 ## About the solutions
 
-The solutions of Tutorials 3 and 4, and of Tutorial 1 Exercises 5 and 6 with the database schema, were written with AI assistance and are not the teacher's. The others follow the teacher's solutions.
+The solutions of Tutorials 1 to 4 are the official ones, shortened in places. Where a line had to be corrected or moved for the code to run, the page says so in a red box. The database schema and Exercises 5 and 6 of Tutorial 1, the jQuery version of Tutorial 3 Exercise 6, the warm-ups, the explanations and the extra exercises were written for this site.

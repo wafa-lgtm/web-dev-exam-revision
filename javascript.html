@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JavaScript exam practice</title>
-<meta name="description" content="A study page for learning JavaScript for a web programming exam. It teaches nine short steps with memory tricks, then gives a warm-up and three Tutorial 3 exercises with working demos, hints, and solutions that stay hidden until you try. Each solution is explained part by part and can be practised with gaps. A second practice sheet repairs common mistakes, and two PDFs can be printed. Yellow and white, like a JavaScript workbook.">
+<meta name="description" content="A study page for learning JavaScript for a web programming exam. It teaches nine short steps with memory tricks, then gives a warm-up and three Tutorial 3 exercises with the official solutions, working demos, hints, and solutions that stay hidden until you try. Each solution is explained part by part and can be practised with gaps. A second practice sheet repairs common mistakes, and two PDFs can be printed. Yellow and white, like a JavaScript workbook.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lexend:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17171a);--ink:light-dark(#19191c,#f1f0ea);--soft:light-dark(#f3f2ec,#242428);--mute:light-dark(#57565c,#b5b3bb);--line:light-dark(#d6d4ca,#3d3d44);--blue:light-dark(#1747d1,#93b1ff);--y:#f7df1e;--code:#1f1f24}
@@ -80,7 +80,7 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
   <li><b>Fill the gaps</b>Switch to “With gaps” and say each missing word before you tap it.</li>
   <li><b>Rewrite</b>Switch to “Plan only” and write it all. Do it again tomorrow.</li>
  </ol>
- <p class="note">Your folder has no teacher solution for Tutorial 3. The ones here were written for you, on top of the HTML from the teacher's Tutorial 2 solution. When you get the official version, compare the two.</p>
+ <p class="note">The solutions are the teacher's own. A red box says where a line was corrected or moved, and why. The explanations, hints and the warm-up were written for you.</p>
 </div></section>
 
 <style>
@@ -95,6 +95,7 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
  <div id="steps"></div>
 </div></section>
 
+<style>.note.careful{background:#ffe3df;color:#5e110a;margin:14px 0}</style>
 <style>
 .ex{border-top:6px solid var(--y);padding-top:22px;margin-top:52px}
 .demo{color-scheme:light;background:#fff;color:#19191c;border:2px solid #19191c;border-radius:8px;padding:16px;margin:8px 0 18px;overflow-x:auto}
@@ -122,31 +123,18 @@ textarea{width:100%;min-height:170px;font-size:16px;line-height:1.5;padding:12px
   <div class="work"></div></article>
 
  <article class="ex" data-x="1"><h3>Exercise 1: count and colour the attendance</h3>
-  <ol class="ask"><li>Count the presences and absences and print them under the table.</li><li>Colour each row: green for present and participated, yellow for present only, red for absent.</li><li>Decide what happens when “Participated” is ticked but “Present” is not, and justify it.</li></ol>
-  <div class="demo"><table id="attendance"><thead><tr><th>Student ID</th><th>Last Name</th><th>First Name</th><th>Present</th><th>Participated</th></tr></thead><tbody>
-   <tr><td>20250001</td><td>Benali</td><td>Amine</td><td><input type="checkbox" class="present" aria-label="Present"></td><td><input type="checkbox" class="participated" aria-label="Participated"></td></tr>
-   <tr><td>20250002</td><td>Kaci</td><td>Sara</td><td><input type="checkbox" class="present" aria-label="Present"></td><td><input type="checkbox" class="participated" aria-label="Participated"></td></tr>
-   <tr><td>20250003</td><td>Haddad</td><td>Yanis</td><td><input type="checkbox" class="present" aria-label="Present"></td><td><input type="checkbox" class="participated" aria-label="Participated"></td></tr>
-  </tbody></table><p id="presenceCount"></p><p id="absenceCount"></p></div>
+  <ol class="ask"><li>Count the presences and absences and print them under the table.</li><li>Colour each row: green for present and participated, yellow for present only, red for absent.</li><li>What happens if “Participated” is ticked for a student who isn't present? Decide and justify.</li></ol>
+  <div class="demo"><table id="attendanceTable"><thead><tr><th>Student ID</th><th>Last Name</th><th>First Name</th><th>Present</th><th>Participated</th></tr></thead><tbody><tr><td>20250001</td><td>Benali</td><td>Amine</td><td><input type="checkbox" class="presence" aria-label="Present"></td><td><input type="checkbox" class="participation" aria-label="Participated"></td></tr><tr><td>20250002</td><td>Kaci</td><td>Sara</td><td><input type="checkbox" class="presence" aria-label="Present"></td><td><input type="checkbox" class="participation" aria-label="Participated"></td></tr><tr><td>20250003</td><td>Haddad</td><td>Yanis</td><td><input type="checkbox" class="presence" aria-label="Present"></td><td><input type="checkbox" class="participation" aria-label="Participated"></td></tr></tbody></table><p id="attendanceResult"></p></div>
   <div class="work"></div></article>
 
  <article class="ex" data-x="2"><h3>Exercise 2: check the sign-up form</h3>
   <ol class="ask"><li>The username is not empty, the last and first names contain only letters, and the email has a valid format.</li><li>Show an error under each field that fails.</li><li>Stop the form from being sent if there is at least one error.</li></ol>
-  <div class="demo"><form id="signupForm" action="signup.php" method="POST" novalidate>
-   <label for="username">Username</label><input type="text" id="username" name="username" autocomplete="off"><p class="error" id="usernameError"></p>
-   <label for="lastName">Last Name</label><input type="text" id="lastName" name="lastName" autocomplete="off"><p class="error" id="lastNameError"></p>
-   <label for="firstName">First Name</label><input type="text" id="firstName" name="firstName" autocomplete="off"><p class="error" id="firstNameError"></p>
-   <label for="email">Email</label><input type="email" id="email" name="email" autocomplete="off"><p class="error" id="emailError"></p>
-   <button type="submit">Submit</button><p id="demoSent" role="status"></p></form></div>
+  <div class="demo"><form id="signupForm" action="signup.php" method="POST" novalidate><label for="username">Username</label><input type="text" id="username" autocomplete="off"><span class="error" id="usernameError" style="display:block"></span><label for="lastName">Last Name</label><input type="text" id="lastName" autocomplete="off"><span class="error" id="lastNameError" style="display:block"></span><label for="firstName">First Name</label><input type="text" id="firstName" autocomplete="off"><span class="error" id="firstNameError" style="display:block"></span><label for="email">Email</label><input type="email" id="email" autocomplete="off"><span class="error" id="emailError" style="display:block"></span><button type="submit">Submit</button><p id="demoSent" role="status"></p></form></div>
   <div class="work"></div></article>
 
  <article class="ex" data-x="3"><h3>Exercise 3: add a student</h3>
   <ol class="ask"><li>On Submit, add the student to the attendance table without reloading the page.</li><li>Show a confirmation message.</li><li>The new row has the same structure and the same behaviour as the others, checkboxes included.</li></ol>
-  <div class="demo"><p>The new row appears in the Exercise 1 table above.</p><form id="addStudentForm">
-   <label for="newId">Student ID</label><input type="text" id="newId" autocomplete="off">
-   <label for="newLastName">Last Name</label><input type="text" id="newLastName" autocomplete="off">
-   <label for="newFirstName">First Name</label><input type="text" id="newFirstName" autocomplete="off">
-   <button type="submit">Submit</button></form><p id="confirmation" role="status"></p></div>
+  <div class="demo"><p>The new row appears in the Exercise 1 table above.</p><form id="addStudentForm"><label for="studentID">Student ID</label><input type="text" id="studentID" autocomplete="off"><label for="newLastName">Last Name</label><input type="text" id="newLastName" autocomplete="off"><label for="newFirstName">First Name</label><input type="text" id="newFirstName" autocomplete="off"><button type="submit">Submit</button></form><p id="confirmationMessage" role="status"></p></div>
   <div class="work"></div></article>
 </div></section>
 
@@ -165,6 +153,110 @@ textarea{width:100%;min-height:170px;font-size:16px;line-height:1.5;padding:12px
  <div id="qa"></div>
 </div></section>
 
+<script>
+// the demos above run the same solutions
+(function () {
+  let result = document.getElementById("attendanceResult");
+  function updateAttendance() {
+    let rows = document.querySelectorAll("#attendanceTable tbody tr");
+    let presences = 0;
+    let absences = 0;
+    rows.forEach(function (row) {
+      let presence = row.querySelector(".presence");
+      let participation = row.querySelector(".participation");
+      if (presence.checked) {
+        presences++;
+      } else {
+        absences++;
+        participation.checked = false;
+      }
+      participation.disabled = !presence.checked;
+      if (!presence.checked) {
+        row.style.backgroundColor = "red";
+      } else if (participation.checked) {
+        row.style.backgroundColor = "green";
+      } else {
+        row.style.backgroundColor = "yellow";
+      }
+    });
+    result.textContent = "Presences: " + presences + " | Absences: " + absences;
+  }
+  document.querySelectorAll(".presence").forEach(function (checkbox) {
+    checkbox.addEventListener("change", updateAttendance);
+  });
+  document.querySelectorAll(".participation").forEach(function (checkbox) {
+    checkbox.addEventListener("change", updateAttendance);
+  });
+  // inside the same DOMContentLoaded block as Exercise 1
+  let tableBody = document.querySelector("#attendanceTable tbody");
+  let form = document.getElementById("addStudentForm");
+  let message = document.getElementById("confirmationMessage");
+  function addCheckboxEvents(row) {
+    let checkboxes = row.querySelectorAll("input[type='checkbox']");
+    checkboxes.forEach(function (checkbox) {
+      checkbox.addEventListener("change", updateAttendance);
+    });
+  }
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let id = document.getElementById("studentID").value;
+    let lastName = document.getElementById("newLastName").value;
+    let firstName = document.getElementById("newFirstName").value;
+    let newRow = document.createElement("tr");
+    newRow.innerHTML =
+      "<td>" + id + "</td>" +
+      "<td>" + lastName + "</td>" +
+      "<td>" + firstName + "</td>" +
+      '<td><input type="checkbox" class="presence"></td>' +
+      '<td><input type="checkbox" class="participation" disabled></td>';
+    tableBody.appendChild(newRow);
+    addCheckboxEvents(newRow);
+    updateAttendance();
+    message.textContent = "Student added successfully!";
+    form.reset();
+  });
+
+  updateAttendance();
+})();
+(function () {
+  let form = document.getElementById("signupForm");
+  let username = document.getElementById("username");
+  let lastName = document.getElementById("lastName");
+  let firstName = document.getElementById("firstName");
+  let email = document.getElementById("email");
+  let usernameError = document.getElementById("usernameError");
+  let lastNameError = document.getElementById("lastNameError");
+  let firstNameError = document.getElementById("firstNameError");
+  let emailError = document.getElementById("emailError");
+  form.addEventListener("submit", function (event) {
+    let valid = true;
+    usernameError.textContent = "";
+    lastNameError.textContent = "";
+    firstNameError.textContent = "";
+    emailError.textContent = "";
+    if (username.value.trim() === "") {
+      usernameError.textContent = "Username is required.";
+      valid = false;
+    }
+    if (!/^[A-Za-z]+$/.test(lastName.value.trim())) {
+      lastNameError.textContent = "Last name must contain only letters.";
+      valid = false;
+    }
+    if (!/^[A-Za-z]+$/.test(firstName.value.trim())) {
+      firstNameError.textContent = "First name must contain only letters.";
+      valid = false;
+    }
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value.trim())) {
+      emailError.textContent = "Please enter a valid email address.";
+      valid = false;
+    }
+    if (!valid) {
+      event.preventDefault();
+    }
+  });
+})();
+</script>
 <script id="s0">
 //@
 const box = document.getElementById("box");
@@ -179,135 +271,132 @@ box.addEventListener("change", function () {
   }
 });
 </script>
-<script id="s1">
+<script id="s1" type="text/plain">
 //@
-const tbody = document.querySelector("#attendance tbody");
+document.addEventListener("DOMContentLoaded", function () {
+  let result = document.getElementById("attendanceResult");
 //@
-function updateTable() {
-  const rows = document.querySelectorAll("#attendance tbody tr");
-  let presences = 0;
-  let absences = 0;
+  function updateAttendance() {
+    let rows = document.querySelectorAll("#attendanceTable tbody tr");
+    let presences = 0;
+    let absences = 0;
 //@
-  rows.forEach(function (row) {
-    const present = row.querySelector(".present");
-    const participated = row.querySelector(".participated");
+    rows.forEach(function (row) {
+      let presence = row.querySelector(".presence");
+      let participation = row.querySelector(".participation");
 //@
-    if (present.checked) {
-      presences++;
-      if (participated.checked) {
-        row.style.backgroundColor = "lightgreen";
+      if (presence.checked) {
+        presences++;
       } else {
-        row.style.backgroundColor = "khaki";
+        absences++;
+        participation.checked = false;
       }
-    } else {
-      absences++;
-      row.style.backgroundColor = "lightcoral";
+      participation.disabled = !presence.checked;
+//@
+      if (!presence.checked) {
+        row.style.backgroundColor = "red";
+      } else if (participation.checked) {
+        row.style.backgroundColor = "green";
+      } else {
+        row.style.backgroundColor = "yellow";
+      }
+    });
+//@
+    result.textContent = "Presences: " + presences + " | Absences: " + absences;
+  }
+//@
+  document.querySelectorAll(".presence").forEach(function (checkbox) {
+    checkbox.addEventListener("change", updateAttendance);
+  });
+  document.querySelectorAll(".participation").forEach(function (checkbox) {
+    checkbox.addEventListener("change", updateAttendance);
+  });
+//@
+  updateAttendance();
+});
+</script>
+<script id="s2" type="text/plain">
+//@
+document.addEventListener("DOMContentLoaded", function () {
+  let form = document.getElementById("signupForm");
+  let username = document.getElementById("username");
+  let lastName = document.getElementById("lastName");
+  let firstName = document.getElementById("firstName");
+  let email = document.getElementById("email");
+//@
+  let usernameError = document.getElementById("usernameError");
+  let lastNameError = document.getElementById("lastNameError");
+  let firstNameError = document.getElementById("firstNameError");
+  let emailError = document.getElementById("emailError");
+//@
+  form.addEventListener("submit", function (event) {
+    let valid = true;
+    usernameError.textContent = "";
+    lastNameError.textContent = "";
+    firstNameError.textContent = "";
+    emailError.textContent = "";
+//@
+    if (username.value.trim() === "") {
+      usernameError.textContent = "Username is required.";
+      valid = false;
+    }
+//@
+    if (!/^[A-Za-z]+$/.test(lastName.value.trim())) {
+      lastNameError.textContent = "Last name must contain only letters.";
+      valid = false;
+    }
+    if (!/^[A-Za-z]+$/.test(firstName.value.trim())) {
+      firstNameError.textContent = "First name must contain only letters.";
+      valid = false;
+    }
+//@
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value.trim())) {
+      emailError.textContent = "Please enter a valid email address.";
+      valid = false;
+    }
+//@
+    if (!valid) {
+      event.preventDefault();
     }
   });
-//@
-  document.getElementById("presenceCount").textContent = "Presences: " + presences;
-  document.getElementById("absenceCount").textContent = "Absences: " + absences;
-}
-//@
-tbody.addEventListener("change", function (event) {
-  const row = event.target.parentNode.parentNode;
-  const present = row.querySelector(".present");
-  const participated = row.querySelector(".participated");
-//@
-  if (event.target === participated && participated.checked) {
-    present.checked = true;
-  }
-  if (event.target === present && !present.checked) {
-    participated.checked = false;
-  }
-//@
-  updateTable();
 });
-
-updateTable();
 </script>
-<script id="s2">
+<script id="s3" type="text/plain">
 //@
-const signupForm = document.getElementById("signupForm");
-
-signupForm.addEventListener("submit", function (event) {
+  // inside the same DOMContentLoaded block as Exercise 1
+  let tableBody = document.querySelector("#attendanceTable tbody");
+  let form = document.getElementById("addStudentForm");
+  let message = document.getElementById("confirmationMessage");
 //@
-  const username = document.getElementById("username").value.trim();
-  const lastName = document.getElementById("lastName").value.trim();
-  const firstName = document.getElementById("firstName").value.trim();
-  const email = document.getElementById("email").value.trim();
-//@
-  const letters = /^[A-Za-z]+$/;
-  const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-//@
-  document.getElementById("usernameError").textContent = "";
-  document.getElementById("lastNameError").textContent = "";
-  document.getElementById("firstNameError").textContent = "";
-  document.getElementById("emailError").textContent = "";
-  let valid = true;
-//@
-  if (username === "") {
-    document.getElementById("usernameError").textContent = "Username is required";
-    valid = false;
-  }
-  if (!letters.test(lastName)) {
-    document.getElementById("lastNameError").textContent = "Only letters are allowed";
-    valid = false;
-  }
-  if (!letters.test(firstName)) {
-    document.getElementById("firstNameError").textContent = "Only letters are allowed";
-    valid = false;
-  }
-  if (!emailFormat.test(email)) {
-    document.getElementById("emailError").textContent = "Email is not valid";
-    valid = false;
+  function addCheckboxEvents(row) {
+    let checkboxes = row.querySelectorAll("input[type='checkbox']");
+    checkboxes.forEach(function (checkbox) {
+      checkbox.addEventListener("change", updateAttendance);
+    });
   }
 //@
-  if (!valid) {
+  form.addEventListener("submit", function (event) {
     event.preventDefault();
-  }
-});
-</script>
-<script id="s3">
+    let id = document.getElementById("studentID").value;
+    let lastName = document.getElementById("lastName").value;
+    let firstName = document.getElementById("firstName").value;
 //@
-const addStudentForm = document.getElementById("addStudentForm");
-const confirmation = document.getElementById("confirmation");
-
-addStudentForm.addEventListener("submit", function (event) {
-  event.preventDefault();
+    let newRow = document.createElement("tr");
+    newRow.innerHTML =
+      "<td>" + id + "</td>" +
+      "<td>" + lastName + "</td>" +
+      "<td>" + firstName + "</td>" +
+      '<td><input type="checkbox" class="presence"></td>' +
+      '<td><input type="checkbox" class="participation" disabled></td>';
 //@
-  const id = document.getElementById("newId").value.trim();
-  const last = document.getElementById("newLastName").value.trim();
-  const first = document.getElementById("newFirstName").value.trim();
-
-  if (id === "" || last === "" || first === "") {
-    confirmation.textContent = "Please fill in all the fields";
-    return;
-  }
+    tableBody.appendChild(newRow);
+    addCheckboxEvents(newRow);
+    updateAttendance();
 //@
-  const row = document.createElement("tr");
-
-  [id, last, first].forEach(function (text) {
-    const cell = document.createElement("td");
-    cell.textContent = text;
-    row.appendChild(cell);
+    message.textContent = "Student added successfully!";
+    form.reset();
   });
-//@
-  ["present", "participated"].forEach(function (name) {
-    const cell = document.createElement("td");
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.className = name;
-    cell.appendChild(checkbox);
-    row.appendChild(cell);
-  });
-//@
-  document.querySelector("#attendance tbody").appendChild(row);
-  updateTable();
-//@
-  confirmation.textContent = last + " " + first + " was added successfully";
-  addStudentForm.reset();
-});
 </script>
 
 <script>
@@ -367,63 +456,54 @@ item.textContent = "Session 4";             // fill
 list.appendChild(item);                     // hang`,"You created a row but you can't see it. What did you forget?","<code>appendChild</code>."]];
 $("#steps").innerHTML=steps.map(([t,p,m,c,q,a])=>`<div class="step"><div><h3>${t}</h3><p>${p}</p><p class="trick">${m}</p></div><div>${pre(c)}<details><summary>${esc(q)}</summary><p>${a}</p></details></div></div>`).join("");
 
-const ex=[
-{html:`<input type="checkbox" id="box"> Amine
+const ex=[{html:`<input type="checkbox" id="box"> Amine
 <p id="state"></p>`,
 hints:["Say it in three words. Find: the box and the paragraph. Wait: for what event? Do: what changes?","The event is <code>change</code>. Inside the function, ask <code>if (box.checked)</code>."],
 why:[["Find both elements","We need the box because we listen to it, and the paragraph because we write in it."],["Wait for a change","<code>change</code> fires each time the tick changes, in both directions. The function has no name because only this line uses it."],["Choose the text","<code>box.checked</code> is already true or false, so <code>=== true</code> is not needed. The <code>if</code> is inside the function because we must ask again at every change."]]},
-{html:`<table id="attendance">
+{html:`<table id="attendanceTable">
   <thead> ...same headings... </thead>
   <tbody>
     <tr>
       <td>20250001</td>
       <td>Benali</td>
       <td>Amine</td>
-      <td><input type="checkbox" class="present"></td>
-      <td><input type="checkbox" class="participated"></td>
+      <td><input type="checkbox" class="presence"></td>
+      <td><input type="checkbox" class="participation"></td>
     </tr>
   </tbody>
 </table>
-<p id="presenceCount"></p>
-<p id="absenceCount"></p>`,added:"Compared with the teacher's table, we add an id on the table, a class on each checkbox, and two paragraphs for the totals. Without them JavaScript can't tell the two boxes apart.",
-hints:["Split it into two jobs: a function that looks at the whole table and repaints it, and a listener that calls this function.","In the function: put two counters at 0, go through every row with <code>forEach</code>, and ask “present?” first, then “participated?” inside it.","For the special case, look at which box was clicked with <code>event.target</code>."],
-why:[["Find the table body","One listener on the body will serve every row. The click on a box rises to its parent; this is the bubbling from the course."],["Start the count from zero","We recount everything at each change. Adding and removing 1 by hand is easy to get wrong. The counters are <code>let</code> because they change, and they are inside the function so they restart at 0."],["Visit each row","We write <code>row.querySelector</code>, not <code>document.querySelector</code>. With document, you would always get the first student's box."],["Choose the colour","Ask “present?” first, because absent is red whatever the other box says. Only a present student needs the second question. Three colours, so two questions."],["Print the totals","This is after the loop, when the count is finished. The <code>+</code> glues the text and the number."],["Listen to every box","<code>event.target</code> is the box that was clicked. Its parent is the <code>td</code>, and the parent of the <code>td</code> is the <code>tr</code>, so we write <code>parentNode</code> twice."],["The special case","<strong>Our choice:</strong> ticking Participated also ticks Present. <strong>Justification:</strong> a student can't participate without being there. For the same reason, unticking Present also unticks Participated. Write this sentence in the exam, because the exercise asks for it."],["Repaint, now and at the start","Inside the listener it updates after each change. The last call, outside, colours the table when the page opens, before any click."]]},
+<p id="attendanceResult"></p>`,added:"Compared with the table of Tutorial 2, there is an id on the table, a class on each checkbox, and one paragraph for the totals. These names come from the teacher's solution.",
+warn:"In the teacher's file, the line <code>let rows = ...</code> is written above the function. Alone, that works. But then a student added in Exercise 3 is never counted, because the list was made before. So here it is inside the function.",
+hints:["One function, <code>updateAttendance</code>, does everything: count, block, colour, print. Every checkbox calls it.","Two counters at 0, then <code>rows.forEach</code>. First question: is he present?","For the special case: an absent student's Participated box is unticked, and <code>disabled</code> so nobody can tick it."],
+why:[["Wait for the page, find the result","<code>DOMContentLoaded</code> means that the HTML is loaded. Then the script can be written anywhere, even in the head. The teacher starts every JavaScript exercise with this line."],["Start the function","It recounts everything each time, so the counters start again at 0."],["Visit each student","<code>row.querySelector</code> looks only inside this row. With <code>document</code>, you would always get the first student."],["Count, and the special case","<strong>Answer to write:</strong> the code automatically unchecks and disables Participated when the student is absent, because a student can't participate without being present. <code>disabled = !presence.checked</code> reads: blocked if not present."],["Choose the colour","Absent first: red. Then participated: green. What is left is present only: yellow."],["Print the totals","After the loop, when the counting is finished. One text, glued with <code>+</code>."],["Listen to every checkbox","The function is given <strong>without brackets</strong>: <code>updateAttendance</code>, not <code>updateAttendance()</code>. The browser will call it at each change."],["Run it once at the start","So the colours and totals are right when the page opens."]]},
 {html:`<form id="signupForm" action="signup.php" method="POST" novalidate>
-  <label for="username">Username:</label>
   <input type="text" id="username" name="username">
-  <p id="usernameError"></p>
+  <span id="usernameError"></span>
 
-  <label for="lastName">Last Name:</label>
   <input type="text" id="lastName" name="lastName">
-  <p id="lastNameError"></p>
+  <span id="lastNameError"></span>
 
-  <label for="firstName">First Name:</label>
   <input type="text" id="firstName" name="firstName">
-  <p id="firstNameError"></p>
+  <span id="firstNameError"></span>
 
-  <label for="email">Email:</label>
   <input type="email" id="email" name="email">
-  <p id="emailError"></p>
+  <span id="emailError"></span>
 
-  <!-- role and password stay as in Tutorial 2 -->
   <input type="submit">
-</form>`,added:"The teacher's Tutorial 2 form has no username, but this exercise checks one, so we add it. We also add ids and an empty paragraph under each field. novalidate turns off the browser's own email check, so that our messages appear.",
-hints:["Listen to the <code>submit</code> event of the form, not the click of the button.","Start with <code>let valid = true</code>. Each check that fails writes a message and sets it to <code>false</code>.","A pattern is tested like this: <code>/^[A-Za-z]+$/.test(lastName)</code>. To block the sending: <code>event.preventDefault()</code>."],
-why:[["Wait for submit","We listen to the form because it can also be sent with the Enter key. We take <code>event</code> in the brackets because we need it at the end to stop the sending."],["Read the fields","<code>.value</code> is what the user typed. <code>.trim()</code> removes spaces at both ends, so a username made only of spaces counts as empty. We read inside the function, otherwise we would get the empty values from when the page opened."],["Write the two patterns","<code>^</code> is the start, <code>$</code> the end (this is part of the pattern, not the jQuery <code>$</code>), <code>[A-Za-z]</code> a letter, <code>+</code> one or more. So from start to end, only letters. The email reads: something, @, something, dot, something. <code>[^\\s@]</code> means any character except a space or @. This simple version also refuses accents and spaces, as in “Ben Ali”."],["Clean, then be optimistic","Erase the old messages, or they stay after the user fixes the field. Then suppose the form is valid until a check proves the opposite."],["Check each rule","Four separate <code>if</code>, not <code>else if</code>, because we want every error at once. <code>!</code> means not: if the name does <em>not</em> match, show the error. All four have the same shape, so learn one."],["Block only if needed","<code>preventDefault()</code> cancels the browser's normal action, here the sending. If everything is valid, we do nothing and the form leaves for <code>signup.php</code>."]]},
+</form>`,added:"The form of Tutorial 2 with a username, ids, and an empty span under each field for its error. novalidate turns off the browser's own check, so that our messages appear.",
+hints:["Find first: the form, the four fields, the four error spans.","Listen to <code>submit</code>. Start with <code>let valid = true</code> and empty the old errors.","Each check has the same shape: if it is wrong, write the message and set <code>valid = false</code>. At the end, block if not valid."],
+why:[["Find the form and the fields","Here the variables hold the <strong>fields</strong>, not their text. The text is read later, with <code>.value</code>."],["Find the error messages","One span under each field, with a name that is easy to guess: field + Error."],["When the form is sent","Suppose that everything is valid, and erase the old messages. Otherwise an old error would stay after the user fixes it."],["The username","Read, trim, compare with the empty text."],["The two names","The pattern is written directly in the <code>if</code>: from start <code>^</code> to end <code>$</code>, one or more letters. <code>!</code> means that it does not match."],["The email","something @ something . something. Separate <code>if</code>, never <code>else if</code>, to show all the errors together."],["Block if needed","If one check failed, <code>preventDefault()</code> stops the sending. Otherwise we do nothing and the form leaves."]]},
 {html:`<form id="addStudentForm">
-  <label for="newId">Student ID:</label>
-  <input type="text" id="newId">
-  <label for="newLastName">Last Name:</label>
-  <input type="text" id="newLastName">
-  <label for="newFirstName">First Name:</label>
-  <input type="text" id="newFirstName">
+  <input type="text" id="studentID">
+  <input type="text" id="lastName">
+  <input type="text" id="firstName">
   <button type="submit">Submit</button>
 </form>
-<p id="confirmation"></p>`,added:"This form is on the session page, with the Exercise 1 table and its script. The new row reuses that code.",
-hints:["The order is: stop the reload, read, create the row, insert it, confirm.","Make it, fill it, hang it. Each <code>td</code> goes in the row, then the row goes in the table body.","The new checkboxes need the same classes, <code>present</code> and <code>participated</code>. Then call <code>updateTable()</code>."],
-why:[["Stop the reload first","A form normally reloads the page and the new row would disappear. In Exercise 2 we blocked only when there was an error. Here we always block, because nothing is sent to a server."],["Read and protect","If one field is empty, we say so, and <code>return</code> leaves the function immediately. <code>||</code> means or: one empty field is enough."],["Make the text cells","Make, fill, hang, three times. The loop saves us from writing the same three lines for id, last name and first name. <code>textContent</code> treats what the user typed as simple text, never as HTML."],["Make the checkbox cells","A <code>td</code> that contains an <code>input</code>. The class is the key: Exercise 1 finds the boxes by <code>.present</code> and <code>.participated</code>. Without it, <code>updateTable</code> would crash."],["Hang the row and repaint","<code>appendChild</code> puts it last in the table. <code>updateTable()</code> counts it and colours it red, since it is not ticked yet. Its boxes already work, because the listener is on the table body and not on each box."],["Confirm and empty the form","The message comes at the end, when the student is really added. <code>reset()</code> empties the fields for the next student."]]}];
-
-const KEY=/\b(getElementById|querySelectorAll|querySelector|addEventListener|textContent|checked|value|trim|test|forEach|parentNode|target|preventDefault|createElement|appendChild|className|backgroundColor|reset|updateTable)\b|"(change|submit)"/g;
+<p id="confirmationMessage"></p>`,added:"This form is on the session page, with the table and the code of Exercise 1.",
+warn:"In the teacher's file, this code has its own <code>DOMContentLoaded</code> block. Written like that it stops with “updateAttendance is not defined”, because a function lives only in its block. Put it <strong>inside the block of Exercise 1</strong>, before the last <code>updateAttendance();</code>.",
+hints:["Stop the reload, read, create the row, insert it, listen, update, confirm.","The five cells are written as HTML text and put in <code>newRow.innerHTML</code>.","The new checkboxes have no listener yet. Give them one, then call <code>updateAttendance()</code>."],
+why:[["Find the elements","The body of the table receives the row. The form is listened to. The paragraph shows the confirmation."],["A function that gives listeners","In Exercise 1 the listeners were put on the boxes that existed then. A new row needs its own. <code>input[type='checkbox']</code> selects the two boxes of the row."],["Stop the reload, then read","Without <code>preventDefault()</code> the page reloads and the new row disappears."],["Create the row with its cells","<code>createElement</code> makes the row, <code>innerHTML</code> writes the five cells at once. Texts and variables are glued with <code>+</code>. The outside quotes are single when the HTML contains double ones. Same classes as the other rows, and Participated starts <code>disabled</code>."],["Insert, listen, update","The row goes at the end of the table, its boxes get their listeners, and the totals and colours are refreshed: the new student is absent, so red."],["Confirm and empty the form","The last question of the exercise, and <code>reset()</code> prepares the next student."]]}];
+const KEY=/\b(getElementById|innerHTML|disabled|setAttribute|querySelectorAll|querySelector|addEventListener|textContent|checked|value|trim|test|forEach|parentNode|target|preventDefault|createElement|appendChild|className|backgroundColor|reset|updateTable)\b|"(change|submit)"/g;
 const load=k=>{try{return localStorage.getItem(k)||""}catch{return""}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 document.querySelectorAll(".ex").forEach(el=>{
  const n=+el.dataset.x,x=ex[n],src=document.getElementById("s"+n).textContent,parts=src.split(/^\/\/@\n/m).slice(1).map(s=>s.replace(/\s+$/,"")),w=el.querySelector(".work");
@@ -432,7 +512,7 @@ document.querySelectorAll(".ex").forEach(el=>{
  ${x.hints.map((h,i)=>`<details><summary>Hint ${i+1}</summary><p>${h}</p></details>`).join("")}
  <label for="try${n}"><b>Your try</b></label><textarea id="try${n}" spellcheck="false" autocapitalize="off" placeholder="Write your JavaScript here, or on paper"></textarea>
  <div class="row"><button class="main" id="show${n}">Show the solution</button><button id="paper${n}">I tried on paper</button><span class="msg" role="status"></span></div>
- <div class="sol" hidden><div class="row" role="group" aria-label="How to show the solution"><button data-m="full" aria-pressed="true">Full code</button><button data-m="gaps" aria-pressed="false">With gaps</button><button data-m="plan" aria-pressed="false">Plan only</button><button data-copy>Copy code</button></div><div class="parts"></div></div>`;
+ <div class="sol" hidden><div class="row" role="group" aria-label="How to show the solution"><button data-m="full" aria-pressed="true">Full code</button><button data-m="gaps" aria-pressed="false">With gaps</button><button data-m="plan" aria-pressed="false">Plan only</button><button data-copy>Copy code</button></div>${x.warn?`<p class="note careful"><b>Careful:</b> ${x.warn}</p>`:""}<div class="parts"></div></div>`;
  const ta=w.querySelector("textarea"),msg=w.querySelector(".msg"),sol=w.querySelector(".sol"),box2=w.querySelector(".parts");
  ta.value=load("js-try"+n);ta.addEventListener("input",()=>save("js-try"+n,ta.value));
  const draw=m=>{box2.className="parts "+m;box2.innerHTML=parts.map((p,i)=>{let h=pre(p);
@@ -447,7 +527,7 @@ document.querySelectorAll(".ex").forEach(el=>{
 // the page has no server, so the valid form stops here
 document.getElementById("signupForm").addEventListener("submit",e=>{const s=$("#demoSent");if(e.defaultPrevented)s.textContent="";else{e.preventDefault();s.textContent="Everything is valid: the form would now go to signup.php"}});
 
-const sheet=[["Part A. Fix the line", "Each piece of code has one mistake. Rewrite it correctly. <code>msg<\/code>, <code>btn<\/code> and <code>items<\/code> are already found, unless the line itself finds them.", "", [], [["", "msg.textContent(\"Saved\");", "msg.textContent = \"Saved\";", "A property is changed with =. Brackets are for actions."], ["", "msg.style.color = red;", "msg.style.color = \"red\";", "red is a text, so it needs quotes. Without them, JavaScript looks for a variable called red."], ["", "msg.value = \"Hello\";", "msg.textContent = \"Hello\";", "msg is a paragraph. value is only for a field you type in."], ["", "const name = name.value.trim();", "const name = document.getElementById(\"name\").value.trim();", "Find first, then read. The variable name does not exist yet."], ["", "if (name = \"\") {", "if (name === \"\") {", "One = puts a value in. To ask a question, write ===."], ["", "if (name === empty) {", "if (name === \"\") {", "Empty is written with two quotes and nothing between them."], ["", "msg.textContent = \"Hello \", name;", "msg.textContent = \"Hello \" + name;", "Texts are glued with +, not with a comma."], ["", "btn.AddEventListener(\"click\") {\n  msg.textContent = \"Clicked\";\n}", "btn.addEventListener(\"click\", function () {\n  msg.textContent = \"Clicked\";\n});", "Small a. The function goes inside the brackets, after a comma."], ["", "const items = document.querySelectorAll(<li>);", "const items = document.querySelectorAll(\"li\");", "The selector is a text in quotes, written as in CSS."], ["", "forEach(\"li\").style.color = \"blue\";", "const items = document.querySelectorAll(\"li\");\nitems.forEach(function (item) {\n  item.style.color = \"blue\";\n});", "forEach comes after a list, and takes a function."], ["", "items.forEach(function (item) {\n  let count = 0;\n  count++;\n});", "let count = 0;\nitems.forEach(function (item) {\n  count++;\n});", "Inside the loop, the counter goes back to 0 each time. Start it before."], ["", "const msg = document.getElementById(\"#msg\");", "const msg = document.getElementById(\"msg\");", "No # here: the function already knows it is an id. The # is for querySelector."]]], ["Part B. Choose the right word", "", "", [], [["After <code>let x = 5;<\/code>, what is the result of each line: true, false, or something else?", "x == \"5\"\nx === \"5\"\nx === 5\nx = 8", "x == \"5\"    // true:  same value, the type is ignored\nx === \"5\"   // false: a number is not a text\nx === 5     // true:  same value and same type\nx = 8       // not a question: x now holds 8", "= puts in, == compares loosely, === compares strictly. In an if, use ===."], ["Write one line for each: read what is typed in the field <code>name<\/code>; empty that field; read whether <code>present<\/code> is ticked; tick it; colour <code>msg<\/code> with a khaki background.", "", "const text = document.getElementById(\"name\").value;\ndocument.getElementById(\"name\").value = \"\";\nconst ticked = document.getElementById(\"present\").checked;\ndocument.getElementById(\"present\").checked = true;\ndocument.getElementById(\"msg\").style.backgroundColor = \"khaki\";", "To read, the element is on the right of =. To change, it is on the left."], ["Which event do you listen to: a button is pressed, a box is ticked, a form is sent, each letter is typed?", "", "\"click\"    // on the button\n\"change\"   // on the checkbox\n\"submit\"   // on the form, not on its button\n\"input\"    // on the field", "Look for the word “when” in the exercise."]]], ["Part C. Small programs", "Start from the page below, except for C4 and C6. Write each one completely, starting with the lines that find the elements.", "<input type=\"text\" id=\"name\">\n<input type=\"checkbox\" id=\"present\">\n<button id=\"btn\">Go<\/button>\n<p id=\"msg\"><\/p>\n<ul id=\"list\">\n  <li>Amine<\/li>\n  <li>Sara<\/li>\n<\/ul>", [], [["When the button is clicked, write “Welcome” in <code>msg<\/code> and colour its text green.", "", "const btn = document.getElementById(\"btn\");\nconst msg = document.getElementById(\"msg\");\n\nbtn.addEventListener(\"click\", function () {\n  msg.textContent = \"Welcome\";\n  msg.style.color = \"green\";\n});", "Find, listen, do."], ["When the checkbox <code>present<\/code> changes, write “Present” or “Absent” in <code>msg<\/code>.", "", "const present = document.getElementById(\"present\");\nconst msg = document.getElementById(\"msg\");\n\npresent.addEventListener(\"change\", function () {\n  if (present.checked) {\n    msg.textContent = \"Present\";\n  } else {\n    msg.textContent = \"Absent\";\n  }\n});", "checked is already true or false, so it goes alone in the if."], ["Count the <code>&lt;li&gt;<\/code> with <code>forEach<\/code> and write “Total: 2” in <code>msg<\/code>.", "", "const items = document.querySelectorAll(\"#list li\");\nlet count = 0;\n\nitems.forEach(function (item) {\n  count++;\n});\n\ndocument.getElementById(\"msg\").textContent = \"Total: \" + count;", "Counter before, add inside, print after. count is a number, so no value."], ["A page has several checkboxes with the class <code>present<\/code>. Count only the ticked ones and write the number in <code>msg<\/code>.", "", "const boxes = document.querySelectorAll(\".present\");\nlet ticked = 0;\n\nboxes.forEach(function (box) {\n  if (box.checked) {\n    ticked++;\n  }\n});\n\ndocument.getElementById(\"msg\").textContent = \"Ticked: \" + ticked;", "The same loop with an if inside. This is the heart of Exercise 1."], ["Add a new <code>&lt;li&gt;<\/code> with the text “Yanis” at the end of the list.", "", "const item = document.createElement(\"li\");\nitem.textContent = \"Yanis\";\ndocument.getElementById(\"list\").appendChild(item);", "Make it, fill it, hang it. const only gives it a name."], ["Create a table row with a cell “Benali” and a cell that contains a checkbox with the class <code>present<\/code>. Add the row to <code>tbody<\/code>.", "", "const row = document.createElement(\"tr\");\n\nconst nameCell = document.createElement(\"td\");\nnameCell.textContent = \"Benali\";\nrow.appendChild(nameCell);\n\nconst boxCell = document.createElement(\"td\");\nconst box = document.createElement(\"input\");\nbox.type = \"checkbox\";\nbox.className = \"present\";\nboxCell.appendChild(box);\nrow.appendChild(boxCell);\n\ndocument.querySelector(\"tbody\").appendChild(row);", "Box in its cell, cell in the row, row in the table. This is the heart of Exercise 3."], ["When the button is clicked: if the name is empty, write “Write a name”. Otherwise, add it as a new <code>&lt;li&gt;<\/code>, empty the field, count the items and write “Total: ” and the number.", "", "const btn = document.getElementById(\"btn\");\nconst msg = document.getElementById(\"msg\");\nconst field = document.getElementById(\"name\");\n\nbtn.addEventListener(\"click\", function () {\n  const name = field.value.trim();\n\n  if (name === \"\") {\n    msg.textContent = \"Write a name\";\n  } else {\n    const item = document.createElement(\"li\");\n    item.textContent = name;\n    document.getElementById(\"list\").appendChild(item);\n    field.value = \"\";\n\n    let count = 0;\n    document.querySelectorAll(\"#list li\").forEach(function (li) {\n      count++;\n    });\n    msg.textContent = \"Total: \" + count;\n  }\n});", "If you can write this one alone, you are ready for the tutorial."]]], ["Part D. The tutorial, question by question", "All the JavaScript questions of Tutorial 3, on the table and forms of the tutorial. Use the ids and classes given.", "", [["event.target", "the exact element that was touched"], ["x.parentNode", "the element that contains x"], ["event.preventDefault()", "stops the normal action, such as sending a form"], ["pattern.test(text)", "true if the text matches the pattern"], ["&&  ||  !", "and, or, not"], ["form.reset()", "empties all the fields of a form"]], [["<b>Exercise 1, question 1.<\/b> Write a function <code>updateTable()<\/code> that counts the presences and absences and prints them in <code>presenceCount<\/code> and <code>absenceCount<\/code>, under the table.", "", "function updateTable() {\n  const rows = document.querySelectorAll(\"#attendance tbody tr\");\n  let presences = 0;\n  let absences = 0;\n\n  rows.forEach(function (row) {\n    const present = row.querySelector(\".present\");\n    if (present.checked) {\n      presences++;\n    } else {\n      absences++;\n    }\n  });\n\n  document.getElementById(\"presenceCount\").textContent = \"Presences: \" + presences;\n  document.getElementById(\"absenceCount\").textContent = \"Absences: \" + absences;\n}", "row.querySelector searches only in this student's row."], ["<b>Exercise 1, question 2.<\/b> In the same function, colour each row: green if present and participated, yellow if present only, red if absent.", "", "function updateTable() {\n  const rows = document.querySelectorAll(\"#attendance tbody tr\");\n  let presences = 0;\n  let absences = 0;\n  rows.forEach(function (row) {\n    const present = row.querySelector(\".present\");\n    const participated = row.querySelector(\".participated\");\n    if (present.checked) {\n      presences++;\n      if (participated.checked) {\n        row.style.backgroundColor = \"lightgreen\";\n      } else {\n        row.style.backgroundColor = \"khaki\";\n      }\n    } else {\n      absences++;\n      row.style.backgroundColor = \"lightcoral\";\n    }\n  });\n  document.getElementById(\"presenceCount\").textContent = \"Presences: \" + presences;\n  document.getElementById(\"absenceCount\").textContent = \"Absences: \" + absences;\n}", "Two questions, one inside the other: present? then participated?"], ["<b>Exercise 1, question 3.<\/b> What happens if “Participated” is ticked but “Present” is not? Decide, justify in one sentence, then write the listener that also calls <code>updateTable()<\/code>.", "", "const tbody = document.querySelector(\"#attendance tbody\");\n\ntbody.addEventListener(\"change\", function (event) {\n  const row = event.target.parentNode.parentNode;\n  const present = row.querySelector(\".present\");\n  const participated = row.querySelector(\".participated\");\n  if (event.target === participated && participated.checked) {\n    present.checked = true;\n  }\n  if (event.target === present && !present.checked) {\n    participated.checked = false;\n  }\n  updateTable();\n});\n\nupdateTable();", "Justification: a student cannot participate without being there, so ticking Participated also ticks Present, and unticking Present also unticks Participated."], ["<b>Exercise 2, question 1.<\/b> Read the username, last name, first name and email. Write the pattern “only letters” and the pattern of an email.", "", "const username = document.getElementById(\"username\").value.trim();\nconst lastName = document.getElementById(\"lastName\").value.trim();\nconst firstName = document.getElementById(\"firstName\").value.trim();\nconst email = document.getElementById(\"email\").value.trim();\n\nconst letters = /^[A-Za-z]+$/;\nconst emailFormat = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;", "^ start, $ end, + one or more. Email: something @ something . something. These lines go inside the submit listener."], ["<b>Exercise 2, question 2.<\/b> For each field that fails, show an error in the paragraph under it (<code>usernameError<\/code>, <code>lastNameError<\/code>...). Write it for the username and the last name.", "", "let valid = true;\n\nif (username === \"\") {\n  document.getElementById(\"usernameError\").textContent = \"Username is required\";\n  valid = false;\n}\nif (!letters.test(lastName)) {\n  document.getElementById(\"lastNameError\").textContent = \"Only letters are allowed\";\n  valid = false;\n}", "Separate ifs, no else, so that all the errors appear together. The first name and the email have the same shape."], ["<b>Exercise 2, question 3.<\/b> Stop the form if there is at least one error. Then write the whole exercise, with the listener.", "", "const signupForm = document.getElementById(\"signupForm\");\n\nsignupForm.addEventListener(\"submit\", function (event) {\n  const username = document.getElementById(\"username\").value.trim();\n  const lastName = document.getElementById(\"lastName\").value.trim();\n  const firstName = document.getElementById(\"firstName\").value.trim();\n  const email = document.getElementById(\"email\").value.trim();\n  const letters = /^[A-Za-z]+$/;\n  const emailFormat = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  document.getElementById(\"usernameError\").textContent = \"\";\n  document.getElementById(\"lastNameError\").textContent = \"\";\n  document.getElementById(\"firstNameError\").textContent = \"\";\n  document.getElementById(\"emailError\").textContent = \"\";\n  let valid = true;\n  if (username === \"\") {\n    document.getElementById(\"usernameError\").textContent = \"Username is required\";\n    valid = false;\n  }\n  if (!letters.test(lastName)) {\n    document.getElementById(\"lastNameError\").textContent = \"Only letters are allowed\";\n    valid = false;\n  }\n  if (!letters.test(firstName)) {\n    document.getElementById(\"firstNameError\").textContent = \"Only letters are allowed\";\n    valid = false;\n  }\n  if (!emailFormat.test(email)) {\n    document.getElementById(\"emailError\").textContent = \"Email is not valid\";\n    valid = false;\n  }\n  if (!valid) {\n    event.preventDefault();\n  }\n});", "preventDefault() cancels the sending. If everything is valid, we do nothing and the form is sent."], ["<b>Exercise 3, question 1.<\/b> When the “Add Student” form is submitted, add a row with the ID, last name and first name to the table, without reloading the page.", "", "const addStudentForm = document.getElementById(\"addStudentForm\");\n\naddStudentForm.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n\n  const id = document.getElementById(\"newId\").value.trim();\n  const last = document.getElementById(\"newLastName\").value.trim();\n  const first = document.getElementById(\"newFirstName\").value.trim();\n\n  const row = document.createElement(\"tr\");\n  [id, last, first].forEach(function (text) {\n    const cell = document.createElement(\"td\");\n    cell.textContent = text;\n    row.appendChild(cell);\n  });\n\n  document.querySelector(\"#attendance tbody\").appendChild(row);\n});", "“Without reloading” always means event.preventDefault(). [id, last, first] is a list you write yourself."], ["<b>Exercise 3, question 2.<\/b> Show a confirmation message in <code>confirmation<\/code>, then empty the form.", "", "document.getElementById(\"confirmation\").textContent = last + \" \" + first + \" was added successfully\";\naddStudentForm.reset();", "These two lines come last, after the row is in the table."], ["<b>Exercise 3, question 3.<\/b> The new row must have the two checkboxes and behave like the others. Write the whole exercise.", "", "const addStudentForm = document.getElementById(\"addStudentForm\");\nconst confirmation = document.getElementById(\"confirmation\");\n\naddStudentForm.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  const id = document.getElementById(\"newId\").value.trim();\n  const last = document.getElementById(\"newLastName\").value.trim();\n  const first = document.getElementById(\"newFirstName\").value.trim();\n\n  if (id === \"\" || last === \"\" || first === \"\") {\n    confirmation.textContent = \"Please fill in all the fields\";\n    return;\n  }\n  const row = document.createElement(\"tr\");\n\n  [id, last, first].forEach(function (text) {\n    const cell = document.createElement(\"td\");\n    cell.textContent = text;\n    row.appendChild(cell);\n  });\n  [\"present\", \"participated\"].forEach(function (name) {\n    const cell = document.createElement(\"td\");\n    const checkbox = document.createElement(\"input\");\n    checkbox.type = \"checkbox\";\n    checkbox.className = name;\n    cell.appendChild(checkbox);\n    row.appendChild(cell);\n  });\n  document.querySelector(\"#attendance tbody\").appendChild(row);\n  updateTable();\n  confirmation.textContent = last + \" \" + first + \" was added successfully\";\n  addStudentForm.reset();\n});", "The classes present and participated make updateTable() find the new boxes. The listener is on tbody, so it already works for new rows."]]]];
+const sheet=[["Part A. Fix the line", "Each piece of code has one mistake. Rewrite it correctly. <code>msg<\/code>, <code>btn<\/code> and <code>items<\/code> are already found, unless the line itself finds them.", "", [], [["", "msg.textContent(\"Saved\");", "msg.textContent = \"Saved\";", "A property is changed with =. Brackets are for actions."], ["", "msg.style.color = red;", "msg.style.color = \"red\";", "red is a text, so it needs quotes. Without them, JavaScript looks for a variable called red."], ["", "msg.value = \"Hello\";", "msg.textContent = \"Hello\";", "msg is a paragraph. value is only for a field you type in."], ["", "const name = name.value.trim();", "const name = document.getElementById(\"name\").value.trim();", "Find first, then read. The variable name does not exist yet."], ["", "if (name = \"\") {", "if (name === \"\") {", "One = puts a value in. To ask a question, write ===."], ["", "if (name === empty) {", "if (name === \"\") {", "Empty is written with two quotes and nothing between them."], ["", "msg.textContent = \"Hello \", name;", "msg.textContent = \"Hello \" + name;", "Texts are glued with +, not with a comma."], ["", "btn.AddEventListener(\"click\") {\n  msg.textContent = \"Clicked\";\n}", "btn.addEventListener(\"click\", function () {\n  msg.textContent = \"Clicked\";\n});", "Small a. The function goes inside the brackets, after a comma."], ["", "const items = document.querySelectorAll(<li>);", "const items = document.querySelectorAll(\"li\");", "The selector is a text in quotes, written as in CSS."], ["", "forEach(\"li\").style.color = \"blue\";", "const items = document.querySelectorAll(\"li\");\nitems.forEach(function (item) {\n  item.style.color = \"blue\";\n});", "forEach comes after a list, and takes a function."], ["", "items.forEach(function (item) {\n  let count = 0;\n  count++;\n});", "let count = 0;\nitems.forEach(function (item) {\n  count++;\n});", "Inside the loop, the counter goes back to 0 each time. Start it before."], ["", "const msg = document.getElementById(\"#msg\");", "const msg = document.getElementById(\"msg\");", "No # here: the function already knows it is an id. The # is for querySelector."]]], ["Part B. Choose the right word", "", "", [], [["After <code>let x = 5;<\/code>, what is the result of each line: true, false, or something else?", "x == \"5\"\nx === \"5\"\nx === 5\nx = 8", "x == \"5\"    // true:  same value, the type is ignored\nx === \"5\"   // false: a number is not a text\nx === 5     // true:  same value and same type\nx = 8       // not a question: x now holds 8", "= puts in, == compares loosely, === compares strictly. In an if, use ===."], ["Write one line for each: read what is typed in the field <code>name<\/code>; empty that field; read whether <code>present<\/code> is ticked; tick it; colour <code>msg<\/code> with a khaki background.", "", "const text = document.getElementById(\"name\").value;\ndocument.getElementById(\"name\").value = \"\";\nconst ticked = document.getElementById(\"present\").checked;\ndocument.getElementById(\"present\").checked = true;\ndocument.getElementById(\"msg\").style.backgroundColor = \"khaki\";", "To read, the element is on the right of =. To change, it is on the left."], ["Which event do you listen to: a button is pressed, a box is ticked, a form is sent, each letter is typed?", "", "\"click\"    // on the button\n\"change\"   // on the checkbox\n\"submit\"   // on the form, not on its button\n\"input\"    // on the field", "Look for the word “when” in the exercise."]]], ["Part C. Small programs", "Start from the page below, except for C4 and C6. Write each one completely, starting with the lines that find the elements.", "<input type=\"text\" id=\"name\">\n<input type=\"checkbox\" id=\"present\">\n<button id=\"btn\">Go<\/button>\n<p id=\"msg\"><\/p>\n<ul id=\"list\">\n  <li>Amine<\/li>\n  <li>Sara<\/li>\n<\/ul>", [], [["When the button is clicked, write “Welcome” in <code>msg<\/code> and colour its text green.", "", "const btn = document.getElementById(\"btn\");\nconst msg = document.getElementById(\"msg\");\n\nbtn.addEventListener(\"click\", function () {\n  msg.textContent = \"Welcome\";\n  msg.style.color = \"green\";\n});", "Find, listen, do."], ["When the checkbox <code>present<\/code> changes, write “Present” or “Absent” in <code>msg<\/code>.", "", "const present = document.getElementById(\"present\");\nconst msg = document.getElementById(\"msg\");\n\npresent.addEventListener(\"change\", function () {\n  if (present.checked) {\n    msg.textContent = \"Present\";\n  } else {\n    msg.textContent = \"Absent\";\n  }\n});", "checked is already true or false, so it goes alone in the if."], ["Count the <code>&lt;li&gt;<\/code> with <code>forEach<\/code> and write “Total: 2” in <code>msg<\/code>.", "", "const items = document.querySelectorAll(\"#list li\");\nlet count = 0;\n\nitems.forEach(function (item) {\n  count++;\n});\n\ndocument.getElementById(\"msg\").textContent = \"Total: \" + count;", "Counter before, add inside, print after. count is a number, so no value."], ["A page has several checkboxes with the class <code>present<\/code>. Count only the ticked ones and write the number in <code>msg<\/code>.", "", "const boxes = document.querySelectorAll(\".present\");\nlet ticked = 0;\n\nboxes.forEach(function (box) {\n  if (box.checked) {\n    ticked++;\n  }\n});\n\ndocument.getElementById(\"msg\").textContent = \"Ticked: \" + ticked;", "The same loop with an if inside. This is the heart of Exercise 1."], ["Add a new <code>&lt;li&gt;<\/code> with the text “Yanis” at the end of the list.", "", "const item = document.createElement(\"li\");\nitem.textContent = \"Yanis\";\ndocument.getElementById(\"list\").appendChild(item);", "Make it, fill it, hang it. const only gives it a name."], ["Create a table row with a cell “Benali” and a cell that contains a checkbox with the class <code>present<\/code>. Add the row to <code>tbody<\/code>.", "", "const row = document.createElement(\"tr\");\n\nconst nameCell = document.createElement(\"td\");\nnameCell.textContent = \"Benali\";\nrow.appendChild(nameCell);\n\nconst boxCell = document.createElement(\"td\");\nconst box = document.createElement(\"input\");\nbox.type = \"checkbox\";\nbox.className = \"present\";\nboxCell.appendChild(box);\nrow.appendChild(boxCell);\n\ndocument.querySelector(\"tbody\").appendChild(row);", "Box in its cell, cell in the row, row in the table. Exercise 3 of the tutorial writes the cells with innerHTML instead: both ways are correct."], ["When the button is clicked: if the name is empty, write “Write a name”. Otherwise, add it as a new <code>&lt;li&gt;<\/code>, empty the field, count the items and write “Total: ” and the number.", "", "const btn = document.getElementById(\"btn\");\nconst msg = document.getElementById(\"msg\");\nconst field = document.getElementById(\"name\");\n\nbtn.addEventListener(\"click\", function () {\n  const name = field.value.trim();\n\n  if (name === \"\") {\n    msg.textContent = \"Write a name\";\n  } else {\n    const item = document.createElement(\"li\");\n    item.textContent = name;\n    document.getElementById(\"list\").appendChild(item);\n    field.value = \"\";\n\n    let count = 0;\n    document.querySelectorAll(\"#list li\").forEach(function (li) {\n      count++;\n    });\n    msg.textContent = \"Total: \" + count;\n  }\n});", "If you can write this one alone, you are ready for the tutorial."]]], ["Part D. The tutorial, question by question", "All the JavaScript questions of Tutorial 3, on the table and forms of the tutorial. Use the ids and classes given.", "", [["event.preventDefault()", "stops the normal action, such as sending a form"], ["pattern.test(text)", "true if the text matches the pattern"], ["&&  ||  !", "and, or, not"], ["box.disabled = true", "the checkbox can no longer be used"], ["row.innerHTML", "the HTML inside an element, with its tags"], ["form.reset()", "empties all the fields of a form"]], [["<b>Exercise 1, question 1.<\/b> Write a function <code>updateAttendance()<\/code> that counts the presences and absences (class <code>presence<\/code>) and prints both in <code>attendanceResult<\/code>, under the table.", "", "function updateAttendance() {\n  let rows = document.querySelectorAll(\"#attendanceTable tbody tr\");\n  let presences = 0;\n  let absences = 0;\n\n  rows.forEach(function (row) {\n    let presence = row.querySelector(\".presence\");\n    if (presence.checked) {\n      presences++;\n    } else {\n      absences++;\n    }\n  });\n\n  document.getElementById(\"attendanceResult\").textContent =\n    \"Presences: \" + presences + \" | Absences: \" + absences;\n}", "row.querySelector searches only in this student's row."], ["<b>Exercise 1, question 2.<\/b> For each row: red if absent, green if present and participated, yellow if present only.", "", "// inside the forEach, for each row\nlet participation = row.querySelector(\".participation\");\n\nif (!presence.checked) {\n  row.style.backgroundColor = \"red\";\n} else if (participation.checked) {\n  row.style.backgroundColor = \"green\";\n} else {\n  row.style.backgroundColor = \"yellow\";\n}", "Absent first, then participated. What is left is yellow."], ["<b>Exercise 1, question 3.<\/b> What happens if “Participated” is ticked but the student isn't present? Answer in one sentence, then write the whole exercise, with the listeners.", "", "document.addEventListener(\"DOMContentLoaded\", function () {\n  let result = document.getElementById(\"attendanceResult\");\n  function updateAttendance() {\n    let rows = document.querySelectorAll(\"#attendanceTable tbody tr\");\n    let presences = 0;\n    let absences = 0;\n    rows.forEach(function (row) {\n      let presence = row.querySelector(\".presence\");\n      let participation = row.querySelector(\".participation\");\n      if (presence.checked) {\n        presences++;\n      } else {\n        absences++;\n        participation.checked = false;\n      }\n      participation.disabled = !presence.checked;\n      if (!presence.checked) {\n        row.style.backgroundColor = \"red\";\n      } else if (participation.checked) {\n        row.style.backgroundColor = \"green\";\n      } else {\n        row.style.backgroundColor = \"yellow\";\n      }\n    });\n    result.textContent = \"Presences: \" + presences + \" | Absences: \" + absences;\n  }\n  document.querySelectorAll(\".presence\").forEach(function (checkbox) {\n    checkbox.addEventListener(\"change\", updateAttendance);\n  });\n  document.querySelectorAll(\".participation\").forEach(function (checkbox) {\n    checkbox.addEventListener(\"change\", updateAttendance);\n  });\n  updateAttendance();\n});", "Sentence to write: the code automatically unchecks and disables the Participated checkbox when the student is absent."], ["<b>Exercise 2, question 1.<\/b> Find the fields and write the tests: username not empty, last name with only letters, valid email.", "", "let username = document.getElementById(\"username\");\nlet lastName = document.getElementById(\"lastName\");\nlet email = document.getElementById(\"email\");\n\nusername.value.trim() === \"\"                  // empty\n!/^[A-Za-z]+$/.test(lastName.value.trim())    // not only letters\n\nlet emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n!emailPattern.test(email.value.trim())        // not an email", "^ start, $ end, + one or more. Email: something @ something . something."], ["<b>Exercise 2, question 2.<\/b> Show an error under a field that fails (<code>usernameError<\/code>, <code>lastNameError<\/code>...). Write it for the username and the last name.", "", "let valid = true;\n\nif (username.value.trim() === \"\") {\n  usernameError.textContent = \"Username is required.\";\n  valid = false;\n}\nif (!/^[A-Za-z]+$/.test(lastName.value.trim())) {\n  lastNameError.textContent = \"Last name must contain only letters.\";\n  valid = false;\n}", "Separate ifs, no else, so that all the errors appear together."], ["<b>Exercise 2, question 3.<\/b> Stop <code>signupForm<\/code> if there is at least one error. Then write the whole exercise.", "", "document.addEventListener(\"DOMContentLoaded\", function () {\n  let form = document.getElementById(\"signupForm\");\n  let username = document.getElementById(\"username\");\n  let lastName = document.getElementById(\"lastName\");\n  let firstName = document.getElementById(\"firstName\");\n  let email = document.getElementById(\"email\");\n  let usernameError = document.getElementById(\"usernameError\");\n  let lastNameError = document.getElementById(\"lastNameError\");\n  let firstNameError = document.getElementById(\"firstNameError\");\n  let emailError = document.getElementById(\"emailError\");\n  form.addEventListener(\"submit\", function (event) {\n    let valid = true;\n    usernameError.textContent = \"\";\n    lastNameError.textContent = \"\";\n    firstNameError.textContent = \"\";\n    emailError.textContent = \"\";\n    if (username.value.trim() === \"\") {\n      usernameError.textContent = \"Username is required.\";\n      valid = false;\n    }\n    if (!/^[A-Za-z]+$/.test(lastName.value.trim())) {\n      lastNameError.textContent = \"Last name must contain only letters.\";\n      valid = false;\n    }\n    if (!/^[A-Za-z]+$/.test(firstName.value.trim())) {\n      firstNameError.textContent = \"First name must contain only letters.\";\n      valid = false;\n    }\n    let emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n    if (!emailPattern.test(email.value.trim())) {\n      emailError.textContent = \"Please enter a valid email address.\";\n      valid = false;\n    }\n    if (!valid) {\n      event.preventDefault();\n    }\n  });\n});", "preventDefault() cancels the sending. If everything is valid, the form is sent."], ["<b>Exercise 3, question 1.<\/b> When <code>addStudentForm<\/code> is submitted, add a row with the ID, last name and first name to the table, without reloading the page.", "", "form.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  let id = document.getElementById(\"studentID\").value;\n  let lastName = document.getElementById(\"lastName\").value;\n  let firstName = document.getElementById(\"firstName\").value;\n\n  let newRow = document.createElement(\"tr\");\n  newRow.innerHTML =\n    \"<td>\" + id + \"<\/td>\" +\n    \"<td>\" + lastName + \"<\/td>\" +\n    \"<td>\" + firstName + \"<\/td>\";\n  document.querySelector(\"#attendanceTable tbody\").appendChild(newRow);\n});", "“Without reloading” always means event.preventDefault()."], ["<b>Exercise 3, question 2.<\/b> Show a confirmation in <code>confirmationMessage<\/code>, then empty the form.", "", "message.textContent = \"Student added successfully!\";\nform.reset();", "These two lines come last."], ["<b>Exercise 3, question 3.<\/b> The new row must have the two checkboxes and behave like the others. Write the whole exercise.", "", "let tableBody = document.querySelector(\"#attendanceTable tbody\");\nlet form = document.getElementById(\"addStudentForm\");\nlet message = document.getElementById(\"confirmationMessage\");\nfunction addCheckboxEvents(row) {\n  let checkboxes = row.querySelectorAll(\"input[type='checkbox']\");\n  checkboxes.forEach(function (checkbox) {\n    checkbox.addEventListener(\"change\", updateAttendance);\n  });\n}\nform.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  let id = document.getElementById(\"studentID\").value;\n  let lastName = document.getElementById(\"lastName\").value;\n  let firstName = document.getElementById(\"firstName\").value;\n  let newRow = document.createElement(\"tr\");\n  newRow.innerHTML =\n    \"<td>\" + id + \"<\/td>\" +\n    \"<td>\" + lastName + \"<\/td>\" +\n    \"<td>\" + firstName + \"<\/td>\" +\n    '<td><input type=\"checkbox\" class=\"presence\"><\/td>' +\n    '<td><input type=\"checkbox\" class=\"participation\" disabled><\/td>';\n  tableBody.appendChild(newRow);\n  addCheckboxEvents(newRow);\n  updateAttendance();\n  message.textContent = \"Student added successfully!\";\n  form.reset();\n});", "Write it inside the block of Exercise 1. addCheckboxEvents gives listeners to the new boxes."]]]];
 $("#sheet").innerHTML=sheet.map(([t,intro,html,words,qs])=>`<h3>${t}</h3>${intro?`<p>${intro}</p>`:""}${html?pre(html):""}${words.length?`<table>${words.map(([w,m])=>`<tr><td><code>${esc(w)}</code></td><td>${m}</td></tr>`).join("")}</table>`:""}${qs.map(([q,c,a,why],i)=>`<div class="sq"><b>${t[5]}${i+1}</b><div>${q?`<p>${q}</p>`:""}${c?pre(c):""}<details><summary>Answer</summary>${pre(a)}<p>${esc(why)}</p></details></div></div>`).join("")}`).join("");
 const qa=[
 ["What is the difference between var, let and const?","<code>var</code> lives in the whole function. <code>let</code> and <code>const</code> live only in their block <code>{ }</code>. <code>const</code> must get its value at once and can't be reassigned."],

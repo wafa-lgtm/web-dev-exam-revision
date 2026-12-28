@@ -40,7 +40,7 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
 .fwd code{font-weight:400;font-size:13.5px;white-space:pre-wrap}.fwd li.on{background:#fff;color:#19191c}
 @media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:270px}}
 .stage{background:#fff;height:210px;display:grid;place-items:center;border-radius:0 0 8px 8px}.sent pre{border-radius:8px 8px 0 0;font-size:clamp(15px,2.2vw,21px);padding:20px}#card{font-size:32px;font-weight:800;color:#19191c;background:#f7df1e;padding:18px 28px;border-radius:8px}
-</style>
+.note.careful{background:#ffe3df;color:#5e110a;margin:14px 0}</style>
 <header class="hero band"><div class="in">
 <div><h1>Find it, then act on it</h1><p><strong>This page is jQuery only: no plain JavaScript DOM code, no AJAX.</strong> Every jQuery line is one sentence: dollar, who, what. Press a button and watch.</p>
 <div class="row"><button data-j="text">Write</button><button data-j="css">Colour</button><button data-j="hide">Hide</button><button data-j="show">Show</button></div></div>
@@ -63,7 +63,7 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
   <li><b>Fill the gaps</b>Switch to “With gaps” and say each missing word before you tap it.</li>
   <li><b>Rewrite</b>Switch to “Plan only” and write it all. Do it again tomorrow.</li>
  </ol>
- <p class="note">Your folder has no teacher solution for these exercises and no jQuery course, so the code here was written for you. When you get the official version, compare the two.</p>
+ <p class="note">The solutions are the teacher's own. A red box says where a line was corrected or moved, and why. The explanations, hints and the warm-up were written for you.</p>
 </div></section>
 
 <style>
@@ -106,24 +106,12 @@ textarea{width:100%;min-height:170px;font-size:16px;line-height:1.5;padding:12px
 
  <article class="ex" data-x="1"><h3>Exercise 4: check the sign-up form with jQuery</h3>
 <ol class="ask"><li>The same rules as Exercise 2: username not empty, last and first names with letters only, valid email format.</li><li>Show an error under each field that fails.</li><li>Stop the sending if there is at least one error.</li></ol>
-<div class="demo"><form id="signupForm" action="signup.php" method="POST" novalidate>
-<label for="username">Username</label><input type="text" id="username" autocomplete="off"><p class="error" id="usernameError"></p>
-<label for="lastName">Last Name</label><input type="text" id="lastName" autocomplete="off"><p class="error" id="lastNameError"></p>
-<label for="firstName">First Name</label><input type="text" id="firstName" autocomplete="off"><p class="error" id="firstNameError"></p>
-<label for="email">Email</label><input type="email" id="email" autocomplete="off"><p class="error" id="emailError"></p>
-<button type="submit">Submit</button><p id="demoSent" role="status"></p></form></div>
+<div class="demo"><form id="signupForm" action="signup.php" method="POST" novalidate><label for="username">Username</label><input type="text" id="username" autocomplete="off"><span class="error" id="usernameError" style="display:block"></span><label for="lastName">Last Name</label><input type="text" id="lastName" autocomplete="off"><span class="error" id="lastNameError" style="display:block"></span><label for="firstName">First Name</label><input type="text" id="firstName" autocomplete="off"><span class="error" id="firstNameError" style="display:block"></span><label for="email">Email</label><input type="email" id="email" autocomplete="off"><span class="error" id="emailError" style="display:block"></span><label for="password">Password (any text)</label><input type="text" id="password" autocomplete="off"><span class="error" id="passwordError" style="display:block"></span><button type="submit">Submit</button><p id="demoSent" role="status"></p></form></div>
 <div class="work"></div></article>
 
  <article class="ex" data-x="2"><h3>Exercise 5: search and sort the table</h3>
 <ol class="ask"><li>A “Search by Name” field shows only the matching rows, by last name or first name, using <code>.filter()</code>.</li><li>Two buttons sort by last name, A to Z and Z to A, using <code>.sort()</code> and putting the rows back.</li><li>A message under the table shows the current sort.</li></ol>
-<div class="demo"><label for="search">Search by Name</label><input type="text" id="search" autocomplete="off">
-<div class="row"><button id="sortAsc">Sort by Last Name (A to Z)</button><button id="sortDesc">Sort by Last Name (Z to A)</button></div>
-<table id="attendance"><thead><tr><th>Student ID</th><th>Last Name</th><th>First Name</th><th>Present</th><th>Participated</th></tr></thead><tbody>
-<tr><td>20250002</td><td>Kaci</td><td>Sara</td><td><input type="checkbox" aria-label="Present"></td><td><input type="checkbox" aria-label="Participated"></td></tr>
-<tr><td>20250001</td><td>Benali</td><td>Amine</td><td><input type="checkbox" aria-label="Present"></td><td><input type="checkbox" aria-label="Participated"></td></tr>
-<tr><td>20250004</td><td>Ziani</td><td>Lina</td><td><input type="checkbox" aria-label="Present"></td><td><input type="checkbox" aria-label="Participated"></td></tr>
-<tr><td>20250003</td><td>Haddad</td><td>Yanis</td><td><input type="checkbox" aria-label="Present"></td><td><input type="checkbox" aria-label="Participated"></td></tr>
-</tbody></table><p id="sortMessage"></p></div>
+<div class="demo"><label for="searchName">Search by Name</label><input type="text" id="searchName" autocomplete="off"><div class="row"><button id="sortAZ">Sort by Last Name (A to Z)</button><button id="sortZA">Sort by Last Name (Z to A)</button></div><table id="attendanceTable"><thead><tr><th>Student ID</th><th>Last Name</th><th>First Name</th><th>Present</th><th>Participated</th></tr></thead><tbody><tr><td>20250002</td><td>Kaci</td><td>Sara</td><td><input type="checkbox" class="presence" aria-label="Present"></td><td><input type="checkbox" class="participation" aria-label="Participated"></td></tr><tr><td>20250001</td><td>Benali</td><td>Amine</td><td><input type="checkbox" class="presence" aria-label="Present"></td><td><input type="checkbox" class="participation" aria-label="Participated"></td></tr><tr><td>20250004</td><td>Ziani</td><td>Lina</td><td><input type="checkbox" class="presence" aria-label="Present"></td><td><input type="checkbox" class="participation" aria-label="Participated"></td></tr><tr><td>20250003</td><td>Haddad</td><td>Yanis</td><td><input type="checkbox" class="presence" aria-label="Present"></td><td><input type="checkbox" class="participation" aria-label="Participated"></td></tr></tbody></table><p id="sortMessage"></p></div>
 <div class="work"></div></article>
 </div></section>
 
@@ -135,6 +123,74 @@ textarea{width:100%;min-height:170px;font-size:16px;line-height:1.5;padding:12px
 </div></section>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+// the demos above run the same solutions
+(function () {
+  $("#signupForm").submit(function (event) {
+    let valid = true;
+    $("#signupForm span").text("");
+    if ($("#username").val().trim() === "") {
+      $("#usernameError").text("Username is required.");
+      valid = false;
+    }
+    let lastName = $("#lastName").val().trim();
+    if (!/^[A-Za-z]+$/.test(lastName)) {
+      $("#lastNameError").text("Last name must contain only letters.");
+      valid = false;
+    }
+    let firstName = $("#firstName").val().trim();
+    if (!/^[A-Za-z]+$/.test(firstName)) {
+      $("#firstNameError").text("First name must contain only letters.");
+      valid = false;
+    }
+    let email = $("#email").val().trim();
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      $("#emailError").text("Please enter a valid email address.");
+      valid = false;
+    }
+    if ($("#password").val().trim() === "") {
+      $("#passwordError").text("Password is required.");
+      valid = false;
+    }
+    if (!valid) {
+      event.preventDefault();
+    }
+  });
+})();
+(function () {
+  $("#searchName").on("keyup", function () {
+    let searchText = $(this).val().toLowerCase().trim();
+    $("#attendanceTable tbody tr").hide();
+    $("#attendanceTable tbody tr").filter(function () {
+      let lastName = $(this).find("td").eq(1).text().toLowerCase();
+      let firstName = $(this).find("td").eq(2).text().toLowerCase();
+      return lastName.indexOf(searchText) > -1 ||
+             firstName.indexOf(searchText) > -1;
+    }).show();
+  });
+  $("#sortAZ").click(function () {
+    let rows = $("#attendanceTable tbody tr").get();
+    rows.sort(function (a, b) {
+      let nameA = $(a).find("td").eq(1).text().toLowerCase();
+      let nameB = $(b).find("td").eq(1).text().toLowerCase();
+      return nameA.localeCompare(nameB);
+    });
+    $("#attendanceTable tbody").append(rows);
+    $("#sortMessage").text("Currently sorted by last name (A to Z).");
+  });
+  $("#sortZA").click(function () {
+    let rows = $("#attendanceTable tbody tr").get();
+    rows.sort(function (a, b) {
+      let nameA = $(a).find("td").eq(1).text().toLowerCase();
+      let nameB = $(b).find("td").eq(1).text().toLowerCase();
+      return nameB.localeCompare(nameA);
+    });
+    $("#attendanceTable tbody").append(rows);
+    $("#sortMessage").text("Currently sorted by last name (Z to A).");
+  });
+})();
+</script>
 <script id="s0">
 //@
 $("#hello").on("click", function () {
@@ -148,81 +204,85 @@ $("#hello").on("click", function () {
   }
 });
 </script>
-<script id="s1">
+<script id="s1" type="text/plain">
 //@
-$("#signupForm").on("submit", function (event) {
+$(document).ready(function () {
+  $("#signupForm").submit(function (event) {
+    let valid = true;
+    $("span").text("");
 //@
-  const username = $("#username").val().trim();
-  const lastName = $("#lastName").val().trim();
-  const firstName = $("#firstName").val().trim();
-  const email = $("#email").val().trim();
+    if ($("#username").val().trim() === "") {
+      $("#usernameError").text("Username is required.");
+      valid = false;
+    }
 //@
-  const letters = /^[A-Za-z]+$/;
-  const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let lastName = $("#lastName").val().trim();
+    if (!/^[A-Za-z]+$/.test(lastName)) {
+      $("#lastNameError").text("Last name must contain only letters.");
+      valid = false;
+    }
+    let firstName = $("#firstName").val().trim();
+    if (!/^[A-Za-z]+$/.test(firstName)) {
+      $("#firstNameError").text("First name must contain only letters.");
+      valid = false;
+    }
 //@
-  $(".error").text("");
-  let valid = true;
+    let email = $("#email").val().trim();
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      $("#emailError").text("Please enter a valid email address.");
+      valid = false;
+    }
 //@
-  if (username === "") {
-    $("#usernameError").text("Username is required");
-    valid = false;
-  }
-  if (!letters.test(lastName)) {
-    $("#lastNameError").text("Only letters are allowed");
-    valid = false;
-  }
-  if (!letters.test(firstName)) {
-    $("#firstNameError").text("Only letters are allowed");
-    valid = false;
-  }
-  if (!emailFormat.test(email)) {
-    $("#emailError").text("Email is not valid");
-    valid = false;
-  }
+    if ($("#password").val().trim() === "") {
+      $("#passwordError").text("Password is required.");
+      valid = false;
+    }
 //@
-  if (!valid) {
-    event.preventDefault();
-  }
-});
-</script>
-<script id="s2">
-//@
-$("#search").on("input", function () {
-  const text = $(this).val().toLowerCase().trim();
-  const rows = $("#attendance tbody tr");
-//@
-  rows.hide();
-  rows.filter(function () {
-    const lastName = $(this).find("td").eq(1).text().toLowerCase();
-    const firstName = $(this).find("td").eq(2).text().toLowerCase();
-    return lastName.includes(text) || firstName.includes(text);
-  }).show();
-});
-//@
-function sortTable(order) {
-  const rows = $("#attendance tbody tr");
-//@
-  rows.sort(function (a, b) {
-    const nameA = $(a).find("td").eq(1).text();
-    const nameB = $(b).find("td").eq(1).text();
-    if (order === "asc") {
-      return nameA.localeCompare(nameB);
-    } else {
-      return nameB.localeCompare(nameA);
+    if (!valid) {
+      event.preventDefault();
     }
   });
-//@
-  $("#attendance tbody").append(rows);
-}
-//@
-$("#sortAsc").on("click", function () {
-  sortTable("asc");
-  $("#sortMessage").text("Currently sorted by last name (A to Z)");
 });
-
-$("#sortDesc").on("click", function () {
-  sortTable("desc");
-  $("#sortMessage").text("Currently sorted by last name (Z to A)");
+</script>
+<script id="s2" type="text/plain">
+//@
+$(document).ready(function () {
+  $("#searchName").on("keyup", function () {
+    let searchText = $(this).val().toLowerCase().trim();
+//@
+    $("#attendanceTable tbody tr").hide();
+    $("#attendanceTable tbody tr").filter(function () {
+      let lastName = $(this).find("td").eq(1).text().toLowerCase();
+      let firstName = $(this).find("td").eq(2).text().toLowerCase();
+      return lastName.indexOf(searchText) > -1 ||
+             firstName.indexOf(searchText) > -1;
+    }).show();
+  });
+//@
+  $("#sortAZ").click(function () {
+    let rows = $("#attendanceTable tbody tr").get();
+//@
+    rows.sort(function (a, b) {
+      let nameA = $(a).find("td").eq(1).text().toLowerCase();
+      let nameB = $(b).find("td").eq(1).text().toLowerCase();
+      return nameA.localeCompare(nameB);
+    });
+//@
+    $("#attendanceTable tbody").append(rows);
+    $("#sortMessage").text("Currently sorted by last name (A to Z).");
+  });
+//@
+  $("#sortZA").click(function () {
+    let rows = $("#attendanceTable tbody tr").get();
+    rows.sort(function (a, b) {
+      let nameA = $(a).find("td").eq(1).text().toLowerCase();
+      let nameB = $(b).find("td").eq(1).text().toLowerCase();
+      return nameB.localeCompare(nameA);
+    });
+    $("#attendanceTable tbody").append(rows);
+    $("#sortMessage").text("Currently sorted by last name (Z to A).");
+  });
 });
 </script>
 
@@ -269,30 +329,34 @@ const ex=[{html:`<input type="text" id="who">
 why:[["Wait for the click","Find and wait are on the same line. No variable is needed."],["Read the field","<code>.val()</code> with empty brackets reads. We read inside the function, at the moment of the click."],["Answer","The <code>if</code> is the same as in JavaScript. Only the writing changes: <code>.text(\"...\")</code> in place of <code>textContent =</code>."]]},
 {html:`<form id="signupForm" action="signup.php" method="POST" novalidate>
   <input type="text" id="username" name="username">
-  <p class="error" id="usernameError"></p>
+  <span id="usernameError"></span>
 
   <input type="text" id="lastName" name="lastName">
-  <p class="error" id="lastNameError"></p>
+  <span id="lastNameError"></span>
 
   <input type="text" id="firstName" name="firstName">
-  <p class="error" id="firstNameError"></p>
+  <span id="firstNameError"></span>
 
   <input type="email" id="email" name="email">
-  <p class="error" id="emailError"></p>
+  <span id="emailError"></span>
+
+  <input type="password" id="password" name="password">
+  <span id="passwordError"></span>
 
   <input type="submit">
-</form>`,added:"Labels, role and password stay as in Tutorial 2. The class error on the four paragraphs lets us empty them all in one line.",hints:["The plan is the one from Exercise 2: submit, read, patterns, clean, check, block.","Change only the sentences that touch the page. The patterns, <code>valid</code> and <code>preventDefault()</code> don't change."],
-why:[["Wait for submit","<code>.on(\"submit\", ...)</code> on the form. We still need <code>event</code> for the last step."],["Read the fields","<code>.val()</code> replaces <code>.value</code>. It is a function, so it takes brackets."],["The same two patterns","Patterns belong to the language, so jQuery changes nothing. Here <code>$</code> inside the slashes means end of the text, not jQuery."],["Clean all at once","One selector, four paragraphs, no loop. This is where jQuery saves the most writing."],["Check each rule","Four separate <code>if</code>, to show every error together. Learn the shape once: test, write the message, valid = false."],["Block only if needed","<code>event.preventDefault()</code> is the same in jQuery."]]},
-{html:`<label for="search">Search by Name</label>
-<input type="text" id="search">
+</form>`,added:"The errors are in spans, because the solution empties them all with $(\"span\").",
+hints:["The same plan as in JavaScript: submit, clean, check each field, block.","<code>.val().trim()</code> reads a field. <code>.text(\"...\")</code> writes the message."],
+why:[["Wait, listen, clean","<code>$(document).ready</code> is the jQuery version of DOMContentLoaded. <code>.submit(function)</code> is the short form of <code>.on(\"submit\", function)</code>: both are correct. <code>$(\"span\").text(\"\")</code> empties every span of the page in one line."],["The username","Read and compare in the same line."],["The two names","Read into a variable, then test the pattern. The pattern is the same as in JavaScript: jQuery changes only how you touch the page."],["The email","The same shape again: read, pattern, message, valid = false."],["The password","The question doesn't ask for it, but the teacher's solution checks it. One more <code>if</code> of the same shape."],["Block if needed","<code>event.preventDefault()</code> is the same as in JavaScript."]]},
+{html:`<label for="searchName">Search by Name</label>
+<input type="text" id="searchName">
 
-<button id="sortAsc">Sort by Last Name (A to Z)</button>
-<button id="sortDesc">Sort by Last Name (Z to A)</button>
+<button id="sortAZ">Sort by Last Name (A to Z)</button>
+<button id="sortZA">Sort by Last Name (Z to A)</button>
 
-<table id="attendance"> ...the table of Tutorial 2... </table>
-<p id="sortMessage"></p>`,hints:["Search: hide every row, then show those that pass the filter.","Inside <code>.filter()</code>, <code>$(this)</code> is the row. The last name is <code>.find(\"td\").eq(1)</code>.","Sort: one function for both buttons, with the order as a parameter. Compare two names with <code>localeCompare</code>."],
-why:[["At each letter","<code>input</code> reacts while typing. <code>toLowerCase()</code> on both sides makes “ben” match “Benali”."],["Hide all, show the matches","The function returns true or false for each row. <code>includes</code> accepts a part of the name, and <code>||</code> accepts the last name or the first. An empty search shows everybody, because every text contains the empty text."],["One function for two buttons","The two sorts differ only by the direction, so we pass it as a parameter."],["Compare two rows","<code>.sort()</code> gives you two rows, a and b, and wants a number: negative puts a first, positive puts b first. <code>localeCompare</code> gives exactly that for texts. Swapping the names reverses the order."],["Put them back","The sort changed only our list, not the page. <code>.append()</code> moves each row to the end, in the new order. The ticks stay because the rows are moved, not recreated."],["The buttons and the message","Each button calls the function with its direction and writes the current sort, as the last question asks."]]}];
-const KEY=/\b(val|text|on|trim|test|filter|find|eq|sort|append|hide|show|includes|localeCompare|toLowerCase|preventDefault)\b(?=\()|\$\(this\)|"(submit|input|click)"/g;
+<table id="attendanceTable"> ...the table of Tutorial 2... </table>
+<p id="sortMessage"></p>`,hints:["Search: hide every row, then show those that pass the filter.","<code>indexOf(text) > -1</code> means “the text is inside”.","Sort: take the rows with <code>.get()</code>, sort them, then <code>.append(rows)</code>."],
+why:[["At each key","<code>keyup</code> happens when a key is released. Everything is put in small letters, so that “ben” finds “Benali”."],["Hide all, show the matches","The filter keeps the rows for which the function returns true. <code>indexOf</code> gives the position of the text, or <strong>-1</strong> if it isn't there. So <code>> -1</code> means found. <code>||</code> accepts the last name or the first."],["Take the rows","<code>.click(function)</code> is the short form of <code>.on(\"click\", function)</code>. <code>.get()</code> turns the jQuery object into a normal array, which has <code>sort</code>."],["Compare two rows","<code>sort</code> gives two rows, a and b. <code>localeCompare</code> says which name comes first. <code>$(a)</code> puts the jQuery jacket back on the row."],["Put them back, and tell","<code>append</code> moves each row to the end, in the new order. Then the message, as the last question asks."],["Z to A","Exactly the same, with nameB and nameA swapped in the return. In the exam, write the first one carefully and copy it."]]}];
+const KEY=/\b(submit|ready|click|get|indexOf|val|text|on|trim|test|filter|find|eq|sort|append|hide|show|includes|localeCompare|toLowerCase|preventDefault)\b(?=\()|\$\(this\)|"(submit|input|click)"/g;
 const load=k=>{try{return localStorage.getItem(k)||""}catch{return""}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 document.querySelectorAll(".ex").forEach(el=>{
  const n=+el.dataset.x,x=ex[n],src=document.getElementById("s"+n).textContent,parts=src.split(/^\/\/@\n/m).slice(1).map(s=>s.replace(/\s+$/,"")),w=el.querySelector(".work");
@@ -301,7 +365,7 @@ document.querySelectorAll(".ex").forEach(el=>{
  ${x.hints.map((h,i)=>`<details><summary>Hint ${i+1}</summary><p>${h}</p></details>`).join("")}
  <label for="try${n}"><b>Your try</b></label><textarea id="try${n}" spellcheck="false" autocapitalize="off" placeholder="Write your code here, or on paper"></textarea>
  <div class="row"><button class="main" id="show${n}">Show the solution</button><button id="paper${n}">I tried on paper</button><span class="msg" role="status"></span></div>
- <div class="sol" hidden><div class="row" role="group" aria-label="How to show the solution"><button data-m="full" aria-pressed="true">Full code</button><button data-m="gaps" aria-pressed="false">With gaps</button><button data-m="plan" aria-pressed="false">Plan only</button><button data-copy>Copy code</button></div><div class="parts"></div></div>`;
+ <div class="sol" hidden><div class="row" role="group" aria-label="How to show the solution"><button data-m="full" aria-pressed="true">Full code</button><button data-m="gaps" aria-pressed="false">With gaps</button><button data-m="plan" aria-pressed="false">Plan only</button><button data-copy>Copy code</button></div>${x.warn?`<p class="note careful"><b>Careful:</b> ${x.warn}</p>`:""}<div class="parts"></div></div>`;
  const ta=w.querySelector("textarea"),msg=w.querySelector(".msg"),sol=w.querySelector(".sol"),box2=w.querySelector(".parts");
  ta.value=load("jquery-try"+n);ta.addEventListener("input",()=>save("jquery-try"+n,ta.value));
  const draw=m=>{box2.className="parts "+m;box2.innerHTML=parts.map((p,i)=>{let h=pre(p);
