@@ -28,6 +28,8 @@ summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--blue)}
 <body>
 <style>.pages{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px max(5vw,16px);background:#19191c}.pages a,.pages b{color:#fff;font-size:15px;padding:8px 0}.pages b{border-bottom:3px solid #f7df1e}</style>
 <nav class="pages" aria-label="Study pages"><a href="javascript.html">JavaScript</a><a href="jquery.html">jQuery</a><a href="ajax.html">AJAX</a><b>PHP</b><a href="design-html-css.html">Tutorials 1 and 2</a></nav>
+<style>.scope{margin:0;max-width:none;padding:12px max(5vw,16px);background:#fff;color:#19191c;border-bottom:1px solid #d6d4ca;font-size:15px}.scope b{color:#17692f}.scope b.no,.out{color:#b3261d}.out{display:inline-block;font-size:14px;font-weight:600;line-height:1.3;background:#ffe3df;padding:3px 10px;border-radius:6px;margin:4px 0;vertical-align:middle}</style>
+<p class="scope"><b>In the exam:</b> forms and files, MySQL, cookies, sessions and login (Chapter 4, Parts 3, 4 and 5). <b class="no">Not in the exam:</b> PHP basics, functions and dates (Parts 1 and 2).</p>
 
 <style>
 .hero{background:#454f87;color:#fff;--ink:#fff;--bg:#454f87;--blue:#fff}
@@ -310,10 +312,10 @@ const color=t=>t.replace(/(\/\/.*)|("[^"\n]*")|\b(echo|if|elseif|else|while|fore
 const pre=t=>`<pre tabindex="0"><code>${color(t)}</code></pre>`;
 
 
-const steps=[["Open the tags and print","The file ends in .php. The code is between <code>&lt;?php</code> and <code>?&gt;</code>. <code>echo</code> prints into the page, and each instruction ends with <code>;</code>.","echo: the server speaks, the page repeats.",`<?php
+const steps=[["Open the tags and print <span class=\"out\">Not asked in the exam, but needed to write the rest</span>","The file ends in .php. The code is between <code>&lt;?php</code> and <code>?&gt;</code>. <code>echo</code> prints into the page, and each instruction ends with <code>;</code>.","echo: the server speaks, the page repeats.",`<?php
   echo "<h1>Hello</h1>";
 ?>`,"You open the .php file by double-clicking it and see the code. Why?","It must go through the server: <code>http://localhost/...</code>"],
-["Put $ before every variable","No <code>let</code>, no <code>const</code>. Texts are glued with a dot, not a plus.","$ costs money in PHP: every variable pays. And PHP glues with a dot of glue.",`$name = "Sara";
+["Put $ before every variable <span class=\"out\">Not asked in the exam, but needed to write the rest</span>","No <code>let</code>, no <code>const</code>. Texts are glued with a dot, not a plus.","$ costs money in PHP: every variable pays. And PHP glues with a dot of glue.",`$name = "Sara";
 echo "Hello " . $name;
 echo "Hello $name";   // works in double quotes
 echo 'Hello $name';   // prints $name`,"What is the difference between \" \" and ' '?","Double quotes replace the variable with its value. Single quotes print it as it is."],
@@ -415,7 +417,7 @@ document.querySelectorAll(".ex").forEach(el=>{
 });
 
 
-const qa=[["PHP or JavaScript: what is the difference?","JavaScript runs in the browser and the user can see it. PHP runs on the server and the user sees only its result."],["GET or POST?","GET puts the data in the address: visible, limited, good for asking. POST puts it in the body of the request: good for passwords and for changing data."],["== or === ?","<code>==</code> compares the values. <code>===</code> compares the value and the type."],["Cookie or session?","A cookie is stored in the browser and sent back at each request. A session is stored on the server, and the browser has only its ID. The session is safer."],["Why do we need them?","HTTP is stateless: it remembers nothing between two requests."],["Create, read and delete a cookie.","It must be set before any HTML, and it is visible only at the next page load. To delete it, give it a date in the past.",`setcookie("name", "Amine", time() + 3600);  // 1 hour
+const qa=[["PHP or JavaScript: what is the difference? <span class=\"out\">Not in the exam</span>","JavaScript runs in the browser and the user can see it. PHP runs on the server and the user sees only its result."],["GET or POST?","GET puts the data in the address: visible, limited, good for asking. POST puts it in the body of the request: good for passwords and for changing data."],["== or === ? <span class=\"out\">Not in the exam</span>","<code>==</code> compares the values. <code>===</code> compares the value and the type."],["Cookie or session?","A cookie is stored in the browser and sent back at each request. A session is stored on the server, and the browser has only its ID. The session is safer."],["Why do we need them?","HTTP is stateless: it remembers nothing between two requests."],["Create, read and delete a cookie.","It must be set before any HTML, and it is visible only at the next page load. To delete it, give it a date in the past.",`setcookie("name", "Amine", time() + 3600);  // 1 hour
 echo $_COOKIE["name"];
 setcookie("name", "", time() - 3600);`],["Count the visits with a session.","An example from your slides. The first time, create the counter. After that, add 1.",`<?php
 session_start();
@@ -429,7 +431,7 @@ echo "Visits: " . $_SESSION["visits"];
 $_SESSION = array();
 session_destroy();
 header("Location: login.php");
-exit;`],["Go through an array with foreach.","With the value alone, or with the key and the value.",`$marks = array("Amine" => 14, "Sara" => 16);
+exit;`],["Go through an array with foreach. <span class=\"out\">Not in the exam</span>","With the value alone, or with the key and the value.",`$marks = array("Amine" => 14, "Sara" => 16);
 foreach ($marks as $name => $mark) {
   echo "<p>$name: $mark</p>";
 }`],["Show all the users in a table.","Connect, select, loop, print.",`$result = mysqli_query($conn, "SELECT * FROM user_account ORDER BY username ASC");
