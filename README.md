@@ -25,10 +25,10 @@ Third-year computer science students taking the module.
 | `php.html` | Tutorial 4, Ex 1-5 |
 | `design-html-css.html` | Tutorials 1 and 2 |
 
-## What is in the exam (2026/2027)
+## What is in the 2026 exam
 
 - **Included:** Chapter 1, HTML, all of Chapter 3 (JavaScript, jQuery, AJAX), Chapter 4 Parts 3 to 5 (forms and files, MySQL, cookies, sessions and login).
-- **Not included:** CSS, Chapter 4 Parts 1 and 2 (PHP basics, functions and dates). The pages mark these topics.
+- **Not included:** CSS, Chapter 4 Parts 1 and 2 (PHP basics, functions and dates). The pages mark these topics with a red flag.
 
 ## Technologies
 
