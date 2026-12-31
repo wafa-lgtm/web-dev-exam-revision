@@ -372,6 +372,7 @@ $("#qa").innerHTML=qa.map(([q,a,c])=>`<details><summary>${q}</summary><p>${a}</p
 let tt=[];$("#go").addEventListener("click",()=>{tt.forEach(clearTimeout);const l=[...document.querySelectorAll("#trip li")],w=$("#waiter");w.classList.remove("there");$("#got").textContent="Empty";const on=i=>l.forEach((x,j)=>x.classList.toggle("on",i==j));[0,1,2,3].forEach(i=>tt.push(setTimeout(()=>{on(i);if(i==3)w.classList.add("there")},i*700)));tt.push(setTimeout(()=>w.classList.remove("there"),3200));tt.push(setTimeout(()=>{on(4);$("#got").textContent="Answer!"},4000))});
 }
 </script>
+<script src="arabic.js?v=1" defer></script>
 <script src="pen.js?v=1" data-site="webdev" data-z="5" defer></script>
 </body>
 </html>

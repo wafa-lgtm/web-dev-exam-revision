@@ -25,6 +25,10 @@ Third-year computer science students taking the module.
 | `php.html` | Tutorial 4, Ex 1-5 |
 | `design-html-css.html` | Tutorials 1 and 2 |
 
+## Explanations in Arabic
+
+The button «اشرح لي بالعربية» at the top of every page shows the explanations in Arabic. The code, the technical words and the exercise questions stay in English, as in the exam. The texts are in `arabic.js`: when an explanation changes on a page, change it there too, or it stays in English.
+
 ## What is in the 2026 exam
 
 - **Included:** Chapter 1, HTML, all of Chapter 3 (JavaScript, jQuery, AJAX), Chapter 4 Parts 3 to 5 (forms and files, MySQL, cookies, sessions and login).
